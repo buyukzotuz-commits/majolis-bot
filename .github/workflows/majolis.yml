@@ -54,7 +54,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
-          TARGET_CHANNEL: ${{ vars.TARGET_CHANNEL }}
+          TARGET_CHANNEL: ${{ vars.TARGET_CHANNEL || secrets.TARGET_CHANNEL }}
           IMAGES_ENABLED: ${{ vars.IMAGES_ENABLED || '1' }}
           DRY_RUN: ${{ steps.cmd.outputs.dry }}
         run: python -m bot.main ${{ steps.cmd.outputs.command }}
