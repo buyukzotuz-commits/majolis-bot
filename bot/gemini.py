@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 import json
 import re
+import time
 
 import requests
 
@@ -23,6 +24,8 @@ def _post(model: str, body: dict) -> dict:
                       headers={"x-goog-api-key": config.GEMINI_API_KEY})
     if r.status_code == 404:
         raise LookupError(model)
+    if r.status_code in (429, 500, 503):
+        raise TimeoutError(f"{model}: HTTP {r.status_code}")
     if r.status_code >= 400:
         raise GeminiError(f"{model}: HTTP {r.status_code}: {r.text[:300]}")
     return r.json()
@@ -31,11 +34,17 @@ def _post(model: str, body: dict) -> dict:
 def _with_fallback(models: list[str], body: dict) -> dict:
     last = None
     for m in models:
-        try:
-            return _post(m, body)
-        except LookupError:
-            print(f"[ogohlantirish] model topilmadi: {m}, keyingisi sinaladi")
-            last = m
+        for attempt in range(3):
+            try:
+                return _post(m, body)
+            except LookupError:
+                print(f"[ogohlantirish] model topilmadi: {m}, keyingisi sinaladi")
+                break
+            except TimeoutError as e:
+                # Model band (503) yoki kvota (429): biroz kutib qayta urinamiz, keyin keyingi model
+                print(f"[ogohlantirish] {e}, qayta urinish {attempt + 1}/3")
+                time.sleep(10 * (attempt + 1))
+        last = m
     raise GeminiError(f"Hech bir model ishlamadi (oxirgisi: {last})")
 
 
