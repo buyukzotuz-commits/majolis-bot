@@ -223,6 +223,8 @@ def main(argv=None):
     tg = Telegram()
     try:
         if cmd in ("post", "article"):
+            if not config.TARGET_CHANNEL and config.DRY_RUN:
+                config.TARGET_CHANNEL = "@KANAL_SINOV"
             if not config.TARGET_CHANNEL:
                 raise RuntimeError("TARGET_CHANNEL o'rnatilmagan")
             cmd_approvals(st, tg)  # har ishga tushganda tasdiqlarni ham tekshiramiz
