@@ -1,0 +1,75 @@
+"""Tarmoqsiz sinov: Telegram va Gemini soxta (mock) qilinadi."""
+import json, os, sys, tempfile
+from datetime import datetime, timezone, timedelta
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+tmp = tempfile.mkdtemp()
+os.environ.update(DRY_RUN="1", STATE_PATH=os.path.join(tmp, "state.json"),
+                  TARGET_CHANNEL="@majolis_test", ADMIN_CHAT_ID="111")
+
+from bot import config, scraper, main, gemini  # noqa: E402
+
+now = datetime.now(timezone.utc)
+def iso(h): return (now - timedelta(hours=h)).isoformat()
+
+HTML = f"""<html><div class="tgme_channel_info_header_title"><span>Najmiddin Turon</span></div>
+<div class="tgme_widget_message" data-post="NajmiddinTURON/10">
+ <div class="tgme_widget_message_text">Kuz keldi bog'larga sekin,<br>Yaproqlar to'kildi oltin,<br>Ko'nglimda bir sog'inch tetik,<br>Seni kutdim, kutdim tun-tun.</div>
+ <a class="tgme_widget_message_date"><time datetime="{iso(3)}"></time></a></div>
+<div class="tgme_widget_message" data-post="NajmiddinTURON/11">
+ <div class="tgme_widget_message_text">Reklama! Kanalga obuna bo'ling, chegirma bor https://x.uz</div>
+ <a class="tgme_widget_message_date"><time datetime="{iso(2)}"></time></a></div>
+<div class="tgme_widget_message" data-post="NajmiddinTURON/12">
+ <div class="tgme_widget_message_forwarded_from">x</div>
+ <div class="tgme_widget_message_text">a<br>b<br>c<br>d</div>
+ <a class="tgme_widget_message_date"><time datetime="{iso(1)}"></time></a></div>
+<div class="tgme_widget_message" data-post="NajmiddinTURON/13">
+ <div class="tgme_widget_message_text">Oy chiqdi, yulduz yig'ladi,<br>Daryo bo'yi jim qoldi,<br>Bir qo'shiq dilni tig'ladi,<br>Sening noming yod qoldi.</div>
+ <a class="tgme_widget_message_date"><time datetime="{iso(5)}"></time></a></div>
+</html>"""
+
+posts = scraper.parse_channel_html(HTML, "NajmiddinTURON")
+assert [p.post_id for p in posts] == ["NajmiddinTURON/10", "NajmiddinTURON/11", "NajmiddinTURON/13"], posts
+assert posts[0].channel_title == "Najmiddin Turon"
+assert "\n" in posts[0].text
+poems = [p for p in posts if scraper.looks_like_poem(p.text)]
+assert [p.post_id for p in poems] == ["NajmiddinTURON/10", "NajmiddinTURON/13"], poems
+
+main.fetch_all = lambda chs: posts
+calls = []
+def fake_text(prompt, as_json=False, temperature=0.4):
+    calls.append(prompt[:40])
+    if "baholab" in prompt:
+        return {"items": [{"id": "NajmiddinTURON/10", "is_poem": True, "score": 8},
+                          {"id": "NajmiddinTURON/13", "is_poem": True, "score": 6}]}
+    if "musahhih" in prompt:
+        return {"text": "Kuz keldi bog'larga sekin,\nYaproqlar to'kildi oltin,\nKo'nglimda bir sog'inch tetik,\nSeni kutdim, kutdim tun-tun.", "fixes": [], "ok_to_publish": True}
+    return "Sarlavha\n\nKirish matni <test>.\n\nManbalar: ..."
+gemini.text = fake_text
+gemini.image = lambda prompt, aspect="4:5": b"\x89PNG fake"
+
+main.main(["post"])
+st = json.load(open(config.STATE_PATH))
+assert st["posted"] == ["NajmiddinTURON/10"], st["posted"]
+main.main(["post"])
+st = json.load(open(config.STATE_PATH))
+assert st["posted"] == ["NajmiddinTURON/10", "NajmiddinTURON/13"], st["posted"]
+main.main(["post"])  # nomzod qolmadi
+main.main(["article"])
+st = json.load(open(config.STATE_PATH))
+day = main.today_tashkent()
+assert st["articles"][day]["status"] == "pending"
+
+# Tasdiqlash: begona foydalanuvchi va Bekzod
+class FakeTG(main.Telegram):
+    def get_updates(self, offset):
+        return [
+            {"update_id": 5, "callback_query": {"id": "a", "from": {"id": 999}, "data": f"approve:{day}",
+                                                "message": {"chat": {"id": 999}, "message_id": 1}}},
+            {"update_id": 6, "callback_query": {"id": "b", "from": {"id": 111}, "data": f"approve:{day}",
+                                                "message": {"chat": {"id": 111}, "message_id": 2}}},
+        ]
+s = main.load_state(); main.cmd_approvals(s, FakeTG()); main.save_state(s)
+st = json.load(open(config.STATE_PATH))
+assert st["articles"][day]["status"] == "approved" and st["update_offset"] == 6
+print("HAMMA SINOVLAR O'TDI")

@@ -1,0 +1,67 @@
+name: MAJOLIS UN-NAFOIS postlari
+
+on:
+  schedule:
+    # GitHub cron UTC da ishlaydi. Toshkent = UTC+5.
+    - cron: "0 3,5,7,9,11,13 * * *"   # she'rlar: 08,10,12,14,16,18 (Toshkent)
+    - cron: "0 15 * * *"               # kunlik maqola Bekzodga: 20:00 (Toshkent)
+    - cron: "30 3-19 * * *"            # tasdiqlash tugmasini tekshirish: har soat 08:30–00:30
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "post | article | approvals"
+        required: true
+        default: post
+      dry_run:
+        description: "1 = Telegramga yubormasdan sinash"
+        required: true
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: majolis
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Buyruqni aniqlash
+        id: cmd
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "command=${{ inputs.command }}" >> "$GITHUB_OUTPUT"
+            echo "dry=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+          else
+            case "${{ github.event.schedule }}" in
+              "0 3,5,7,9,11,13 * * *") echo "command=post" >> "$GITHUB_OUTPUT" ;;
+              "0 15 * * *")            echo "command=article" >> "$GITHUB_OUTPUT" ;;
+              *)                       echo "command=approvals" >> "$GITHUB_OUTPUT" ;;
+            esac
+            echo "dry=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Ishga tushirish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+          TARGET_CHANNEL: ${{ vars.TARGET_CHANNEL }}
+          IMAGES_ENABLED: ${{ vars.IMAGES_ENABLED || '1' }}
+          DRY_RUN: ${{ steps.cmd.outputs.dry }}
+        run: python -m bot.main ${{ steps.cmd.outputs.command }}
+      - name: Holatni saqlash
+        if: always() && steps.cmd.outputs.dry != '1'
+        run: |
+          git config user.name "majolis-bot"
+          git config user.email "majolis-bot@users.noreply.github.com"
+          git add state/state.json
+          git diff --cached --quiet || (git commit -m "holat yangilandi [skip ci]" && git pull --rebase && git push)
