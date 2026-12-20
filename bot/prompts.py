@@ -15,6 +15,7 @@ Qoidalar:
 - Faqat aniq imlo xatolarini tuzat (masalan, o' / g' belgilari, tutuq belgisi, qo'shib/ajratib yozish, tasodifiy harf xatolari).
 - So'zlarni almashtirma, satrlarni o'zgartirma, tinish belgilarini faqat aniq xato bo'lsa tuzat. Satr bo'linishini saqla.
 - Shoirona erkinlik va sheva so'zlariga tegma.
+- Ö, Ğ, Ş, Ç harflari yangilangan rasmiy alifbo, ularni xato hisoblama.
 - Agar matn kirill yozuvida bo'lsa, uni lotin yozuviga aniq o'gir (o‘, g‘, sh, ch bilan); so'zlarni o'zgartirma.
 Faqat JSON qaytar:
 {{"text": "<tuzatilgan to'liq matn>", "fixes": ["eski -> yangi", ...], "ok_to_publish": true, "problem": ""}}
@@ -40,6 +41,8 @@ _ARTICLE_RULES = """Talablar (adabiy tahrir qoidalari):
 - Tahlil o'qlari: mavzu va g'oya; lirik qahramon va kechinma; obrazlar tizimi; badiiy san'atlar (tashbeh, istiora, sifatlash, tazod, takror, intoq va h.k.) aniq misol bilan; vazn (barmoq: hijolar soni va turoq; aruz; yoki erkin she'r ohangi) va qofiya tizimi aniq satrlar bilan; kompozitsiya; til sofligi.
 - Faqat aniq bilgan nazariy manbalarga tayan (masalan, adabiyotshunos va asar nomi). Bilmasang manba keltirma. Hech qanday iqtibos, sana yoki manbani O'YLAB TOPMA.
 - Markdown, yulduzcha, emoji ishlatma. Oddiy matn yoz.
+- MUHIM: Ö, Ğ, Ş, Ç harflari 2026-yil 21-oktabr qonuni bilan joriy etilgan yangilangan o'zbek alifbosidir. Ularni xato deb hisoblama va imlo haqida gapirganda bu harflarni tanqid qilma.
+- Vazn haqida gapirganda quyida berilgan avtomatik hisoblangan hijo sonlariga tayan, o'zing qayta sanama.
 """
 
 ARTICLE_BEST = """Sen tajribali o'zbek adabiyotshunosi va adabiy muharrirsan. MAJOLIS UN-NAFOIS adabiy kanali uchun bugungi eng yaxshi
@@ -47,6 +50,9 @@ she'r haqida chuqur tahliliy maqola yoz. Maqsad: she'rning badiiy yutuqlarini da
 """ + _ARTICLE_RULES + """
 SHE'R — muallif: {author}, havola: {url}
 {text}
+
+SATRLARNING HIJO SONI (avtomatik hisoblangan):
+{syllables}
 """
 
 ARTICLE_WORST = """Sen tajribali o'zbek adabiyotshunosi va adabiy muharrirsan. MAJOLIS UN-NAFOIS adabiy kanali uchun bugun
@@ -57,6 +63,9 @@ muvaffaqiyatli jihatni ham tan ol. Sarlavhada "eng yomon" degan so'zni ishlatma.
 """ + _ARTICLE_RULES + """
 SHE'R — muallif: {author}, havola: {url}
 {text}
+
+SATRLARNING HIJO SONI (avtomatik hisoblangan):
+{syllables}
 """
 
 EDIT = """Sen bosh adabiy muharrirsan. Quyidagi tahliliy maqolani nashrga tayyorla:
@@ -64,7 +73,8 @@ EDIT = """Sen bosh adabiy muharrirsan. Quyidagi tahliliy maqolani nashrga tayyor
 - takror va suv gaplarni olib tashla; mantiqiy izchillikni ta'minla;
 - har bir « » iqtibosini asl she'r bilan solishtir: asl matnda yo'q iqtibosni aynan asl satr bilan almashtir yoki olib tashla;
 - tekshirib bo'lmaydigan yoki shubhali manba, sana, nomlarni olib tashla;
-- tuzilma va hajmni (2800-3600 belgi) saqla; Markdown ishlatma; lotin yozuvida (o‘, g‘, sh, ch) yoz.
+- Ö, Ğ, Ş, Ç harflarini (yangilangan rasmiy alifbo) xato deb ko'rsatgan gaplarni olib tashla;
+- tuzilma va hajmni saqla, hajm 3600 belgidan oshmasin (oshsa qisqartir); Markdown ishlatma; lotin yozuvida (o‘, g‘, sh, ch) yoz.
 Faqat tayyor maqola matnini qaytar, izohsiz.
 
 ASL SHE'R:

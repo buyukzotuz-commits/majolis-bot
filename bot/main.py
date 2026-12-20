@@ -173,15 +173,38 @@ def _norm(t: str) -> str:
 
 
 def missing_quotes(article: str, poem: str) -> list[str]:
-    """Maqoladagi « » iqtiboslardan asl she'rda yo'qlarini qaytaradi."""
+    """Maqoladagi « » iqtiboslardan asl she'rda yo'qlarini qaytaradi ("a / b" ko'rinishidagi har bo'lak alohida tekshiriladi)."""
     src = _norm(poem)
-    return [q for q in _QUOTE_RE.findall(article) if _norm(q) and _norm(q) not in src]
+    bad = []
+    for q in _QUOTE_RE.findall(article):
+        pieces = [_norm(x) for x in q.split("/")]
+        if any(x and x not in src for x in pieces):
+            bad.append(q)
+    return bad
+
+
+_VOWELS = set("aeiouöAEIOUÖ")
+
+
+def syllable_table(poem: str) -> str:
+    """Barmoq vazni uchun har satrdagi hijo (unli) sonini hisoblaydi."""
+    rows = []
+    for line in to_new_alphabet(poem).splitlines():
+        if line.strip():
+            rows.append(f"{sum(ch in _VOWELS for ch in line)} hijo | {line.strip()}")
+        else:
+            rows.append("")
+    return "\n".join(rows)
 
 
 def write_article(kind: str, p: SourcePost) -> tuple[str, list[str]]:
     tmpl = prompts.ARTICLE_BEST if kind == "best" else prompts.ARTICLE_WORST
-    draft = gemini.text(tmpl.format(author=p.channel_title, url=p.url, text=p.text), temperature=0.6)
+    draft = gemini.text(tmpl.format(author=p.channel_title, url=p.url, text=p.text,
+                                    syllables=syllable_table(p.text)), temperature=0.6)
     edited = gemini.text(prompts.EDIT.format(poem=p.text, article=draft), temperature=0.2) or draft
+    if len(edited) > 3800:
+        edited = gemini.text("Quyidagi maqolani mazmunini saqlab, 3400 belgigacha qisqartir. Faqat matnni qaytar.\n\n"
+                             + edited, temperature=0.2) or edited
     return edited, missing_quotes(edited, p.text)
 
 

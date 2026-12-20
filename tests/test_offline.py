@@ -73,6 +73,9 @@ assert st["articles"][f"{day}-worst"]["publish_at"] == f"{day}T18:00"
 # Iqtibos tekshiruvi
 assert main.missing_quotes("«Kuz keldi bog‘larga sekin» va «Yo'q satr»", "Kuz keldi bog'larga sekin,\nX") == ["Yo'q satr"]
 
+assert main.missing_quotes("«bovurim / Simobday»", "Ungaça çidayver, bovurim,\nSimobday yutilsa") == []
+assert main.syllable_table("Ungaça çidayver, bovurim,").startswith("9 hijo")
+
 class FakeTG(main.Telegram):
     def get_updates(self, offset):
         return [
