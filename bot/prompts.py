@@ -31,23 +31,45 @@ Poem (Uzbek):
 {poem}
 """
 
-ARTICLE = """Sen o'zbek adabiyotshunosisan. Bugun MAJOLIS UN-NAFOIS kanali uchun bugungi she'rlar orasidan tanlangan
-ENG YAXSHI va ENG ZAIF she'r haqida jiddiy, xolis va hurmatli tahliliy maqola yoz.
+_ARTICLE_RULES = """Talablar (adabiy tahrir qoidalari):
+- Til: sof adabiy o'zbek tili, lotin yozuvi (o‘, g‘, sh, ch bilan yoz; keyin avtomatik yangi alifboga o'giriladi). Imlo, tinish belgilari va uslub xatosiz.
+- Ilmiy-ommabop, salmoqli uslub: jargon, ortiqcha maqtov, quruq umumiy gaplar, takrorlar bo'lmasin. Gaplar aniq va mantiqan bog'langan bo'lsin.
+- Hajm: 2800-3600 belgi.
+- Tuzilma: sarlavha (alohida qator, qo'shtirnoqsiz); kirish (1 xatboshi); 3-4 tahliliy xatboshi; xulosa; oxirida "Manba:" qatori (muallif va havola).
+- Har bir fikrni she'rdan aynan olingan iqtibos bilan asosla. Iqtibosni « » ichida, harfma-harf asl matndagidek keltir (kirill bo'lsa lotinga o'girib). O'zgartirma, qisqartirma.
+- Tahlil o'qlari: mavzu va g'oya; lirik qahramon va kechinma; obrazlar tizimi; badiiy san'atlar (tashbeh, istiora, sifatlash, tazod, takror, intoq va h.k.) aniq misol bilan; vazn (barmoq: hijolar soni va turoq; aruz; yoki erkin she'r ohangi) va qofiya tizimi aniq satrlar bilan; kompozitsiya; til sofligi.
+- Faqat aniq bilgan nazariy manbalarga tayan (masalan, adabiyotshunos va asar nomi). Bilmasang manba keltirma. Hech qanday iqtibos, sana yoki manbani O'YLAB TOPMA.
+- Markdown, yulduzcha, emoji ishlatma. Oddiy matn yoz.
+"""
 
-Talablar:
-- Til: adabiy o'zbek tili, lotin yozuvi, imlo xatosiz.
-- Hajm: 2500-3300 belgi (Telegram xabari sig'ishi uchun).
-- Tuzilma: sarlavha; qisqa kirish; "Eng yaxshi she'r" bo'limi; "Ko'proq mehnat talab qiladigan she'r" bo'limi; xulosa.
-- Har bir fikrni she'rdan aniq iqtibos bilan asosla (iqtiboslarni « » ichida, aynan matndan ol, o'zgartirma).
-- Vazn (barmoq/aruz yoki erkin), qofiya, obraz, badiiy san'atlar (tashbeh, istiora, tazod va h.k.), kompozitsiya, til sofligini tahlil qil.
-- Zaif she'r muallifiga hurmat bilan, konstruktiv yoz: kamchilik va uni qanday yaxshilash mumkinligini ko'rsat. Kamsitma.
-- Nazariy manbaga tayansang, faqat aniq bilganingni keltir (masalan, muallif va asar nomi). Manba yoki iqtibos O'YLAB TOPMA.
-- Oxirida "Manbalar:" qatori bo'lsin va ikkala she'rning havolasi va muallifi yozilsin.
-- Markdown ishlatma, oddiy matn yoz. Sarlavhalarni alohida qatorda yoz.
+ARTICLE_BEST = """Sen tajribali o'zbek adabiyotshunosi va adabiy muharrirsan. MAJOLIS UN-NAFOIS adabiy kanali uchun bugungi eng yaxshi
+she'r haqida chuqur tahliliy maqola yoz. Maqsad: she'rning badiiy yutuqlarini dalil bilan ochib berish, o'quvchining didini tarbiyalash.
+""" + _ARTICLE_RULES + """
+SHE'R — muallif: {author}, havola: {url}
+{text}
+"""
 
-ENG YAXSHI SHE'R — muallif: {best_author}, havola: {best_url}
-{best_text}
+ARTICLE_WORST = """Sen tajribali o'zbek adabiyotshunosi va adabiy muharrirsan. MAJOLIS UN-NAFOIS adabiy kanali uchun bugun
+ko'proq ishlov talab qiladigan she'r haqida xolis, hurmatli va konstruktiv tahliliy maqola yoz.
+Maqsad: muallifni kamsitmasdan, aniq kamchiliklarni (vazn buzilishi, qofiya zaifligi, siyqa obrazlar, mantiqiy uzilish,
+til xatolari) dalil bilan ko'rsatish va har biri uchun qanday yaxshilash mumkinligini taklif qilish. Avval she'rdagi
+muvaffaqiyatli jihatni ham tan ol. Sarlavhada "eng yomon" degan so'zni ishlatma.
+""" + _ARTICLE_RULES + """
+SHE'R — muallif: {author}, havola: {url}
+{text}
+"""
 
-ENG ZAIF SHE'R — muallif: {worst_author}, havola: {worst_url}
-{worst_text}
+EDIT = """Sen bosh adabiy muharrirsan. Quyidagi tahliliy maqolani nashrga tayyorla:
+- imlo, tinish belgilari, uslub va grammatik xatolarni tuzat; og'ir va noaniq gaplarni ravonlashtir;
+- takror va suv gaplarni olib tashla; mantiqiy izchillikni ta'minla;
+- har bir « » iqtibosini asl she'r bilan solishtir: asl matnda yo'q iqtibosni aynan asl satr bilan almashtir yoki olib tashla;
+- tekshirib bo'lmaydigan yoki shubhali manba, sana, nomlarni olib tashla;
+- tuzilma va hajmni (2800-3600 belgi) saqla; Markdown ishlatma; lotin yozuvida (o‘, g‘, sh, ch) yoz.
+Faqat tayyor maqola matnini qaytar, izohsiz.
+
+ASL SHE'R:
+{poem}
+
+MAQOLA:
+{article}
 """

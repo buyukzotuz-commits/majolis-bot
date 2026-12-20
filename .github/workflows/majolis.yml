@@ -4,7 +4,7 @@ on:
   schedule:
     # GitHub cron UTC da ishlaydi. Toshkent = UTC+5.
     - cron: "0 3,5,7,9,11,13 * * *"   # she'rlar: 08,10,12,14,16,18 (Toshkent)
-    - cron: "0 15 * * *"               # kunlik maqola Bekzodga: 20:00 (Toshkent)
+    - cron: "0 4 * * *"                # 2 maqola qoralamasi Bekzodga: 09:00 (Toshkent); chiqishi 12:00 va 18:00
     - cron: "30 3-19 * * *"            # tasdiqlash tugmasini tekshirish: har soat 08:30–00:30
   workflow_dispatch:
     inputs:
@@ -44,7 +44,7 @@ jobs:
           else
             case "${{ github.event.schedule }}" in
               "0 3,5,7,9,11,13 * * *") echo "command=post" >> "$GITHUB_OUTPUT" ;;
-              "0 15 * * *")            echo "command=article" >> "$GITHUB_OUTPUT" ;;
+              "0 4 * * *")            echo "command=article" >> "$GITHUB_OUTPUT" ;;
               *)                       echo "command=approvals" >> "$GITHUB_OUTPUT" ;;
             esac
             echo "dry=0" >> "$GITHUB_OUTPUT"

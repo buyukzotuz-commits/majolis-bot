@@ -68,18 +68,27 @@ main.main(["post"])  # nomzod qolmadi
 main.main(["article"])
 st = json.load(open(config.STATE_PATH))
 day = main.today_tashkent()
-assert st["articles"][day]["status"] == "pending"
+assert st["articles"][f"{day}-best"]["status"] == "pending"
+assert st["articles"][f"{day}-worst"]["publish_at"] == f"{day}T18:00"
+# Iqtibos tekshiruvi
+assert main.missing_quotes("«Kuz keldi bog‘larga sekin» va «Yo'q satr»", "Kuz keldi bog'larga sekin,\nX") == ["Yo'q satr"]
 
-# Tasdiqlash: begona foydalanuvchi va Bekzod
 class FakeTG(main.Telegram):
     def get_updates(self, offset):
         return [
-            {"update_id": 5, "callback_query": {"id": "a", "from": {"id": 999}, "data": f"approve:{day}",
+            {"update_id": 5, "callback_query": {"id": "a", "from": {"id": 999}, "data": f"approve:{day}-best",
                                                 "message": {"chat": {"id": 999}, "message_id": 1}}},
-            {"update_id": 6, "callback_query": {"id": "b", "from": {"id": 111}, "data": f"approve:{day}",
+            {"update_id": 6, "callback_query": {"id": "b", "from": {"id": 111}, "data": f"approve:{day}-best",
                                                 "message": {"chat": {"id": 111}, "message_id": 2}}},
+            {"update_id": 7, "callback_query": {"id": "c", "from": {"id": 111}, "data": f"approve:{day}-worst",
+                                                "message": {"chat": {"id": 111}, "message_id": 3}}},
         ]
-s = main.load_state(); main.cmd_approvals(s, FakeTG()); main.save_state(s)
+s = main.load_state()
+s["articles"][f"{day}-best"]["publish_at"] = "2000-01-01T12:00"   # vaqti o'tgan
+s["articles"][f"{day}-worst"]["publish_at"] = "2999-01-01T18:00"  # hali vaqti kelmagan
+main.cmd_approvals(s, FakeTG()); main.save_state(s)
 st = json.load(open(config.STATE_PATH))
-assert st["articles"][day]["status"] == "approved" and st["update_offset"] == 6
+assert st["articles"][f"{day}-best"]["status"] == "published", st["articles"][f"{day}-best"]["status"]
+assert st["articles"][f"{day}-worst"]["status"] == "approved"
+assert st["update_offset"] == 7
 print("HAMMA SINOVLAR O'TDI")

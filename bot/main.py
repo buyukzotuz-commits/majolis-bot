@@ -8,6 +8,7 @@ Buyruqlar:
 from __future__ import annotations
 
 import html
+import re
 import json
 import os
 import sys
@@ -158,38 +159,89 @@ def cmd_post(st: dict, tg: Telegram):
     print("Nomzodlar tekshiruvdan o'tmadi.")
 
 
-# ---------------- kunlik maqola ----------------
+# ---------------- kunlik maqolalar ----------------
+# Bekzod (2026-12-20): kuniga 2 maqola — 12:00 da eng yaxshi, 18:00 da eng zaif she'r tahlili.
+ARTICLE_SLOTS = {"best": "12:00", "worst": "18:00"}
+ARTICLE_LABEL = {"best": "Eng yaxshi she'r tahlili", "worst": "Ishlov talab qiladigan she'r tahlili"}
+
+_QUOTE_RE = re.compile(r"«([^»]{3,400})»")
+
+
+def _norm(t: str) -> str:
+    t = to_new_alphabet(t).lower()
+    return re.sub(r"[^\w]+", " ", t).strip()
+
+
+def missing_quotes(article: str, poem: str) -> list[str]:
+    """Maqoladagi « » iqtiboslardan asl she'rda yo'qlarini qaytaradi."""
+    src = _norm(poem)
+    return [q for q in _QUOTE_RE.findall(article) if _norm(q) and _norm(q) not in src]
+
+
+def write_article(kind: str, p: SourcePost) -> tuple[str, list[str]]:
+    tmpl = prompts.ARTICLE_BEST if kind == "best" else prompts.ARTICLE_WORST
+    draft = gemini.text(tmpl.format(author=p.channel_title, url=p.url, text=p.text), temperature=0.6)
+    edited = gemini.text(prompts.EDIT.format(poem=p.text, article=draft), temperature=0.2) or draft
+    return edited, missing_quotes(edited, p.text)
+
+
 def cmd_article(st: dict, tg: Telegram):
+    """Ertalab ikkala maqola qoralamasini tayyorlab, Bekzodga tasdiqlashga yuboradi."""
     day = today_tashkent()
-    if day in st["articles"]:
-        print(f"{day} uchun maqola allaqachon tayyorlangan.")
-        return
     if not config.ADMIN_CHAT_ID:
         raise RuntimeError("ADMIN_CHAT_ID o'rnatilmagan: maqolani tasdiqlashga yuborib bo'lmaydi")
+    todo = [k for k in ARTICLE_SLOTS if f"{day}-{k}" not in st["articles"]]
+    if not todo:
+        print(f"{day} uchun maqolalar allaqachon tayyorlangan.")
+        return
     poems = collect(1.0)
     score_posts(st, poems)
     r = ranked(st, poems)
     if len(r) < 2:
-        print("Bugun tahlil uchun yetarli she'r yo'q.")
+        print("Tahlil uchun yetarli she'r yo'q.")
         return
-    (bs, best), (ws, worst) = r[0], r[-1]
-    article = gemini.text(prompts.ARTICLE.format(
-        best_author=best.channel_title, best_url=best.url, best_text=best.text,
-        worst_author=worst.channel_title, worst_url=worst.url, worst_text=worst.text,
-    ), temperature=0.5)
-    article = alpha(article)
-    st["articles"][day] = {"status": "pending", "text": article, "best": best.url,
-                           "worst": worst.url, "dm_message_ids": []}
-    head = (f"📝 <b>{day} kunlik maqola — tasdiqlash kutilmoqda</b>\n"
-            f"Eng yaxshi: {html.escape(best.url)} (baho {bs})\n"
-            f"Eng zaif: {html.escape(worst.url)} (baho {ws})\n\n")
-    chunks = split_text(head + html.escape(article, quote=False), 3900)
-    kb = {"inline_keyboard": [[{"text": "✅ Tasdiqlash", "callback_data": f"approve:{day}"},
-                               {"text": "❌ Rad etish", "callback_data": f"reject:{day}"}]]}
-    for i, c in enumerate(chunks):
-        res = tg.send_message(config.ADMIN_CHAT_ID, c, reply_markup=kb if i == len(chunks) - 1 else None)
-        st["articles"][day]["dm_message_ids"].append(res.get("message_id", 0) if isinstance(res, dict) else 0)
-    print(f"Maqola Bekzodga yuborildi ({len(article)} belgi).")
+    picks = {"best": r[0], "worst": r[-1]}
+    for kind in todo:
+        score, p = picks[kind]
+        try:
+            text, bad = write_article(kind, p)
+        except Exception as e:
+            print(f"[ogohlantirish] {kind} maqola yozilmadi: {e}")
+            continue
+        text = alpha(text)
+        aid = f"{day}-{kind}"
+        if config.DRY_RUN:
+            print(f"===== {aid} =====\n{text}\nShubhali iqtiboslar: {bad}\n=====")
+        st["articles"][aid] = {"status": "pending", "text": text, "source": p.url,
+                               "publish_at": f"{day}T{ARTICLE_SLOTS[kind]}"}
+        warn = ""
+        if bad:
+            warn = ("\n⚠️ Asl she'rda topilmagan iqtiboslar (tekshirib ko'ring):\n"
+                    + "\n".join("• " + html.escape(alpha(q), quote=False) for q in bad) + "\n")
+        head = (f"📝 <b>{ARTICLE_LABEL[kind]}</b>\n"
+                f"Chiqish vaqti: {day} {ARTICLE_SLOTS[kind]} (tasdiqlasangiz)\n"
+                f"She'r: {html.escape(p.url)} (baho {score}), {len(text)} belgi\n{warn}\n")
+        chunks = split_text(head + html.escape(text, quote=False), 3900)
+        kb = {"inline_keyboard": [[{"text": "✅ Tasdiqlash", "callback_data": f"approve:{aid}"},
+                                   {"text": "❌ Rad etish", "callback_data": f"reject:{aid}"}]]}
+        for i, c in enumerate(chunks):
+            tg.send_message(config.ADMIN_CHAT_ID, c, reply_markup=kb if i == len(chunks) - 1 else None)
+        print(f"{aid} maqolasi Bekzodga yuborildi ({len(text)} belgi, shubhali iqtibos: {len(bad)}).")
+
+
+def publish_due(st: dict, tg: Telegram):
+    """Tasdiqlangan va vaqti kelgan maqolalarni kanalga chiqaradi."""
+    now = datetime.now(TASHKENT).strftime("%Y-%m-%dT%H:%M")
+    for aid, art in sorted(st["articles"].items()):
+        if art["status"] != "approved" or art.get("publish_at", "") > now:
+            continue
+        sign = f"\n\n{config.TARGET_CHANNEL}" if config.TARGET_CHANNEL.startswith("@") else ""
+        for c in split_text(html.escape(art["text"], quote=False) + sign):
+            tg.send_message(config.TARGET_CHANNEL, c)
+        art["status"] = "published"
+        print(f"{aid} maqolasi kanalga chiqdi.")
+        if config.ADMIN_CHAT_ID:
+            tg.send_message(config.ADMIN_CHAT_ID, f"📢 Maqola kanalga chiqdi: {aid}")
 
 
 # ---------------- tasdiqlash ----------------
@@ -205,29 +257,28 @@ def cmd_approvals(st: dict, tg: Telegram):
         if not cq:
             continue
         if str(cq["from"]["id"]) != str(config.ADMIN_CHAT_ID):
-            tg.answer_callback(cq["id"], "Ruxsat yo'q")
+            tg.answer_callback(cq["id"], "Ruxsat yoʼq")
             continue
-        action, _, day = cq.get("data", "").partition(":")
-        art = st["articles"].get(day)
+        action, _, aid = cq.get("data", "").partition(":")
+        art = st["articles"].get(aid)
         if not art or art["status"] != "pending":
-            tg.answer_callback(cq["id"], "Bu maqola allaqachon ko'rib chiqilgan")
+            tg.answer_callback(cq["id"], "Bu maqola allaqachon koʼrib çiqilgan")
             continue
         chat_id, mid = cq["message"]["chat"]["id"], cq["message"]["message_id"]
+        tg.edit_markup(chat_id, mid)
         if action == "approve":
-            for c in split_text(html.escape(art["text"], quote=False) + (
-                    f"\n\n{config.TARGET_CHANNEL}" if config.TARGET_CHANNEL.startswith("@") else "")):
-                tg.send_message(config.TARGET_CHANNEL, c)
             art["status"] = "approved"
-            tg.answer_callback(cq["id"], "Maqola kanalga chiqarildi")
-            tg.edit_markup(chat_id, mid)
-            tg.send_message(chat_id, f"✅ {day} maqolasi kanalga chiqarildi.")
+            when = art.get("publish_at", "").replace("T", " ")
+            tg.answer_callback(cq["id"], "Tasdiqlandi")
+            tg.send_message(chat_id, f"✅ Tasdiqlandi. Maqola {when} da chiqadi "
+                                     f"(vaqti oʼtgan boʼlsa, bir soat ichida).")
         elif action == "reject":
             art["status"] = "rejected"
             tg.answer_callback(cq["id"], "Rad etildi")
-            tg.edit_markup(chat_id, mid)
-            tg.send_message(chat_id, f"❌ {day} maqolasi chiqarilmadi.")
+            tg.send_message(chat_id, f"❌ {aid} maqolasi chiqarilmaydi.")
+    publish_due(st, tg)
     # Eski maqola matnlarini saqlamaymiz (repo hajmi uchun)
-    for d in sorted(st["articles"])[:-14]:
+    for d in sorted(st["articles"])[:-28]:
         st["articles"].pop(d)
 
 
