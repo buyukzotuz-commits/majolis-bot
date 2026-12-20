@@ -1,7 +1,131 @@
 {
- "posted": [],
- "post_log": [],
- "scores": {},
+ "posted": [
+  "NajmiddinTURON/1747"
+ ],
+ "post_log": [
+  {
+   "post_id": "NajmiddinTURON/1747",
+   "channel": "NajmiddinTURON",
+   "at": "2026-12-20T21:09+05:00"
+  }
+ ],
+ "scores": {
+  "NajmiddinTURON/1743": {
+   "score": 8,
+   "is_poem": true,
+   "reason": "Tasavvufiy motivlar, Mashrab obrazi va dinamik aruz/barmak vazniga yaqin ritm. Maromli takror va ta'sirchan ruhiyat mavjud."
+  },
+  "NajmiddinTURON/1744": {
+   "score": 8,
+   "is_poem": true,
+   "reason": "Etnografik detallar va maishiy tushunchalar (o'rmak, jurvoldiz, patak paxta) orqali momo obrazini juda jonli va samimiy yaratgan."
+  },
+  "NajmiddinTURON/1747": {
+   "score": 9,
+   "is_poem": true,
+   "reason": "Chidam va sabr fojiasini ijtimoiy-falsafiy darajada yoritgan. Obrazlar teran, ritmik oqim va yakuniy xulosa nihoyatda kuchli."
+  },
+  "islomjon_ijodi/460": {
+   "score": 7,
+   "is_poem": true,
+   "reason": "An'anaviy ishqiy lirika, vazn va qofiya joyida. Biroq ba'zi tasvirlar biroz ma'lum va takroriy qarashlardan iborat."
+  },
+  "IslomAli_shoir/1249": {
+   "score": 5,
+   "is_poem": true,
+   "reason": "Ikki satrlik ixcham fikr/hikmat, ammo mustaqil va tugal she'riy shakl sifatida yetarlicha badiiy qamrovga ega emas."
+  },
+  "jontemir_t/4536": {
+   "score": 9,
+   "is_poem": true,
+   "reason": "Qishloq va shahar zidiyati, bolalik sog'inchi va ruhiy iztirob favqulodda samimiy, o'ziga xos va ta'sirchan obrazlarda chizilgan."
+  },
+  "jontemir_t/4539": {
+   "score": 0,
+   "is_poem": false,
+   "reason": "Kitob taqdimoti va sotuvi haqidagi e'lon/reklama matni."
+  },
+  "jontemir_t/4544": {
+   "score": 8,
+   "is_poem": true,
+   "reason": "Erotik-falsafiy dramatiom, Mashrab va Havvo itshorasi orqali gunoh va poklik poetikasini yaxshi ochib bergan."
+  },
+  "FeruzaXayrullayeva/4541": {
+   "score": 8,
+   "is_poem": true,
+   "reason": "Psixologik teran erkin she'r. Ichki dunyo va bolalik fojiasi haqidagi metoforalar ta'sirchan."
+  },
+  "FeruzaXayrullayeva/4546": {
+   "score": 7,
+   "is_poem": true,
+   "reason": "Vohid Luqmonov qalamiga mansub erkin she'r. Jismoniy va ruhiy og'riqning poetik ifodasi aniq chizilgan."
+  },
+  "suhrob_ziyo1/3871": {
+   "score": 0,
+   "is_poem": false,
+   "reason": "Kitob buyurtmasi va yetkazib berish haqidagi shaxsiy qayd."
+  },
+  "suhrob_ziyo1/3873": {
+   "score": 0,
+   "is_poem": false,
+   "reason": "Televizion ko'rsatuv anonsi va shoir haqida ma'lumot matni."
+  },
+  "Feruz_Nematullayev/5220": {
+   "score": 7,
+   "is_poem": true,
+   "reason": "Falsafiy va biroz absurd poetik qarash. Obrazlar kutilmagan va o'zgacha."
+  },
+  "Feruz_Nematullayev/5221": {
+   "score": 6,
+   "is_poem": true,
+   "reason": "Hazil-mutoyiba tarzida yozilgan to'rtlik, badiiy salmog'i yengil."
+  },
+  "Feruz_Nematullayev/5224": {
+   "score": 7,
+   "is_poem": true,
+   "reason": "Avangard va ekspressionistik uslubdagi modern she'r. Tasvirlar juda murakkab va noan'anaviy."
+  },
+  "Feruz_Nematullayev/5227": {
+   "score": 6,
+   "is_poem": true,
+   "reason": "Ijtimoiy pironiya unsurlari bor quvnoq-ma'yus to'rtliklar."
+  },
+  "mehrinoz_abbos/1167": {
+   "score": 5,
+   "is_poem": true,
+   "reason": "Ikki qatorli she'riy parcha, tuyg'u bor, lekin tugal poetik tuzilish emas."
+  },
+  "mehrinoz_abbos/1168": {
+   "score": 7,
+   "is_poem": true,
+   "reason": "Samimiy, yengil o'qiladigan an'anaviy lirik she'r, ritm va qofiya toza."
+  },
+  "mehrinoz_abbos/1169": {
+   "score": 0,
+   "is_poem": false,
+   "reason": "Lirik izhor shaklidagi nasriy status/ibora."
+  },
+  "Muhammad_Hodiy/914": {
+   "score": 8,
+   "is_poem": true,
+   "reason": "Yangi avlod poeziyasiga xos syurrealistik obrazlar (baliqlar tahorati, o'rgimchak notasi) va go'zal yakuniy majoz."
+  },
+  "kumush_abdusalomova/1557": {
+   "score": 0,
+   "is_poem": false,
+   "reason": "Qo'shiqdan keltirilgan qisqa iqtibos va audio ijro posti."
+  },
+  "Shodmonqul_SALOM/3402": {
+   "score": 0,
+   "is_poem": false,
+   "reason": "Shoirning kundalik daftari va adabiy-falsafiy qarashlaridan olingan nasriy matn."
+  },
+  "Eshqobil_Shukur_ijodi/1456": {
+   "score": 9,
+   "is_poem": true,
+   "reason": "Mifologik va tasavvufiy ramzlar (Xizr, 70 buloq, 40 ming farishta) bilan boyitilgan, ritmi va radifi juda ta'sirchan yuksak badiiy namuna."
+  }
+ },
  "articles": {},
  "update_offset": 0
 }
