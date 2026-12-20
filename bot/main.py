@@ -15,7 +15,8 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from . import config, gemini, prompts
-from .scraper import SourcePost, age_days, fetch_all, looks_like_poem
+from .scraper import SourcePost, age_days, download, fetch_all, looks_like_poem
+from .translit import to_new_alphabet
 from .telegram_api import CAPTION_LIMIT, Telegram, split_text
 
 TASHKENT = ZoneInfo(config.TZ)
@@ -93,16 +94,22 @@ def ranked(st: dict, posts: list[SourcePost]) -> list[tuple[int, SourcePost]]:
 
 
 # ---------------- post yozish ----------------
+def alpha(text: str) -> str:
+    return to_new_alphabet(text) if config.NEW_ALPHABET else text
+
+
 def credit_block(p: SourcePost) -> str:
     sign = f"\n\n{config.TARGET_CHANNEL}" if config.TARGET_CHANNEL.startswith("@") else ""
-    return (f"\n\n✍️ <b>{html.escape(p.channel_title)}</b>\n"
+    return (f"\n\n✍️ <b>{html.escape(alpha(p.channel_title))}</b>\n"
             f"🔗 <a href=\"{html.escape(p.url)}\">Manba</a>{sign}")
 
 
 def publish_poem(tg: Telegram, p: SourcePost, text: str):
-    body = html.escape(text, quote=False) + credit_block(p)
+    body = html.escape(alpha(text), quote=False) + credit_block(p)
     img = None
-    if config.IMAGES_ENABLED:
+    if config.COPY_SOURCE_PHOTO and p.photo:
+        img = download(p.photo)
+    if img is None and config.IMAGES_ENABLED:
         try:
             img = gemini.image(prompts.IMAGE.format(poem=text[:1500]))
         except Exception as e:
@@ -170,6 +177,7 @@ def cmd_article(st: dict, tg: Telegram):
         best_author=best.channel_title, best_url=best.url, best_text=best.text,
         worst_author=worst.channel_title, worst_url=worst.url, worst_text=worst.text,
     ), temperature=0.5)
+    article = alpha(article)
     st["articles"][day] = {"status": "pending", "text": article, "best": best.url,
                            "worst": worst.url, "dm_message_ids": []}
     head = (f"📝 <b>{day} kunlik maqola — tasdiqlash kutilmoqda</b>\n"

@@ -55,7 +55,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
           TARGET_CHANNEL: ${{ vars.TARGET_CHANNEL || secrets.TARGET_CHANNEL }}
-          IMAGES_ENABLED: ${{ vars.IMAGES_ENABLED || '1' }}
+          IMAGES_ENABLED: ${{ vars.IMAGES_ENABLED || '0' }}
           DRY_RUN: ${{ steps.cmd.outputs.dry }}
         run: python -m bot.main ${{ steps.cmd.outputs.command }}
       - name: Holatni saqlash

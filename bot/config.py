@@ -23,7 +23,11 @@ TARGET_CHANNEL = os.environ.get("TARGET_CHANNEL", "")
 
 # --- Oddiy sozlamalar ---
 DRY_RUN = os.environ.get("DRY_RUN", "0") == "1"  # 1 bo'lsa Telegramga hech narsa yuborilmaydi
-IMAGES_ENABLED = os.environ.get("IMAGES_ENABLED", "1") == "1"
+# Sun'iy rasm (Gemini) Bekzod so'rovi bilan o'chirilgan. Manba postda rasm bo'lsa, o'sha ko'chiriladi.
+IMAGES_ENABLED = os.environ.get("IMAGES_ENABLED", "0") == "1"
+COPY_SOURCE_PHOTO = os.environ.get("COPY_SOURCE_PHOTO", "1") == "1"
+# Yangilangan o'zbek alifbosi (Ö, Ğ, Ş, Ç)
+NEW_ALPHABET = os.environ.get("NEW_ALPHABET", "1") == "1"
 FIX_TYPOS = os.environ.get("FIX_TYPOS", "1") == "1"  # faqat aniq imlo xatolari tuzatiladi
 MAX_POST_AGE_DAYS = int(os.environ.get("MAX_POST_AGE_DAYS", "4"))
 MIN_QUALITY = int(os.environ.get("MIN_QUALITY", "6"))  # 1..10, bundan past she'r chiqmaydi

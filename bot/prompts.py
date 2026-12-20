@@ -15,6 +15,7 @@ Qoidalar:
 - Faqat aniq imlo xatolarini tuzat (masalan, o' / g' belgilari, tutuq belgisi, qo'shib/ajratib yozish, tasodifiy harf xatolari).
 - So'zlarni almashtirma, satrlarni o'zgartirma, tinish belgilarini faqat aniq xato bo'lsa tuzat. Satr bo'linishini saqla.
 - Shoirona erkinlik va sheva so'zlariga tegma.
+- Agar matn kirill yozuvida bo'lsa, uni lotin yozuviga aniq o'gir (o‘, g‘, sh, ch bilan); so'zlarni o'zgartirma.
 Faqat JSON qaytar:
 {{"text": "<tuzatilgan to'liq matn>", "fixes": ["eski -> yangi", ...], "ok_to_publish": true, "problem": ""}}
 Agar matnda haqoratli, siyosiy tashviqot yoki reklama bo'lsa "ok_to_publish": false va sababini "problem"ga yoz.

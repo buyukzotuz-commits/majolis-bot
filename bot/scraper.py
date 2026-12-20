@@ -20,6 +20,7 @@ class SourcePost:
     url: str
     text: str
     date: str             # ISO, UTC
+    photo: str = ""       # manba postdagi rasm havolasi (bo'lsa)
 
     def to_dict(self):
         return asdict(self)
@@ -48,6 +49,11 @@ def parse_channel_html(html: str, channel: str) -> list[SourcePost]:
         if not text_el or not time_el:
             continue
         data_post = msg["data-post"]
+        photo = ""
+        ph = msg.select_one(".tgme_widget_message_photo_wrap[style]")
+        if ph:
+            m = re.search(r"url\(['\"]?([^'\")]+)", ph["style"])
+            photo = m.group(1) if m else ""
         posts.append(SourcePost(
             channel=channel,
             channel_title=title,
@@ -55,8 +61,19 @@ def parse_channel_html(html: str, channel: str) -> list[SourcePost]:
             url=f"https://t.me/{data_post}",
             text=_text_of(text_el),
             date=time_el["datetime"],
+            photo=photo,
         ))
     return posts
+
+
+def download(url: str) -> bytes | None:
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+        r.raise_for_status()
+        return r.content
+    except Exception as e:
+        print(f"[ogohlantirish] manba rasmini yuklab bo'lmadi: {e}")
+        return None
 
 
 def fetch_channel(channel: str, session: requests.Session | None = None) -> list[SourcePost]:
