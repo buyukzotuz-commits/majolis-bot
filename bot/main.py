@@ -58,6 +58,13 @@ def collect(max_age_days: float) -> list[SourcePost]:
     return poems
 
 
+def _int(v) -> int:
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return 0
+
+
 def score_posts(st: dict, posts: list[SourcePost]):
     todo = [p for p in posts if p.post_id not in st["scores"]]
     for i in range(0, len(todo), 30):
@@ -70,7 +77,7 @@ def score_posts(st: dict, posts: list[SourcePost]):
             continue
         for it in res.get("items", []):
             if it.get("id") in {p.post_id for p in batch}:
-                st["scores"][it["id"]] = {"score": int(it.get("score", 0)),
+                st["scores"][it["id"]] = {"score": _int(it.get("score")),
                                           "is_poem": bool(it.get("is_poem", True)),
                                           "reason": str(it.get("reason", ""))[:200]}
 
