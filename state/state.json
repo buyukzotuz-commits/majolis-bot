@@ -51,10 +51,11 @@
    "reason": "Etnografik detallar va maishiy tushunchalar (o'rmak, jurvoldiz, patak paxta) orqali momo obrazini juda jonli va samimiy yaratgan."
   },
   "NajmiddinTURON/1747": {
-   "score": 8,
+   "score": 9,
    "is_poem": true,
    "signature": "",
-   "reason": "Kuchli ijtimoiy-falsafiy mazmun, an'anaviy vazn va qofiya tizimi mukammal, obrazlar tizimi izchil."
+   "complete": true,
+   "reason": "Barmoq vazni va qofiya tizimi mukammal, ijtimoiy-falsafiy mazmun teran va obrazli ifodalangan."
   },
   "islomjon_ijodi/460": {
    "score": 8,
@@ -95,7 +96,8 @@
    "score": 8,
    "is_poem": true,
    "signature": "Vohid Luqmonov",
-   "reason": "Eksistensial og'riqning jismoniy va ruhiy tasviri juda ta'sirli, erkin she'r texnikasi mahorat bilan qo'llangan."
+   "complete": true,
+   "reason": "Inson ruhiyatidagi og'riqlar erkin she'r uslubida, fiziologik va ruhiy obrazlar uyg'unligida ta'sirli ochib berilgan."
   },
   "suhrob_ziyo1/3871": {
    "score": 0,
@@ -175,37 +177,43 @@
    "score": 7,
    "is_poem": true,
    "signature": "FERUZŞOH",
-   "reason": "Lirik lavha, tonggi kayfiyat va ruhiy holat uyg'unligi yaxshi, ammo hajman biroz qisqa."
+   "complete": true,
+   "reason": "Lirik lavha, tasviriy detallar va kutilmagan tashbehlar (qahva quyilishi, paxta qovulishi) diqqatga sazovor."
   },
   "Shohsanam_Nishonova/1322": {
-   "score": 7,
+   "score": 6,
    "is_poem": true,
    "signature": "Масиҳуллоҳ",
-   "reason": "An'anaviy lirik yo'nalish, mahzun ohang va qofiya tizimi barqaror, ammo obrazlar biroz an'anaviy."
+   "complete": true,
+   "reason": "An'anaviy uslubda yozilgan, biroq qofiyalar va obrazlar (yillar/yo'llar, judayam/soyam) biroz sodda va takroriy."
   },
   "Nilufar_Ergasheva/1248": {
    "score": 10,
    "is_poem": true,
    "signature": "Şavkat Rahmon",
-   "reason": "Shavkat Rahmonning o'lmas satrlari, har bir so'zda katta badiiy yuk va ijtimoiy-ma'naviy salmoq bor."
+   "complete": true,
+   "reason": "Yuksak badiiy mahorat, Shavkat Rahmon uslubiga xos kuchli ijtimoiy-ishqiy pafos va tiniq obrazlar tizimi."
   },
   "erkinbozorovv/853": {
-   "score": 5,
+   "score": 4,
    "is_poem": true,
    "signature": "",
-   "reason": "Ijtimoiy satira va kesatiq, badiiy jihatdan sodda, ko'proq publitsistik xitobga yaqin."
+   "complete": true,
+   "reason": "Ijtimoiy hajviya yoki kesatiq, badiiy jihatdan o'ta sodda va ko'proq publitsistik xarakterga ega."
   },
   "mehrinoz_abbos/1173": {
    "score": 8,
    "is_poem": true,
    "signature": "✍🏻MehrNoz",
-   "reason": "Intellektual lirikaga xos noziklik, suhbatning abadiyligi g'oyasi va lirik qahramon kechinmalari go'zal ifodalangan."
+   "complete": true,
+   "reason": "Samimiy va intellektual lirik kechinma, suhbat va firoq mavzusi o'ziga xos ohangdorlik bilan yoritilgan."
   },
   "Shodmonqul_SALOM/3405": {
    "score": 9,
    "is_poem": true,
    "signature": "Шодмонқул САЛОМ",
-   "reason": "Kuchli dramatizm va psixologizm, takrorlar orqali emotsional ta'sirchanlikka erishilgan, mahoratli ijro."
+   "complete": true,
+   "reason": "Lirik qahramonning ichki dardi va fojiasi mahorat bilan yetkazilgan, vazn va ohang mutanosibligi yuqori."
   }
  },
  "articles": {
@@ -217,6 +225,15 @@
    "bad_quotes": [],
    "publish_at": "2026-12-21T12:00",
    "nonce": "ff8bd7"
+  },
+  "2026-12-21-worst": {
+   "status": "pending",
+   "text": "Lirik ifoda va şakliy muvozanat: Feruzşoh şeʼriyati haqida mulohazalar\n\nZamonaviy özbek şeʼriyatida lirik qahramonning ruhiy holatini noodatiy obrazlar va kutilmagan taşbehlarga öraş anʼanasi kengayib bormoqda. Feruzşohning uşbu şeʼri ham ana şu izlanişlarning mahsuli bölib, unda tonggi ibodat va insoniy keçinmalar uyğunligi aks ettirilgan. Muallif ilk satrlardanoq kitobxonni öziga xos lirik muhitga olib kiradi. Ayniqsa, «Bomdodning azoni sovudi» tasviri mahoratli topilma bölib, unda tovuş va haroratning sinestetik uyğunligi orqali vaqtning ötişi, tongning sovuq nafasi va azon aytib bölinganidan keyingi sukunat gözal ifodalangan.\n\nBiroq şeʼrning badiiy yaxlitligiga putur yetkazayotgan texnik va mantiqiy kamçiliklar mavjud. Avvalo, vazn masalasiga töxtalsak, şeʼr barmoq vaznining muayyan turoq tizimiga tayanmagan. Birinçi bandda hijo sonlari (9, 8, 10, 9, 10) tartibsiz joylaşgan. Masalan, «Quloqqa quyildi qahva» satri 8 hijo bölsa, undan keyingi «Joynamozning paxtasi qovuldi» satri 10 hijodan iborat. Bunday tafovut şeʼrning musiqiyligini va öqiliş surʼatini buzadi. Adabiyotşunos Izzat Sulton taʼkidlaganidek, şeʼriyatda ritm hissi asosiy örinda turişi lozim. Mazkur şeʼrni bir xil hijo miqdoriga keltiriş orqali ohangdorlikni taʼminlaş mumkin.\n\nQofiya tizimidagi zaiflik ham şeʼrning badiiy qimmatini pasaytirmoqda. Birinçi bandda «qahva» va «farah va» sözlari qofiyadoş qilib olingan. Bu yerda «va» boğlovçisining satr oxirida kelişi uslubiy jihatdan ğaliz körinadi. «Qiroat yasadi farah va» satrida boğlovçining yolğiz qolişi mantiqiy tugallanmaganlik hissini uyğotadi. Şuningdek, «sovudi» va «qovuldi» sözlari orasidagi qofiya ham ohang jihatdan zaif. Buni jarangdorroq juftliklar bilan almaştiriş şeʼr jozibasini oşirgan bölardi.\n\nMantiqiy uzilişlar va obrazlar tizimidagi noaniqliklar ham közga taşlanadi. «Quloqqa quyildi qahva» tasviri bir qaraşda zamonaviy körinsa-da, bomdod azoni va joynamoz tuşunçalari bilan bir kontekstda biroz sunʼiy tuyuladi. Şuningdek, «Suğorildi barmoqlar orasi» satri tahorat jarayoniga işora qilsa-da, u bandning oxirida mantiqan uzilib qolgan. Ikkinçi banddagi «Kötarilar baxtning qorasi» iborasi ham mavhum. Odatda «qorasi» sözi uzoqdan köringan şarpaga nisbatan işlatiladi, ammo baxtning şarpasi nega aynan tongda kötarilişi şeʼriy mantiq bilan yetarli darajada asoslanmagan.\n\nTil va uslub jihatidan şeʼrda ayrim kamçiliklar uçraydi. «Qiroat yasadi farah» birikmasida «yasadi» feʼli sunʼiy qöllangan. Farah (şodlik) yasalmaydi, balki baxş etiladi yoki paydo böladi. Ikkinçi banddagi «Yoruğlik toğlarga in solar» satri esa gözal sifatlaş bölib, bu muallifning tasvirlaş qobiliyati yuqori ekanini körsatadi. Xulosa qilib aytganda, Feruzşoh şeʼriyatida öziga xos lirik ovoz bor, biroq muallif şeʼrning texnik tomonlariga, xususan, vazn va qofiya muvozanatiga hamda obrazlarning mantiqiy zanjiriga jiddiyroq eʼtibor qaratişi lozim. Mazkur şeʼrni qayta işlab, ritmik bir xillikka keltiriş va qofiyalarni pişiqlaş uni mukammal asarga aylantirişi şubhasiz.",
+   "source": "https://t.me/Feruz_Nematullayev/5233",
+   "score": 7,
+   "bad_quotes": [],
+   "publish_at": "2026-12-21T18:00",
+   "nonce": "3e0551"
   }
  },
  "update_offset": 598428290
