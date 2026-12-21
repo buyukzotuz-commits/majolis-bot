@@ -20,8 +20,11 @@ class GeminiError(RuntimeError):
 def _post(model: str, body: dict) -> dict:
     if not config.GEMINI_API_KEY:
         raise GeminiError("GEMINI_API_KEY o'rnatilmagan")
-    r = requests.post(BASE.format(model=model), json=body, timeout=180,
-                      headers={"x-goog-api-key": config.GEMINI_API_KEY})
+    try:
+        r = requests.post(BASE.format(model=model), json=body, timeout=(10, 100),
+                          headers={"x-goog-api-key": config.GEMINI_API_KEY})
+    except requests.RequestException as e:
+        raise TimeoutError(f"{model}: {type(e).__name__}")
     if r.status_code == 404:
         raise LookupError(model)
     if r.status_code in (429, 500, 503):
@@ -34,7 +37,7 @@ def _post(model: str, body: dict) -> dict:
 def _with_fallback(models: list[str], body: dict) -> dict:
     last = None
     for m in models:
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 return _post(m, body)
             except LookupError:
@@ -42,8 +45,8 @@ def _with_fallback(models: list[str], body: dict) -> dict:
                 break
             except TimeoutError as e:
                 # Model band (503) yoki kvota (429): biroz kutib qayta urinamiz, keyin keyingi model
-                print(f"[ogohlantirish] {e}, qayta urinish {attempt + 1}/3")
-                time.sleep(10 * (attempt + 1))
+                print(f"[ogohlantirish] {e}, qayta urinish {attempt + 1}/2")
+                time.sleep(8 * (attempt + 1))
         last = m
     raise GeminiError(f"Hech bir model ishlamadi (oxirgisi: {last})")
 
