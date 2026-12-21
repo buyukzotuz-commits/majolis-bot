@@ -358,6 +358,10 @@ def publish_due(st: dict, tg: Telegram):
 # ---------------- tasdiqlash ----------------
 def cmd_approvals(st: dict, tg: Telegram):
     updates = tg.get_updates(st["update_offset"] + 1 if st["update_offset"] else None)
+    print(f"Telegram yangilanishlari: {len(updates)} ta")
+    for u in updates:
+        cq = u.get("callback_query") or {}
+        print(f"  update {u['update_id']}: {'callback ' + cq.get('data', '') if cq else 'message'}")
     for u in updates:
         st["update_offset"] = max(st["update_offset"], u["update_id"])
         msg = u.get("message")
