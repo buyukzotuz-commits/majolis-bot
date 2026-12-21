@@ -2,7 +2,8 @@
  "posted": [
   "NajmiddinTURON/1747",
   "Nilufar_Ergasheva/1248",
-  "jontemir_t/4536"
+  "jontemir_t/4536",
+  "Eshqobil_Shukur_ijodi/1456"
  ],
  "post_log": [
   {
@@ -19,6 +20,11 @@
    "post_id": "jontemir_t/4536",
    "channel": "jontemir_t",
    "at": "2026-12-21T10:49+05:00"
+  },
+  {
+   "post_id": "Eshqobil_Shukur_ijodi/1456",
+   "channel": "Eshqobil_Shukur_ijodi",
+   "at": "2026-12-21T13:13+05:00"
   }
  ],
  "scores": {
@@ -156,6 +162,11 @@
    "score": 0,
    "is_poem": false,
    "reason": "To'liq she'r emas, ikkilik ko'rinishidagi satirik ibora / nasriy kesatiq."
+  },
+  "mehrinoz_abbos/1173": {
+   "score": 8,
+   "is_poem": true,
+   "reason": "Samimiy tuyg'ular va falsafiy mushohadaga boy erkin vazndagi she'r. Obrazlar ta'sirchan, ohang va hissiy keskinlik yaxshi saqlangan."
   }
  },
  "articles": {
