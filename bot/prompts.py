@@ -39,7 +39,7 @@ _ARTICLE_RULES = """Talablar (adabiy tahrir qoidalari):
 - Til: sof adabiy o'zbek tili, lotin yozuvi (o‘, g‘, sh, ch bilan yoz; keyin avtomatik yangi alifboga o'giriladi). Imlo, tinish belgilari va uslub xatosiz.
 - Ilmiy-ommabop, salmoqli uslub: jargon, ortiqcha maqtov, quruq umumiy gaplar, takrorlar bo'lmasin. Gaplar aniq va mantiqan bog'langan bo'lsin.
 - Hajm: 2800-3600 belgi.
-- Tuzilma: sarlavha (alohida qator, qo'shtirnoqsiz); kirish (1 xatboshi); 3-4 tahliliy xatboshi; xulosa; oxirida "Manba:" qatori (muallif va havola).
+- Tuzilma: sarlavha (alohida qator, qo'shtirnoqsiz); kirish (1 xatboshi, unda muallif ismi va she'r nomi yoki ilk misrasi aniq aytilsin); 3-4 tahliliy xatboshi; xulosa; oxirida "Manba:" qatori (muallif va havola).
 - Har bir fikrni she'rdan aynan olingan iqtibos bilan asosla. Iqtibosni « » ichida, harfma-harf asl matndagidek keltir (kirill bo'lsa lotinga o'girib). O'zgartirma, qisqartirma.
 - Tahlil o'qlari: mavzu va g'oya; lirik qahramon va kechinma; obrazlar tizimi; badiiy san'atlar (tashbeh, istiora, sifatlash, tazod, takror, intoq va h.k.) aniq misol bilan; vazn (barmoq: hijolar soni va turoq; aruz; yoki erkin she'r ohangi) va qofiya tizimi aniq satrlar bilan; kompozitsiya; til sofligi.
 - Faqat aniq bilgan nazariy manbalarga tayan (masalan, adabiyotshunos va asar nomi). Bilmasang manba keltirma. Hech qanday iqtibos, sana yoki manbani O'YLAB TOPMA.

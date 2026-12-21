@@ -137,4 +137,7 @@ n_calls = len(calls)
 main.cmd_article(s, main.Telegram())
 assert all(a["status"] == "pending" for a in s["articles"].values())
 assert len(calls) == n_calls, "qayta yuborishda maqola qayta yozilmasligi kerak"
+h, f = main.article_frame({"source": "https://t.me/NajmiddinTURON/10", "author": "Najmiddin Turon", "title": "Kuz keldi bog'larga sekin,"})
+assert "Tahlil qilinayotgan" in h and "Najmiddin Turon" in h and "https://t.me/NajmiddinTURON/10" in f
+assert main.poem_title("#Yangi\nKAMBAG'ALLIK\nsatr") == "KAMBAG'ALLIK"
 print("HAMMA SINOVLAR O'TDI")

@@ -137,7 +137,7 @@ def publish_poem(tg: Telegram, p: SourcePost, text: str):
         if media and len(media) > 49 * 1024 * 1024:  # Bot API yuklash chegarasi 50 MB
             media, kind = None, None
     if media is None and p.has_video:
-        body += f"\n🎬 <a href=\"{html.escape(p.url)}\">She'rni videoda tinglang</a>"
+        body += f"\n🎬 <a href=\"{html.escape(p.url)}\">" + alpha("She'rni videoda tinglang") + "</a>"
     if media is None and config.COPY_SOURCE_PHOTO and p.photo:
         media = download(p.photo)
         kind = "photo" if media else None
@@ -283,7 +283,8 @@ def _send_draft(st: dict, tg: Telegram, aid: str) -> bool:
     head = (f"📝 <b>{ARTICLE_LABEL[kind]}</b>\n"
             f"Chiqish vaqti: {art['publish_at'].replace('T', ' ')} (tasdiqlasangiz; vaqti o'tgan bo'lsa, tasdiqdan keyin darhol)\n"
             f"She'r: {html.escape(art['source'])}, {len(art['text'])} belgi\n{warn}\n")
-    chunks = split_text(head + html.escape(art["text"], quote=False), 3900)
+    fh, ff = article_frame(art)
+    chunks = split_text(head + fh + html.escape(art["text"], quote=False) + ff, 3900)
     n = art.setdefault("nonce", os.urandom(3).hex())  # eski tugmalar yangi qoralamaga ta'sir qilmasin
     kb = {"inline_keyboard": [[{"text": "✅ Tasdiqlash", "callback_data": f"approve:{aid}:{n}"},
                                {"text": "❌ Rad etish", "callback_data": f"reject:{aid}:{n}"}]]}
@@ -336,8 +337,49 @@ def cmd_article(st: dict, tg: Telegram):
         if config.DRY_RUN:
             print(f"===== {aid} =====\n{text}\nShubhali iqtiboslar: {bad}\n=====")
         st["articles"][aid] = {"status": "undelivered", "text": text, "source": p.url, "score": score,
+                               "author": p.channel_title, "title": poem_title(p.text),
                                "bad_quotes": bad, "publish_at": f"{day}T{ARTICLE_SLOTS[kind]}"}
         _send_draft(st, tg, aid)
+
+
+def poem_title(text: str) -> str:
+    """She'r nomi: birinchi satr (sarlavha yoki ilk misra)."""
+    for line in text.splitlines():
+        line = re.sub(r"#\S+|@\w+|https?://\S+", "", line).strip(" \t\"«»*_")
+        if line:
+            line = line.rstrip(",;:—–- ")
+            return line if len(line) <= 70 else line[:67].rstrip() + "..."
+    return ""
+
+
+def _fill_poem_info(art: dict):
+    """Eski yozuvlarda muallif/sarlavha bo'lmasa, manba kanaldan topib oladi."""
+    if art.get("author") and art.get("title"):
+        return
+    try:
+        ch = art["source"].split("/")[-2]
+        from .scraper import fetch_channel
+        for p in fetch_channel(ch):
+            if p.url == art["source"]:
+                art["author"], art["title"] = p.channel_title, poem_title(p.text)
+                return
+    except Exception as e:
+        print(f"[ogohlantirish] she'r ma'lumoti topilmadi: {e}")
+
+
+def article_frame(art: dict) -> tuple[str, str]:
+    """Bekzod qoidasi (2026-12-21): qaysi she'r tahlil qilinayotgani va manbasi aniq ko'rsatilsin."""
+    _fill_poem_info(art)
+    author = html.escape(alpha(art.get("author", "")), quote=False)
+    title = html.escape(alpha(art.get("title", "")), quote=False)
+    url = html.escape(art["source"])
+    head = "📖 <b>" + alpha("Tahlil qilinayotgan she'r") + ":</b> "
+    head += f"«{title}»" if title else alpha("she'r")
+    if author:
+        head += f" — {author}"
+    head += f"\n🔗 <a href=\"{url}\">" + alpha("She'rni to'liq o'qish (manba)") + "</a>\n\n"
+    foot = f"\n\n📚 <b>Manba:</b> {author + ', ' if author else ''}<a href=\"{url}\">{url}</a>"
+    return head, foot
 
 
 def publish_due(st: dict, tg: Telegram):
@@ -347,7 +389,8 @@ def publish_due(st: dict, tg: Telegram):
         if art["status"] != "approved" or art.get("publish_at", "") > now:
             continue
         sign = f"\n\n{config.TARGET_CHANNEL}" if config.TARGET_CHANNEL.startswith("@") else ""
-        for c in split_text(html.escape(art["text"], quote=False) + sign):
+        head, foot = article_frame(art)
+        for c in split_text(head + html.escape(art["text"], quote=False) + foot + sign):
             tg.send_message(config.TARGET_CHANNEL, c)
         art["status"] = "published"
         print(f"{aid} maqolasi kanalga chiqdi.")
