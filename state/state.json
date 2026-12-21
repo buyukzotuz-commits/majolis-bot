@@ -45,9 +45,10 @@
    "reason": "Etnografik detallar va maishiy tushunchalar (o'rmak, jurvoldiz, patak paxta) orqali momo obrazini juda jonli va samimiy yaratgan."
   },
   "NajmiddinTURON/1747": {
-   "score": 9,
+   "score": 8,
    "is_poem": true,
-   "reason": "Chidam va sabr fojiasini ijtimoiy-falsafiy darajada yoritgan. Obrazlar teran, ritmik oqim va yakuniy xulosa nihoyatda kuchli."
+   "signature": "",
+   "reason": "Kuchli ijtimoiy-falsafiy mazmun, an'anaviy vazn va qofiya tizimi mukammal, obrazlar tizimi izchil."
   },
   "islomjon_ijodi/460": {
    "score": 7,
@@ -70,9 +71,10 @@
    "reason": "Kitob taqdimoti va sotuvi haqidagi e'lon/reklama matni."
   },
   "jontemir_t/4544": {
-   "score": 8,
+   "score": 9,
    "is_poem": true,
-   "reason": "Erotik-falsafiy dramatiom, Mashrab va Havvo itshorasi orqali gunoh va poklik poetikasini yaxshi ochib bergan."
+   "signature": "Jontemir",
+   "reason": "Zamonaviy o'zbek she'riyatining yorqin namunasi, kutilmagan tashbehlar va samimiy, isyonkor ohang ustuvor."
   },
   "FeruzaXayrullayeva/4541": {
    "score": 8,
@@ -80,9 +82,10 @@
    "reason": "Psixologik teran erkin she'r. Ichki dunyo va bolalik fojiasi haqidagi metoforalar ta'sirchan."
   },
   "FeruzaXayrullayeva/4546": {
-   "score": 7,
+   "score": 8,
    "is_poem": true,
-   "reason": "Vohid Luqmonov qalamiga mansub erkin she'r. Jismoniy va ruhiy og'riqning poetik ifodasi aniq chizilgan."
+   "signature": "Vohid Luqmonov",
+   "reason": "Eksistensial og'riqning jismoniy va ruhiy tasviri juda ta'sirli, erkin she'r texnikasi mahorat bilan qo'llangan."
   },
   "suhrob_ziyo1/3871": {
    "score": 0,
@@ -152,29 +155,34 @@
   "Feruz_Nematullayev/5233": {
    "score": 7,
    "is_poem": true,
-   "reason": "Zamonaviy erkin she'riy uslub va o'zgacha poetik obrazlar mavjud, lekin grammatik va sintaktik uslubda biroz uzilishlar bor."
+   "signature": "FERUZŞOH",
+   "reason": "Lirik lavha, tonggi kayfiyat va ruhiy holat uyg'unligi yaxshi, ammo hajman biroz qisqa."
   },
   "Shohsanam_Nishonova/1322": {
    "score": 7,
    "is_poem": true,
-   "reason": "An'anaviy barmoq vaznidagi samimiy va kuylashbop she'r, so'ngida shoirga qisqa tabrik ilova qilingan."
+   "signature": "Масиҳуллоҳ",
+   "reason": "An'anaviy lirik yo'nalish, mahzun ohang va qofiya tizimi barqaror, ammo obrazlar biroz an'anaviy."
   },
   "Nilufar_Ergasheva/1248": {
-   "score": 9,
+   "score": 10,
    "is_poem": true,
-   "reason": "Shavkat Rahmon qalamiga mansub, badiiy qiymati va falsafiy qamrovi yuksak, ritm va qofiyasi mukammal she'riy parcha."
+   "signature": "Şavkat Rahmon",
+   "reason": "Shavkat Rahmonning o'lmas satrlari, har bir so'zda katta badiiy yuk va ijtimoiy-ma'naviy salmoq bor."
   },
   "erkinbozorovv/853": {
-   "score": 0,
-   "is_poem": false,
-   "reason": "To'liq she'r emas, ikkilik ko'rinishidagi satirik ibora / nasriy kesatiq."
+   "score": 5,
+   "is_poem": true,
+   "signature": "",
+   "reason": "Ijtimoiy satira va kesatiq, badiiy jihatdan sodda, ko'proq publitsistik xitobga yaqin."
   },
   "mehrinoz_abbos/1173": {
    "score": 8,
    "is_poem": true,
-   "reason": "Samimiy tuyg'ular va falsafiy mushohadaga boy erkin vazndagi she'r. Obrazlar ta'sirchan, ohang va hissiy keskinlik yaxshi saqlangan."
+   "signature": "✍🏻MehrNoz",
+   "reason": "Intellektual lirikaga xos noziklik, suhbatning abadiyligi g'oyasi va lirik qahramon kechinmalari go'zal ifodalangan."
   }
  },
  "articles": {},
- "update_offset": 598428282
+ "update_offset": 598428290
 }
