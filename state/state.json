@@ -5,7 +5,8 @@
   "jontemir_t/4536",
   "Eshqobil_Shukur_ijodi/1456",
   "mehrinoz_abbos/1173",
-  "Shodmonqul_SALOM/3405"
+  "Shodmonqul_SALOM/3405",
+  "FeruzaXayrullayeva/4541"
  ],
  "post_log": [
   {
@@ -37,6 +38,11 @@
    "post_id": "Shodmonqul_SALOM/3405",
    "channel": "Shodmonqul_SALOM",
    "at": "2026-12-21T16:29+05:00"
+  },
+  {
+   "post_id": "FeruzaXayrullayeva/4541",
+   "channel": "FeruzaXayrullayeva",
+   "at": "2026-12-21T18:44+05:00"
   }
  ],
  "scores": {
@@ -58,16 +64,18 @@
    "reason": "Barmoq vazni va qofiya tizimi mukammal, ijtimoiy-falsafiy mazmun teran va obrazli ifodalangan."
   },
   "islomjon_ijodi/460": {
-   "score": 8,
+   "score": 7,
    "is_poem": true,
    "signature": "© Исломжон ҚЎЧҚОРОВ",
-   "reason": "An'anaviy vazn va qofiya tizimi mustahkam, lirik qahramonning ruhiy holati ta'sirli obrazlar orqali ochib berilgan."
+   "complete": true,
+   "reason": "An'anaviy barmoq vaznidagi ravon lirik she'r, his-tuyg'ular samimiy ifodalangan, biroq so'nggi misradagi metafora biroz bahsli."
   },
   "IslomAli_shoir/1249": {
-   "score": 6,
+   "score": 5,
    "is_poem": true,
    "signature": "Islom Ali",
-   "reason": "Qisqa va lo'nda bayt, biroq badiiy jihatdan juda sodda va kutilmagan tashbehlar kam."
+   "complete": false,
+   "reason": "Chiroyli poetik fikr aks etgan, biroq to'liq she'r emas, ikki satrli parcha."
   },
   "jontemir_t/4536": {
    "score": 9,
@@ -78,19 +86,22 @@
    "score": 0,
    "is_poem": false,
    "signature": "",
-   "reason": "Kitob taqdimoti va sotuvi haqidagi e'lon."
+   "complete": false,
+   "reason": "She'riy to'plam tavsiyasi va reklama e'loni."
   },
   "jontemir_t/4544": {
-   "score": 9,
+   "score": 8,
    "is_poem": true,
    "signature": "Jontemir",
-   "reason": "Zamonaviy o'zbek she'riyatining yorqin namunasi, kutilmagan tashbehlar va samimiy, isyonkor ohang ustuvor."
+   "complete": true,
+   "reason": "Jasur poetik obrazlar va kuchli dramatizmga ega, ritm va ohang ifodasi o'ziga xos, pishiq modern she'r."
   },
   "FeruzaXayrullayeva/4541": {
-   "score": 9,
+   "score": 8,
    "is_poem": true,
    "signature": "",
-   "reason": "Sarbast uslubidagi kuchli metaforalar, 'sab-sabr' kabi yangi so'z o'yinlari va samimiy dard ifodalangan."
+   "complete": true,
+   "reason": "Chuqur psixologik qatlamga ega samimiy erkin she'r, ichki kechinmalar ta'sirchan metaforalarda aks etgan."
   },
   "FeruzaXayrullayeva/4546": {
    "score": 8,
@@ -109,7 +120,8 @@
    "score": 0,
    "is_poem": false,
    "signature": "",
-   "reason": "Teleko'rsatuv anonsi va shoir ijodi haqidagi ma'lumot."
+   "complete": false,
+   "reason": "Ko'rsatuv anonsi va qo'shiq matnlaridan namunalar keltirilgan nasriy xabar."
   },
   "Feruz_Nematullayev/5220": {
    "score": 7,
@@ -122,34 +134,39 @@
    "reason": "Hazil-mutoyiba tarzida yozilgan to'rtlik, badiiy salmog'i yengil."
   },
   "Feruz_Nematullayev/5224": {
-   "score": 9,
-   "is_poem": true,
-   "signature": "FERUZŞOH",
-   "reason": "Modernistik va kutilmagan obrazlar tizimi, o'ziga xos assotsiativ tafakkur mahsuli."
-  },
-  "Feruz_Nematullayev/5227": {
-   "score": 8,
-   "is_poem": true,
-   "signature": "FERUZŞOH",
-   "reason": "Falsafiy mushohada va kinoyaviy ohang uyg'unligi, vazn va qofiya o'rinli qo'llangan."
-  },
-  "mehrinoz_abbos/1167": {
    "score": 6,
    "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "reason": "Noan'anaviy syurrealistik obrazlar qo'llangan, biroq ba'zi metaforalar g'aliz va ritmik oqim uzilgan."
+  },
+  "Feruz_Nematullayev/5227": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "reason": "Falsafiy kinoyali fikr bor, ammo qofiya va vaznda noqisliklar seziladi."
+  },
+  "mehrinoz_abbos/1167": {
+   "score": 5,
+   "is_poem": true,
    "signature": "✍🏻MehrNoz",
-   "reason": "Qisqa lirik parcha, mazmunan tugal bo'lsa-da, badiiy ko'lami cheklangan."
+   "complete": false,
+   "reason": "Go'zal lirik fikr, ammo to'liq she'r emas, ikki satrli uzindi."
   },
   "mehrinoz_abbos/1168": {
    "score": 7,
    "is_poem": true,
    "signature": "✍🏻MehrNoz",
-   "reason": "An'anaviy lirik mavzu, qofiyalar biroz sodda bo'lsa-da, yakuniy xulosa ta'sirchan."
+   "complete": true,
+   "reason": "Mayin va musiqiy barmoq vaznida yozilgan, qalb kechinmalari sodda va ta'sirli ifodalangan yaxlit lirik she'r."
   },
   "mehrinoz_abbos/1169": {
    "score": 0,
    "is_poem": false,
    "signature": "✍🏻Noz",
-   "reason": "Nasriy qayd yoki ijtimoiy tarmoq uchun status xarakteridagi matn."
+   "complete": false,
+   "reason": "She'r emas, lirik nasriy aforizm/status."
   },
   "Muhammad_Hodiy/914": {
    "score": 8,
@@ -158,10 +175,11 @@
    "reason": "Tabiat manzaralarini jonlantirishda o'ziga xos tashbehlardan foydalanilgan, she'riy mantiq izchil."
   },
   "kumush_abdusalomova/1557": {
-   "score": 5,
+   "score": 4,
    "is_poem": true,
    "signature": "✍Farida Afröz",
-   "reason": "Juda qisqa parcha, to'liq she'riy asar sifatida baholash uchun material kam."
+   "complete": false,
+   "reason": "Katta she'rdan olingan ikki satrlik parcha."
   },
   "Shodmonqul_SALOM/3402": {
    "score": 0,
