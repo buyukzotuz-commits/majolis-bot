@@ -406,6 +406,10 @@ def main(argv=None):
             if not config.TARGET_CHANNEL:
                 raise RuntimeError("TARGET_CHANNEL o'rnatilmagan")
             cmd_approvals(st, tg)  # har ishga tushganda tasdiqlarni ham tekshiramiz
+        if cmd == "copytest":  # python -m bot.main copytest kanal/123 -> Bekzodga nusxa
+            ch, mid = argv[1].split("/")
+            print(tg.copy_message(config.ADMIN_CHAT_ID, ch, int(mid), caption="Sinov: video nusxalash"))
+            return
         if cmd == "inspect":  # tekshiruv: python -m bot.main inspect kanal
             from .scraper import fetch_channel
             for p in fetch_channel(argv[1])[-8:]:
