@@ -53,14 +53,6 @@ class Telegram:
             data["caption"] = caption
         return self._call("sendVideo", data, files={"video": ("video.mp4", video_bytes)})
 
-    def copy_message(self, chat_id, from_channel: str, message_id: int, caption: str | None = None):
-        """Ochiq kanaldagi postni (masalan, katta videoni) yuklab olmasdan nusxalaydi."""
-        data = {"chat_id": chat_id, "from_chat_id": "@" + from_channel.lstrip("@"),
-                "message_id": message_id, "parse_mode": "HTML"}
-        if caption is not None:
-            data["caption"] = caption
-        return self._call("copyMessage", data)
-
     def get_updates(self, offset: int | None):
         data = {"timeout": 0, "allowed_updates": json.dumps(["callback_query", "message"])}
         if offset:
