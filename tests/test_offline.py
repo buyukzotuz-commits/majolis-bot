@@ -94,4 +94,27 @@ st = json.load(open(config.STATE_PATH))
 assert st["articles"][f"{day}-best"]["status"] == "published", st["articles"][f"{day}-best"]["status"]
 assert st["articles"][f"{day}-worst"]["status"] == "approved"
 assert st["update_offset"] == 7
+# Slot mantig'i
+from zoneinfo import ZoneInfo
+T = ZoneInfo("Asia/Tashkent")
+assert main.current_slot(datetime(2026, 12, 21, 7, 50, tzinfo=T)) is None
+assert main.current_slot(datetime(2026, 12, 21, 12, 53, tzinfo=T)) == "2026-12-21T12:00"
+assert main.current_slot(datetime(2026, 12, 21, 13, 10, tzinfo=T)) == "2026-12-21T12:00"
+assert main.current_slot(datetime(2026, 12, 21, 20, 10, tzinfo=T)) is None
+assert main.slot_done({"post_log": [{"at": "2026-12-21T12:53+05:00"}]}, "2026-12-21T12:00")
+assert not main.slot_done({"post_log": [{"at": "2026-12-21T10:49+05:00"}]}, "2026-12-21T12:00")
+
+# Bekzodga yetkazilmagan qoralama "undelivered" bo'lib qoladi va keyin qayta yuboriladi
+class FailTG(main.Telegram):
+    def send_message(self, chat_id, *a, **k):
+        if str(chat_id) == "111":
+            raise RuntimeError("Telegram sendMessage xatosi: Bad Request: chat not found")
+        return {"message_id": 1}
+s = main.load_state(); s["articles"] = {}
+main.cmd_article(s, FailTG())
+assert all(a["status"] == "undelivered" for a in s["articles"].values()) and len(s["articles"]) == 2
+n_calls = len(calls)
+main.cmd_article(s, main.Telegram())
+assert all(a["status"] == "pending" for a in s["articles"].values())
+assert len(calls) == n_calls, "qayta yuborishda maqola qayta yozilmasligi kerak"
 print("HAMMA SINOVLAR O'TDI")

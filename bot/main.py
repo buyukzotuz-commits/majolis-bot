@@ -124,6 +124,38 @@ def publish_poem(tg: Telegram, p: SourcePost, text: str):
         tg.send_message(config.TARGET_CHANNEL, body)
 
 
+POST_HOURS = [8, 10, 12, 14, 16, 18]   # Toshkent vaqti
+ARTICLE_DRAFT_HOUR = 9                  # qoralamalar shu soatdan keyin yuboriladi
+
+
+def current_slot(now: datetime | None = None) -> str | None:
+    now = now or datetime.now(TASHKENT)
+    hours = [h for h in POST_HOURS if h <= now.hour]
+    if not hours or now.hour - hours[-1] >= 2:  # 2 soatdan kechikkan slot o'tkazib yuboriladi
+        return None
+    return f"{now:%Y-%m-%d}T{hours[-1]:02d}:00"
+
+
+def slot_done(st: dict, slot: str) -> bool:
+    return any(x["at"][:16] >= slot for x in st["post_log"])
+
+
+def cmd_tick(st: dict, tg: Telegram):
+    """Har 30 daqiqada ishga tushadi: tasdiqlar, maqola qoralamalari va navbatdagi she'r."""
+    now = datetime.now(TASHKENT)
+    if now.hour >= ARTICLE_DRAFT_HOUR:
+        try:
+            cmd_article(st, tg)
+        except Exception as e:
+            print(f"[XATO] maqola bosqichi: {e}")
+    slot = current_slot(now)
+    if slot and not slot_done(st, slot):
+        print(f"Slot {slot}: she'r chiqariladi")
+        cmd_post(st, tg)
+    else:
+        print(f"Hozir chiqariladigan she'r yo'q (slot: {slot})")
+
+
 def cmd_post(st: dict, tg: Telegram):
     poems = [p for p in collect(config.MAX_POST_AGE_DAYS) if p.post_id not in st["posted"]]
     score_posts(st, poems)
@@ -208,14 +240,44 @@ def write_article(kind: str, p: SourcePost) -> tuple[str, list[str]]:
     return edited, missing_quotes(edited, p.text)
 
 
+def _send_draft(st: dict, tg: Telegram, aid: str) -> bool:
+    """Qoralamani Bekzodga tugmalar bilan yuboradi. Muvaffaqiyatli bo'lsa True."""
+    art = st["articles"][aid]
+    kind = aid.rsplit("-", 1)[1]
+    warn = ""
+    if art.get("bad_quotes"):
+        warn = ("\n⚠️ Asl she'rda topilmagan iqtiboslar (tekshirib ko'ring):\n"
+                + "\n".join("• " + html.escape(alpha(q), quote=False) for q in art["bad_quotes"]) + "\n")
+    head = (f"📝 <b>{ARTICLE_LABEL[kind]}</b>\n"
+            f"Chiqish vaqti: {art['publish_at'].replace('T', ' ')} (tasdiqlasangiz; vaqti o'tgan bo'lsa, tasdiqdan keyin darhol)\n"
+            f"She'r: {html.escape(art['source'])}, {len(art['text'])} belgi\n{warn}\n")
+    chunks = split_text(head + html.escape(art["text"], quote=False), 3900)
+    kb = {"inline_keyboard": [[{"text": "✅ Tasdiqlash", "callback_data": f"approve:{aid}"},
+                               {"text": "❌ Rad etish", "callback_data": f"reject:{aid}"}]]}
+    try:
+        for i, c in enumerate(chunks):
+            tg.send_message(config.ADMIN_CHAT_ID, c, reply_markup=kb if i == len(chunks) - 1 else None)
+    except RuntimeError as e:
+        print(f"[XATO] {aid} qoralamasini Bekzodga yuborib bo'lmadi: {e}. "
+              "Bekzod botga /start yozganmi va ADMIN_CHAT_ID to'g'rimi? Keyingi ishga tushishda qayta yuboriladi.")
+        art["status"] = "undelivered"
+        return False
+    art["status"] = "pending"
+    print(f"{aid} maqolasi Bekzodga yuborildi ({len(art['text'])} belgi).")
+    return True
+
+
 def cmd_article(st: dict, tg: Telegram):
-    """Ertalab ikkala maqola qoralamasini tayyorlab, Bekzodga tasdiqlashga yuboradi."""
+    """Ikkala maqola qoralamasini tayyorlab, Bekzodga tasdiqlashga yuboradi (takror chaqirilsa xavfsiz)."""
     day = today_tashkent()
     if not config.ADMIN_CHAT_ID:
         raise RuntimeError("ADMIN_CHAT_ID o'rnatilmagan: maqolani tasdiqlashga yuborib bo'lmaydi")
+    # Avval yozilgan, lekin yetkazilmagan qoralamalarni qayta yuboramiz (qayta yozmasdan)
+    for aid, art in list(st["articles"].items()):
+        if aid.startswith(day) and art["status"] == "undelivered":
+            _send_draft(st, tg, aid)
     todo = [k for k in ARTICLE_SLOTS if f"{day}-{k}" not in st["articles"]]
     if not todo:
-        print(f"{day} uchun maqolalar allaqachon tayyorlangan.")
         return
     poems = collect(1.0)
     score_posts(st, poems)
@@ -235,21 +297,9 @@ def cmd_article(st: dict, tg: Telegram):
         aid = f"{day}-{kind}"
         if config.DRY_RUN:
             print(f"===== {aid} =====\n{text}\nShubhali iqtiboslar: {bad}\n=====")
-        st["articles"][aid] = {"status": "pending", "text": text, "source": p.url,
-                               "publish_at": f"{day}T{ARTICLE_SLOTS[kind]}"}
-        warn = ""
-        if bad:
-            warn = ("\n⚠️ Asl she'rda topilmagan iqtiboslar (tekshirib ko'ring):\n"
-                    + "\n".join("• " + html.escape(alpha(q), quote=False) for q in bad) + "\n")
-        head = (f"📝 <b>{ARTICLE_LABEL[kind]}</b>\n"
-                f"Chiqish vaqti: {day} {ARTICLE_SLOTS[kind]} (tasdiqlasangiz)\n"
-                f"She'r: {html.escape(p.url)} (baho {score}), {len(text)} belgi\n{warn}\n")
-        chunks = split_text(head + html.escape(text, quote=False), 3900)
-        kb = {"inline_keyboard": [[{"text": "✅ Tasdiqlash", "callback_data": f"approve:{aid}"},
-                                   {"text": "❌ Rad etish", "callback_data": f"reject:{aid}"}]]}
-        for i, c in enumerate(chunks):
-            tg.send_message(config.ADMIN_CHAT_ID, c, reply_markup=kb if i == len(chunks) - 1 else None)
-        print(f"{aid} maqolasi Bekzodga yuborildi ({len(text)} belgi, shubhali iqtibos: {len(bad)}).")
+        st["articles"][aid] = {"status": "undelivered", "text": text, "source": p.url, "score": score,
+                               "bad_quotes": bad, "publish_at": f"{day}T{ARTICLE_SLOTS[kind]}"}
+        _send_draft(st, tg, aid)
 
 
 def publish_due(st: dict, tg: Telegram):
@@ -311,13 +361,13 @@ def main(argv=None):
     st = load_state()
     tg = Telegram()
     try:
-        if cmd in ("post", "article"):
+        if cmd in ("post", "article", "tick"):
             if not config.TARGET_CHANNEL and config.DRY_RUN:
                 config.TARGET_CHANNEL = "@KANAL_SINOV"
             if not config.TARGET_CHANNEL:
                 raise RuntimeError("TARGET_CHANNEL o'rnatilmagan")
             cmd_approvals(st, tg)  # har ishga tushganda tasdiqlarni ham tekshiramiz
-        {"post": cmd_post, "article": cmd_article, "approvals": cmd_approvals}[cmd](st, tg)
+        {"post": cmd_post, "article": cmd_article, "approvals": cmd_approvals, "tick": cmd_tick}[cmd](st, tg)
     finally:
         save_state(st)
 

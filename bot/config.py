@@ -34,7 +34,7 @@ MIN_QUALITY = int(os.environ.get("MIN_QUALITY", "6"))  # 1..10, bundan past she'
 
 # Model nomlari o'zgarib turadi, shuning uchun bir nechta zaxira nom bor.
 TEXT_MODELS = [m for m in os.environ.get(
-    "GEMINI_TEXT_MODEL", "gemini-3.5-flash,gemini-3-flash,gemini-2.5-flash").split(",") if m]
+    "GEMINI_TEXT_MODEL", "gemini-3.5-flash,gemini-flash-latest,gemini-3-flash-preview,gemini-flash-lite-latest").split(",") if m]
 IMAGE_MODELS = [m for m in os.environ.get(
     "GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image,gemini-nano-banana-2.1,gemini-2.5-flash-image").split(",") if m]
 
