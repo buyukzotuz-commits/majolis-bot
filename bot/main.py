@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 from . import config, gemini, prompts
 from .scraper import SourcePost, age_days, download, fetch_all, looks_like_poem
 from .translit import to_new_alphabet
+from .author import is_owner_poem
 from .telegram_api import CAPTION_LIMIT, Telegram, split_text
 
 TASHKENT = ZoneInfo(config.TZ)
@@ -68,7 +69,8 @@ def _int(v) -> int:
 
 
 def score_posts(st: dict, posts: list[SourcePost]):
-    todo = [p for p in posts if p.post_id not in st["scores"]]
+    # "signature" maydoni yo'q eski baholar qayta baholanadi (muallif tekshiruvi uchun)
+    todo = [p for p in posts if "signature" not in st["scores"].get(p.post_id, {})]
     for i in range(0, len(todo), 30):
         batch = todo[i:i + 30]
         items = "\n\n".join(f"### id: {p.post_id}\n{p.text[:1500]}" for p in batch)
@@ -81,6 +83,7 @@ def score_posts(st: dict, posts: list[SourcePost]):
             if it.get("id") in {p.post_id for p in batch}:
                 st["scores"][it["id"]] = {"score": _int(it.get("score")),
                                           "is_poem": bool(it.get("is_poem", True)),
+                                          "signature": str(it.get("signature") or "")[:100],
                                           "reason": str(it.get("reason", ""))[:200]}
 
 
@@ -88,8 +91,14 @@ def ranked(st: dict, posts: list[SourcePost]) -> list[tuple[int, SourcePost]]:
     out = []
     for p in posts:
         s = st["scores"].get(p.post_id)
-        if s and s["is_poem"]:
-            out.append((s["score"], p))
+        if not (s and s["is_poem"]):
+            continue
+        if config.OWNER_ONLY:
+            ok, sig = is_owner_poem(p.text, p.channel_title, p.channel, s.get("signature", ""))
+            if not ok:
+                print(f"Boshqa muallif ({sig}) — {p.url} o'tkazib yuborildi")
+                continue
+        out.append((s["score"], p))
     out.sort(key=lambda x: (-x[0], age_days(x[1])))
     return out
 
@@ -252,8 +261,9 @@ def _send_draft(st: dict, tg: Telegram, aid: str) -> bool:
             f"Chiqish vaqti: {art['publish_at'].replace('T', ' ')} (tasdiqlasangiz; vaqti o'tgan bo'lsa, tasdiqdan keyin darhol)\n"
             f"She'r: {html.escape(art['source'])}, {len(art['text'])} belgi\n{warn}\n")
     chunks = split_text(head + html.escape(art["text"], quote=False), 3900)
-    kb = {"inline_keyboard": [[{"text": "✅ Tasdiqlash", "callback_data": f"approve:{aid}"},
-                               {"text": "❌ Rad etish", "callback_data": f"reject:{aid}"}]]}
+    n = art.setdefault("nonce", os.urandom(3).hex())  # eski tugmalar yangi qoralamaga ta'sir qilmasin
+    kb = {"inline_keyboard": [[{"text": "✅ Tasdiqlash", "callback_data": f"approve:{aid}:{n}"},
+                               {"text": "❌ Rad etish", "callback_data": f"reject:{aid}:{n}"}]]}
     try:
         for i, c in enumerate(chunks):
             tg.send_message(config.ADMIN_CHAT_ID, c, reply_markup=kb if i == len(chunks) - 1 else None)
@@ -332,9 +342,10 @@ def cmd_approvals(st: dict, tg: Telegram):
         if str(cq["from"]["id"]) != str(config.ADMIN_CHAT_ID):
             tg.answer_callback(cq["id"], "Ruxsat yoʼq")
             continue
-        action, _, aid = cq.get("data", "").partition(":")
+        action, _, rest = cq.get("data", "").partition(":")
+        aid, _, nonce = rest.partition(":")
         art = st["articles"].get(aid)
-        if not art or art["status"] != "pending":
+        if not art or art["status"] != "pending" or art.get("nonce", "") != nonce:
             tg.answer_callback(cq["id"], "Bu maqola allaqachon koʼrib çiqilgan")
             continue
         chat_id, mid = cq["message"]["chat"]["id"], cq["message"]["message_id"]

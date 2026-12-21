@@ -3,8 +3,10 @@
 SELECT = """Sen o'zbek adabiyoti bo'yicha tajribali muharrirsan. Quyida turli shoirlarning Telegram kanallaridan olingan she'rlar bor.
 Har birini 1 dan 10 gacha baholab chiq (badiiy qiymat, obraz, vazn/qofiya yoki erkin she'r ohangi, til sofligi).
 She'r bo'lmagan matnlarni (e'lon, tabrik, reklama, nasr) "is_poem": false deb belgila.
+"signature": she'r ostida yoki ustida yozilgan muallif ism-familiyasi yoki tahallusi, AYNAN matndagidek
+(masalan "Abdulla Oripov", "© Usmon Azim"). Imzo yo'q bo'lsa bo'sh satr "". She'r sarlavhasini imzo deb olma.
 Faqat JSON qaytar:
-{{"items": [{{"id": "<id>", "is_poem": true, "score": 7, "reason": "qisqa izoh"}}]}}
+{{"items": [{{"id": "<id>", "is_poem": true, "score": 7, "signature": "", "reason": "qisqa izoh"}}]}}
 
 She'rlar:
 {items}
