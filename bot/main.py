@@ -410,6 +410,19 @@ def main(argv=None):
             if not config.TARGET_CHANNEL:
                 raise RuntimeError("TARGET_CHANNEL o'rnatilmagan")
             cmd_approvals(st, tg)  # har ishga tushganda tasdiqlarni ham tekshiramiz
+        if cmd == "publish":  # Bekzod so'zda tasdiqlaganda: python -m bot.main publish 2026-12-21-best
+            art = st["articles"][argv[1]]
+            if art["status"] in ("pending", "approved"):
+                art["status"] = "approved"
+                art["publish_at"] = "2000-01-01T00:00"
+                publish_due(st, tg)
+            return
+        if cmd == "diag":
+            me = tg._call("getMe")
+            wh = tg._call("getWebhookInfo")
+            print("bot:", me.get("username"), "| webhook:", bool(wh.get("url")), "| pending:", wh.get("pending_update_count"),
+                  "| last_error:", wh.get("last_error_message"))
+            return
         if cmd == "inspect":  # tekshiruv: python -m bot.main inspect kanal
             from .scraper import fetch_channel
             for p in fetch_channel(argv[1])[-8:]:
