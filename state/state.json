@@ -1,12 +1,18 @@
 {
  "posted": [
-  "NajmiddinTURON/1747"
+  "NajmiddinTURON/1747",
+  "Nilufar_Ergasheva/1248"
  ],
  "post_log": [
   {
    "post_id": "NajmiddinTURON/1747",
    "channel": "NajmiddinTURON",
    "at": "2026-12-20T21:09+05:00"
+  },
+  {
+   "post_id": "Nilufar_Ergasheva/1248",
+   "channel": "Nilufar_Ergasheva",
+   "at": "2026-12-21T08:42+05:00"
   }
  ],
  "scores": {
@@ -124,6 +130,26 @@
    "score": 9,
    "is_poem": true,
    "reason": "Mifologik va tasavvufiy ramzlar (Xizr, 70 buloq, 40 ming farishta) bilan boyitilgan, ritmi va radifi juda ta'sirchan yuksak badiiy namuna."
+  },
+  "Feruz_Nematullayev/5233": {
+   "score": 7,
+   "is_poem": true,
+   "reason": "Zamonaviy erkin she'riy uslub va o'zgacha poetik obrazlar mavjud, lekin grammatik va sintaktik uslubda biroz uzilishlar bor."
+  },
+  "Shohsanam_Nishonova/1322": {
+   "score": 7,
+   "is_poem": true,
+   "reason": "An'anaviy barmoq vaznidagi samimiy va kuylashbop she'r, so'ngida shoirga qisqa tabrik ilova qilingan."
+  },
+  "Nilufar_Ergasheva/1248": {
+   "score": 9,
+   "is_poem": true,
+   "reason": "Shavkat Rahmon qalamiga mansub, badiiy qiymati va falsafiy qamrovi yuksak, ritm va qofiyasi mukammal she'riy parcha."
+  },
+  "erkinbozorovv/853": {
+   "score": 0,
+   "is_poem": false,
+   "reason": "To'liq she'r emas, ikkilik ko'rinishidagi satirik ibora / nasriy kesatiq."
   }
  },
  "articles": {},
