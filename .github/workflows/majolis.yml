@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "tick | post | article | approvals"
+        description: "tick | post | article | approvals | inspect <kanal>"
         required: true
         default: tick
       dry_run:

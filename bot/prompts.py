@@ -5,8 +5,9 @@ Har birini 1 dan 10 gacha baholab chiq (badiiy qiymat, obraz, vazn/qofiya yoki e
 She'r bo'lmagan matnlarni (e'lon, tabrik, reklama, nasr) "is_poem": false deb belgila.
 "signature": she'r ostida yoki ustida yozilgan muallif ism-familiyasi yoki tahallusi, AYNAN matndagidek
 (masalan "Abdulla Oripov", "© Usmon Azim"). Imzo yo'q bo'lsa bo'sh satr "". She'r sarlavhasini imzo deb olma.
+"complete": she'r to'liqmi (true) yoki parcha/bir necha satr/davomi videoda yoki boshqa joyda (false).
 Faqat JSON qaytar:
-{{"items": [{{"id": "<id>", "is_poem": true, "score": 7, "signature": "", "reason": "qisqa izoh"}}]}}
+{{"items": [{{"id": "<id>", "is_poem": true, "score": 7, "signature": "", "complete": true, "reason": "qisqa izoh"}}]}}
 
 She'rlar:
 {items}

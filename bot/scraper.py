@@ -21,6 +21,8 @@ class SourcePost:
     text: str
     date: str             # ISO, UTC
     photo: str = ""       # manba postdagi rasm havolasi (bo'lsa)
+    video: str = ""       # manba postdagi video havolasi (bo'lsa)
+    has_video: bool = False  # video bor (havolasi topilmasa ham, masalan juda katta video)
 
     def to_dict(self):
         return asdict(self)
@@ -45,6 +47,9 @@ def parse_channel_html(html: str, channel: str) -> list[SourcePost]:
         if msg.select_one(".tgme_widget_message_forwarded_from"):
             continue  # boshqa kanaldan forward qilingan postlarni olmaymiz
         text_el = msg.select_one(".tgme_widget_message_text")
+        vid_el = msg.select_one("video[src]")
+        video = vid_el["src"] if vid_el else ""
+        has_video = bool(video or msg.select_one(".tgme_widget_message_video_player, .tgme_widget_message_roundvideo_player"))
         time_el = msg.select_one(".tgme_widget_message_date time[datetime]")
         if not text_el or not time_el:
             continue
@@ -61,14 +66,16 @@ def parse_channel_html(html: str, channel: str) -> list[SourcePost]:
             url=f"https://t.me/{data_post}",
             text=_text_of(text_el),
             date=time_el["datetime"],
-            photo=photo,
+            photo=photo if not has_video else "",
+            video=video,
+            has_video=has_video,
         ))
     return posts
 
 
 def download(url: str) -> bytes | None:
     try:
-        r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=120)
         r.raise_for_status()
         return r.content
     except Exception as e:

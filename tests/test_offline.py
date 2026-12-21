@@ -30,10 +30,14 @@ HTML = f"""<html><div class="tgme_channel_info_header_title"><span>Najmiddin Tur
 <div class="tgme_widget_message" data-post="NajmiddinTURON/14">
  <div class="tgme_widget_message_text">Ey, dunyo, sen menga qilding ne sitam,<br>Ko'nglimni ko'kka sovurding ham,<br>Bahor ham o'tdi, kuz ham o'tdi,<br>Yana sabr qildim har dam.<br><br>Abdulla Oripov</div>
  <a class="tgme_widget_message_date"><time datetime="{iso(4)}"></time></a></div>
+<div class="tgme_widget_message" data-post="NajmiddinTURON/15">
+ <a class="tgme_widget_message_video_player"><div class="tgme_widget_message_video_wrap"><video src="https://cdn4.telesco.pe/file/v.mp4" class="tgme_widget_message_video"></video></div></a>
+ <div class="tgme_widget_message_text">Qor yog'adi oq-oppoq,<br>Yo'llar ketar uzoq-uzoq,<br>Seni kutgan ko'zlarim,<br>To'liq she'r videoda.</div>
+ <a class="tgme_widget_message_date"><time datetime="{iso(6)}"></time></a></div>
 </html>"""
 
 posts = scraper.parse_channel_html(HTML, "NajmiddinTURON")
-assert [p.post_id for p in posts] == ["NajmiddinTURON/10", "NajmiddinTURON/11", "NajmiddinTURON/13", "NajmiddinTURON/14"], posts
+assert [p.post_id for p in posts] == ["NajmiddinTURON/10", "NajmiddinTURON/11", "NajmiddinTURON/13", "NajmiddinTURON/14", "NajmiddinTURON/15"], posts
 assert posts[0].channel_title == "Najmiddin Turon"
 assert posts[0].photo == "https://cdn4.telesco.pe/file/abc.jpg", posts[0].photo
 assert posts[2].photo == ""
@@ -43,7 +47,8 @@ assert t("етим ўғил, Шоҳ") == "yetim öğil, Şoh"
 assert t("https://t.me/Shahriyor_shavkat") == "https://t.me/Shahriyor_shavkat"
 assert "\n" in posts[0].text
 poems = [p for p in posts if scraper.looks_like_poem(p.text)]
-assert [p.post_id for p in poems] == ["NajmiddinTURON/10", "NajmiddinTURON/13", "NajmiddinTURON/14"], poems
+assert [p.post_id for p in poems] == ["NajmiddinTURON/10", "NajmiddinTURON/13", "NajmiddinTURON/14", "NajmiddinTURON/15"], poems
+assert posts[4].has_video and posts[4].video.endswith("v.mp4") and not posts[0].has_video
 from bot.author import is_owner_poem
 assert is_owner_poem(posts[3].text, "Najmiddin Turon", "NajmiddinTURON") == (False, "Abdulla Oripov")
 assert is_owner_poem(posts[0].text, "Najmiddin Turon", "NajmiddinTURON")[0]
@@ -57,7 +62,8 @@ def fake_text(prompt, as_json=False, temperature=0.4):
     if "baholab" in prompt:
         return {"items": [{"id": "NajmiddinTURON/10", "is_poem": True, "score": 8, "signature": ""},
                           {"id": "NajmiddinTURON/13", "is_poem": True, "score": 6, "signature": ""},
-                          {"id": "NajmiddinTURON/14", "is_poem": True, "score": 10, "signature": "Abdulla Oripov"}]}
+                          {"id": "NajmiddinTURON/14", "is_poem": True, "score": 10, "signature": "Abdulla Oripov"},
+                          {"id": "NajmiddinTURON/15", "is_poem": True, "score": 9, "signature": "", "complete": False}]}
     if "musahhih" in prompt:
         return {"text": "Kuz keldi bog'larga sekin,\nYaproqlar to'kildi oltin,\nKo'nglimda bir sog'inch tetik,\nSeni kutdim, kutdim tun-tun.", "fixes": [], "ok_to_publish": True}
     return "Sarlavha\n\nKirish matni <test>.\n\nManbalar: ..."
@@ -68,11 +74,14 @@ gemini.image = lambda prompt, aspect="4:5": b"\x89PNG fake"
 
 main.main(["post"])
 st = json.load(open(config.STATE_PATH))
-assert st["posted"] == ["NajmiddinTURON/10"], st["posted"]
-assert sent_photos == ["https://cdn4.telesco.pe/file/abc.jpg"]
+assert st["posted"] == ["NajmiddinTURON/15"], st["posted"]
+assert sent_photos == ["https://cdn4.telesco.pe/file/v.mp4"]
 main.main(["post"])
 st = json.load(open(config.STATE_PATH))
-assert st["posted"] == ["NajmiddinTURON/10", "NajmiddinTURON/13"], st["posted"]
+assert st["posted"][-1] == "NajmiddinTURON/10" and sent_photos[-1].endswith("abc.jpg")
+main.main(["post"])
+st = json.load(open(config.STATE_PATH))
+assert st["posted"] == ["NajmiddinTURON/15", "NajmiddinTURON/10", "NajmiddinTURON/13"], st["posted"]
 main.main(["post"])  # nomzod qolmadi
 main.main(["article"])
 st = json.load(open(config.STATE_PATH))

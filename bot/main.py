@@ -70,7 +70,7 @@ def _int(v) -> int:
 
 def score_posts(st: dict, posts: list[SourcePost]):
     # "signature" maydoni yo'q eski baholar qayta baholanadi (muallif tekshiruvi uchun)
-    todo = [p for p in posts if "signature" not in st["scores"].get(p.post_id, {})]
+    todo = [p for p in posts if "complete" not in st["scores"].get(p.post_id, {})]
     for i in range(0, len(todo), 30):
         batch = todo[i:i + 30]
         items = "\n\n".join(f"### id: {p.post_id}\n{p.text[:1500]}" for p in batch)
@@ -84,7 +84,20 @@ def score_posts(st: dict, posts: list[SourcePost]):
                 st["scores"][it["id"]] = {"score": _int(it.get("score")),
                                           "is_poem": bool(it.get("is_poem", True)),
                                           "signature": str(it.get("signature") or "")[:100],
+                                          "complete": bool(it.get("complete", True)),
                                           "reason": str(it.get("reason", ""))[:200]}
+
+
+def is_complete(st: dict, p: SourcePost) -> bool:
+    sc = st["scores"].get(p.post_id, {})
+    if not sc.get("complete", True):
+        print(f"To'liq emas (parcha) — {p.url} tahlilga olinmaydi")
+        return False
+    lines = [l for l in p.text.splitlines() if l.strip()]
+    if p.has_video and len(lines) < 8:  # videoli postdagi qisqa matn odatda parcha bo'ladi
+        print(f"Videoli parcha — {p.url} tahlilga olinmaydi")
+        return False
+    return True
 
 
 def ranked(st: dict, posts: list[SourcePost]) -> list[tuple[int, SourcePost]]:
@@ -116,18 +129,28 @@ def credit_block(p: SourcePost) -> str:
 
 def publish_poem(tg: Telegram, p: SourcePost, text: str):
     body = html.escape(alpha(text), quote=False) + credit_block(p)
-    img = None
-    if config.COPY_SOURCE_PHOTO and p.photo:
-        img = download(p.photo)
-    if img is None and config.IMAGES_ENABLED:
+    media, kind = None, None
+    # Bekzod qoidasi (2026-12-21): she'r bilan birga qo'yilgan video ham kanalga joylanadi
+    if p.video:
+        media = download(p.video)
+        kind = "video" if media else None
+        if media and len(media) > 49 * 1024 * 1024:  # Bot API yuklash chegarasi 50 MB
+            media, kind = None, None
+    if media is None and p.has_video:
+        body += f"\n🎬 <a href=\"{html.escape(p.url)}\">She'rni videoda tinglang</a>"
+    if media is None and config.COPY_SOURCE_PHOTO and p.photo:
+        media = download(p.photo)
+        kind = "photo" if media else None
+    if media is None and config.IMAGES_ENABLED:
         try:
-            img = gemini.image(prompts.IMAGE.format(poem=text[:1500]))
+            media, kind = gemini.image(prompts.IMAGE.format(poem=text[:1500])), "photo"
         except Exception as e:
             print(f"[ogohlantirish] rasm yaratilmadi, post rasmsiz chiqadi: {e}")
-    if img and len(body) <= CAPTION_LIMIT:
-        tg.send_photo(config.TARGET_CHANNEL, img, caption=body)
-    elif img:
-        tg.send_photo(config.TARGET_CHANNEL, img)
+    send = tg.send_video if kind == "video" else tg.send_photo
+    if media and len(body) <= CAPTION_LIMIT:
+        send(config.TARGET_CHANNEL, media, caption=body)
+    elif media:
+        send(config.TARGET_CHANNEL, media)
         tg.send_message(config.TARGET_CHANNEL, body)
     else:
         tg.send_message(config.TARGET_CHANNEL, body)
@@ -295,6 +318,11 @@ def cmd_article(st: dict, tg: Telegram):
     if len(r) < 2:
         print("Tahlil uchun yetarli she'r yo'q.")
         return
+    # Bekzod qoidasi (2026-12-21): tahlilga faqat to'liq she'r olinadi (parcha emas)
+    r = [(sc, p) for sc, p in r if is_complete(st, p)]
+    if len(r) < 2:
+        print("Tahlil uchun yetarli to'liq she'r yo'q.")
+        return
     picks = {"best": r[0], "worst": r[-1]}
     for kind in todo:
         score, p = picks[kind]
@@ -378,6 +406,11 @@ def main(argv=None):
             if not config.TARGET_CHANNEL:
                 raise RuntimeError("TARGET_CHANNEL o'rnatilmagan")
             cmd_approvals(st, tg)  # har ishga tushganda tasdiqlarni ham tekshiramiz
+        if cmd == "inspect":  # tekshiruv: python -m bot.main inspect kanal
+            from .scraper import fetch_channel
+            for p in fetch_channel(argv[1])[-8:]:
+                print(p.post_id, "video:", p.has_video, p.video[:80], "photo:", p.photo[:60], "|", p.text[:80].replace("\n", " / "))
+            return
         {"post": cmd_post, "article": cmd_article, "approvals": cmd_approvals, "tick": cmd_tick}[cmd](st, tg)
     finally:
         save_state(st)

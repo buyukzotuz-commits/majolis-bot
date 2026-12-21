@@ -47,6 +47,12 @@ class Telegram:
             data["caption"] = caption
         return self._call("sendPhoto", data, files={"photo": ("image.png", photo_bytes)})
 
+    def send_video(self, chat_id, video_bytes: bytes, caption: str | None = None):
+        data = {"chat_id": chat_id, "parse_mode": "HTML", "supports_streaming": "true"}
+        if caption:
+            data["caption"] = caption
+        return self._call("sendVideo", data, files={"video": ("video.mp4", video_bytes)})
+
     def get_updates(self, offset: int | None):
         data = {"timeout": 0, "allowed_updates": json.dumps(["callback_query", "message"])}
         if offset:
