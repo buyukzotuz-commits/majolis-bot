@@ -6,7 +6,8 @@
   "Eshqobil_Shukur_ijodi/1456",
   "mehrinoz_abbos/1173",
   "Shodmonqul_SALOM/3405",
-  "FeruzaXayrullayeva/4541"
+  "FeruzaXayrullayeva/4541",
+  "Muhammad_Siddiq/4240"
  ],
  "post_log": [
   {
@@ -43,6 +44,11 @@
    "post_id": "FeruzaXayrullayeva/4541",
    "channel": "FeruzaXayrullayeva",
    "at": "2026-12-21T18:44+05:00"
+  },
+  {
+   "post_id": "Muhammad_Siddiq/4240",
+   "channel": "Muhammad_Siddiq",
+   "at": "2026-12-22T08:57+05:00"
   }
  ],
  "scores": {
@@ -232,6 +238,55 @@
    "signature": "Шодмонқул САЛОМ",
    "complete": true,
    "reason": "Lirik qahramonning ichki dardi va fojiasi mahorat bilan yetkazilgan, vazn va ohang mutanosibligi yuqori."
+  },
+  "FeruzaXayrullayeva/4547": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": true,
+   "reason": "Bu matn she'r emas, balki kitob taqdimotiga taklifnoma va nasriy xabardir."
+  },
+  "mehrinoz_abbos/1174": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": true,
+   "reason": "Kitob sovg'a qilish haqidagi nasriy post, badiiy she'riy matn hisoblanmaydi."
+  },
+  "mehrinoz_abbos/1190": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "Noz",
+   "complete": true,
+   "reason": "Lirik kechinma, nasriy she'r (mansura) janriga yaqin, ammo juda qisqa va ko'proq ijtimoiy tarmoq statusi xarakterida."
+  },
+  "dadaxonmuhammadiy/1578": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": true,
+   "reason": "Kitob nashr etilgani haqidagi e'lon va taklifnoma."
+  },
+  "Muhammad_Hodiy/920": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "reason": "Lirik to'rtlik. Obrazlar yaxshi, lekin qofiya (ohini/sog'inib) biroz zaifroq."
+  },
+  "Muhammad_Siddiq/4240": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "Муҳаммад Сиддиқ",
+   "complete": true,
+   "reason": "Yuksak badiiy mahorat bilan yozilgan falsafiy-lirik she'r. Obrazlar tizimi va ohangdorlik juda kuchli."
+  },
+  "R_Xojamov/4574": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Rashid Xoʻjamov",
+   "complete": true,
+   "reason": "An'anaviy barmoq vaznidagi go'zal lirik she'r. Qofiyalar mustahkam, his-tuyg'u ifodasi samimiy."
   }
  },
  "articles": {
