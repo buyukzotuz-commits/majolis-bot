@@ -281,7 +281,7 @@ def _send_draft(st: dict, tg: Telegram, aid: str) -> bool:
         warn = ("\n⚠️ Asl she'rda topilmagan iqtiboslar (tekshirib ko'ring):\n"
                 + "\n".join("• " + html.escape(alpha(q), quote=False) for q in art["bad_quotes"]) + "\n")
     head = (f"📝 <b>{ARTICLE_LABEL[kind]}</b>\n"
-            f"Chiqish vaqti: {art['publish_at'].replace('T', ' ')} (tasdiqlasangiz; vaqti o'tgan bo'lsa, tasdiqdan keyin darhol)\n"
+            f"Chiqish vaqti: {art['publish_at'].replace('T', ' ')} (tasdiqlasangiz; vaqti o'tgan bo'lsa, tasdiqdan keyin 30–60 daqiqa ichida)\n"
             f"She'r: {html.escape(art['source'])}, {len(art['text'])} belgi\n{warn}\n")
     fh, ff = article_frame(art)
     chunks = split_text(head + fh + html.escape(art["text"], quote=False) + ff, 3900)

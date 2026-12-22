@@ -4,8 +4,7 @@ on:
   schedule:
     # GitHub cron UTC da ishlaydi (Toshkent = UTC+5) va ba'zan kechikadi yoki tushib qoladi.
     # Shuning uchun har 30 daqiqada "tick" ishga tushadi; u o'zi qaysi slot kelganini hisoblaydi.
-    - cron: "7,37 3-13 * * *"   # 08:07–18:37 Toshkent: she'rlar, maqolalar, tasdiqlar
-    - cron: "37 14-19 * * *"    # 19:37–00:37 Toshkent: faqat tasdiqlar
+    - cron: "7,37 3-18 * * *"   # 08:07–23:37 Toshkent: she'rlar, maqolalar, tasdiqlar (har 30 daqiqa)
   workflow_dispatch:
     inputs:
       command:
