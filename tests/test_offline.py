@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 tmp = tempfile.mkdtemp()
-os.environ.update(DRY_RUN="1", STATE_PATH=os.path.join(tmp, "state.json"),
+os.environ.update(MIN_ANALYSIS_LINES="4", MIN_ANALYSIS_CHARS="50", DRY_RUN="1", STATE_PATH=os.path.join(tmp, "state.json"),
                   TARGET_CHANNEL="@majolis_test", ADMIN_CHAT_ID="111")
 
 from bot import config, scraper, main, gemini  # noqa: E402

@@ -31,6 +31,9 @@ NEW_ALPHABET = os.environ.get("NEW_ALPHABET", "1") == "1"
 FIX_TYPOS = os.environ.get("FIX_TYPOS", "1") == "1"  # faqat aniq imlo xatolari tuzatiladi
 # Bekzod qoidasi: faqat kanal egasining o'z she'rlari (imzo kanal nomi bilan solishtiriladi)
 OWNER_ONLY = os.environ.get("OWNER_ONLY", "1") == "1"
+# Tahlil uchun she'rning eng kam hajmi (Bekzod: "juda kichkina she'r tanlanmasin"; chegara taxminiy)
+MIN_ANALYSIS_LINES = int(os.environ.get("MIN_ANALYSIS_LINES", "12"))
+MIN_ANALYSIS_CHARS = int(os.environ.get("MIN_ANALYSIS_CHARS", "350"))
 MAX_POST_AGE_DAYS = int(os.environ.get("MAX_POST_AGE_DAYS", "4"))
 MIN_QUALITY = int(os.environ.get("MIN_QUALITY", "6"))  # 1..10, bundan past she'r chiqmaydi
 

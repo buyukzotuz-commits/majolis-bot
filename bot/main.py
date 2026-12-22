@@ -94,6 +94,10 @@ def is_complete(st: dict, p: SourcePost) -> bool:
         print(f"To'liq emas (parcha) — {p.url} tahlilga olinmaydi")
         return False
     lines = [l for l in p.text.splitlines() if l.strip()]
+    # Bekzod (2026-12-22): juda kichik she'rlar tahlilga olinmaydi
+    if len(lines) < config.MIN_ANALYSIS_LINES or len(p.text) < config.MIN_ANALYSIS_CHARS:
+        print(f"Juda qisqa ({len(lines)} satr) — {p.url} tahlilga olinmaydi")
+        return False
     if p.has_video and len(lines) < 8:  # videoli postdagi qisqa matn odatda parcha bo'ladi
         print(f"Videoli parcha — {p.url} tahlilga olinmaydi")
         return False
