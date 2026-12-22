@@ -468,6 +468,13 @@ def main(argv=None):
                 art["publish_at"] = "2000-01-01T00:00"
                 publish_due(st, tg)
             return
+        if cmd == "sample":  # faqat dry_run=1 bilan: bugungi she'rlar bo'yicha namuna maqolalarni logga chiqaradi
+            if not config.DRY_RUN:
+                raise RuntimeError("sample faqat dry_run=1 bilan ishlaydi")
+            config.TARGET_CHANNEL = config.TARGET_CHANNEL or "@KANAL_SINOV"
+            st["articles"] = {}
+            cmd_article(st, tg)
+            return
         if cmd == "diag":
             me = tg._call("getMe")
             wh = tg._call("getWebhookInfo")
