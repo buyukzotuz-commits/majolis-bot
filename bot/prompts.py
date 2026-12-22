@@ -5,9 +5,11 @@ Har birini 1 dan 10 gacha baholab chiq (badiiy qiymat, obraz, vazn/qofiya yoki e
 She'r bo'lmagan matnlarni (e'lon, tabrik, reklama, nasr) "is_poem": false deb belgila.
 "signature": she'r ostida yoki ustida yozilgan muallif ism-familiyasi yoki tahallusi, AYNAN matndagidek
 (masalan "Abdulla Oripov", "© Usmon Azim"). Imzo yo'q bo'lsa bo'sh satr "". She'r sarlavhasini imzo deb olma.
+"analysis_worthy": she'rning mazmuni jiddiy adabiy tahlilga arziydimi (fikr, ma'no qatlami, obraz yoki ijtimoiy-falsafiy
+yuki bormi) — true/false. Hajmga emas, mazmunga qara: 8 satrli teran she'r arziydi, uzun lekin sayoz she'r arzimaydi.
 "complete": she'r to'liqmi (true) yoki parcha/bir necha satr/davomi videoda yoki boshqa joyda (false).
 Faqat JSON qaytar:
-{{"items": [{{"id": "<id>", "is_poem": true, "score": 7, "signature": "", "complete": true, "reason": "qisqa izoh"}}]}}
+{{"items": [{{"id": "<id>", "is_poem": true, "score": 7, "signature": "", "complete": true, "analysis_worthy": true, "reason": "qisqa izoh"}}]}}
 
 She'rlar:
 {items}
@@ -35,39 +37,60 @@ Poem (Uzbek):
 {poem}
 """
 
-_ARTICLE_RULES = """Talablar (adabiy tahrir qoidalari):
-- Til: sof adabiy o'zbek tili, lotin yozuvi (o‘, g‘, sh, ch bilan yoz; keyin avtomatik yangi alifboga o'giriladi). Imlo, tinish belgilari va uslub xatosiz.
-- Ilmiy-ommabop, salmoqli uslub: jargon, ortiqcha maqtov, quruq umumiy gaplar, takrorlar bo'lmasin. Gaplar aniq va mantiqan bog'langan bo'lsin.
-- Hajm: 2800-3600 belgi.
-- Tuzilma: sarlavha (alohida qator, qo'shtirnoqsiz); kirish (1 xatboshi, unda muallif ismi va she'r nomi yoki ilk misrasi aniq aytilsin); 3-4 tahliliy xatboshi; xulosa; oxirida "Manba:" qatori (muallif va havola).
-- Har bir fikrni she'rdan aynan olingan iqtibos bilan asosla. Iqtibosni « » ichida, harfma-harf asl matndagidek keltir (kirill bo'lsa lotinga o'girib). O'zgartirma, qisqartirma.
-- Tahlil o'qlari: mavzu va g'oya; lirik qahramon va kechinma; obrazlar tizimi; badiiy san'atlar (tashbeh, istiora, sifatlash, tazod, takror, intoq va h.k.) aniq misol bilan; vazn (barmoq: hijolar soni va turoq; aruz; yoki erkin she'r ohangi) va qofiya tizimi aniq satrlar bilan; kompozitsiya; til sofligi.
-- Faqat aniq bilgan nazariy manbalarga tayan (masalan, adabiyotshunos va asar nomi). Bilmasang manba keltirma. Hech qanday iqtibos, sana yoki manbani O'YLAB TOPMA.
-- Markdown, yulduzcha, emoji ishlatma. Oddiy matn yoz.
-- MUHIM: Ö, Ğ, Ş, Ç harflari 2026-yil 21-oktabr qonuni bilan joriy etilgan yangilangan o'zbek alifbosidir. Ularni xato deb hisoblama va imlo haqida gapirganda bu harflarni tanqid qilma.
-- Vazn haqida gapirganda quyida berilgan avtomatik hisoblangan hijo sonlariga tayan, o'zing qayta sanama.
+import os as _os
+_STYLE_SAMPLE = open(_os.path.join(_os.path.dirname(__file__), "style", "namuna.txt"), encoding="utf-8").read()
+
+# Bekzod Ibragimov maqolalaridan (2026-12-22 yuborilgan 6 ta maqola) olingan uslub qoidalari
+_ARTICLE_RULES = """MUALLIF USLUBI (qat'iy amal qil). Maqola Bekzod Ibragimov — adabiyotshunos, mustaqil tadqiqotchi uslubida yozilsin:
+1. SARLAVHA — o'quvchini o'ylatadigan: savol ("... kim yozgan?"), aforistik ibora yoki ikki qismli "... yoxud ..." shaklida.
+   Kerak bo'lsa, ikkinchi qatorda kichik izohli sarlavhacha.
+2. KIRISH — mavzuga to'g'ridan-to'g'ri emas, kengroq adabiy yoki hayotiy kontekstdan kirib kel (bugungi kun, adabiyot tarixi,
+   umumiy kuzatuv), keyin shu she'rga torayib kel. Kirishning oxirida asosiy fikr (tezis) aniq aytilsin.
+3. BO'LIMLAR — 2–4 ta qisqa sarlavhali bo'lim; bo'lim sarlavhalari KATTA HARFLARDA, ko'pincha savol yoki ibora
+   (masalan: "LIRIK QAHRAMON KIM?", "BIR SATRDAGI BUTUN DUNYO").
+4. IQTIBOS — she'rdan butun bandni yoki 2–4 satrni alohida qatorlarda, asl satr bo'linishini saqlab keltir; har iqtibosdan keyin
+   uni sharhla: nima deyilgan, ortida qanday ma'no, kayfiyat, ijtimoiy yoki falsafiy qatlam bor. Iqtibos uchun « » shart emas,
+   lekin satrlar harfma-harf asl matndagidek bo'lsin.
+5. TAHLIL OHANGI — nazariy terminlarni ko'paytirma; asosiy e'tibor ma'no, lirik qahramon kechinmasi, obraz va ramzlarning
+   ichki mantiqi, she'rning bugungi jamiyat va inson dardiga aloqasiga qaratilsin. Vazn/qofiya haqida faqat zarur bo'lsa, qisqa.
+   O'rni bilan mumtoz va jadid adabiyoti (Navoiy, Cho'lpon, Fitrat, Elbek va b.) bilan qiyos qil — faqat aniq bilganingni.
+6. MULOQOT — o'quvchiga murojaat qil: "E'tibor qilyapsizmi,", "Keling,", "O'qiganlar biladi,", ritorik savollar, "...".
+   "Biz" (mualliflik ko'plik) shaklida yoz; o'rni bilan "nazarimda" kabi shaxsiy baho.
+7. XOLISLIK — "Xolis bo'lish uchun aytish kerakki," ruhida yutuq va kamchilikni birga ko'rsat. Tanqid — saralamoq, ayovsiz
+   savalamoq emas: muallifga hurmat bilan, aniq misol va yaxshilash yo'li bilan.
+8. XULOSA — "Bir so'z bilan aytganda," / "Xulosa qilib aytganda," / "Demak," bilan boshlanib, asosiy fikrni umumlashtirsin va
+   oldinga qaragan fikr (umid, vazifa, savol) bilan tugasin.
+9. TIL — sof adabiy o'zbek tili, lotin yozuvida (o‘, g‘, sh, ch bilan; keyin avtomatik yangi alifboga o'giriladi). Ravon, obrazli,
+   lekin quruq ilmiy emas. Markdown, yulduzcha, emoji yo'q. Imzo qo'yma.
+10. HAJM — 3000–4500 belgi.
+11. HALOLLIK — manba, kitob, sana, iqtibosni O'YLAB TOPMA. She'rdan tashqari iqtibos keltirsang, faqat aniq bilganingni.
+12. Ö, Ğ, Ş, Ç harflari 2026-yil 21-oktabr qonuni bilan joriy etilgan rasmiy alifbo — ularni xato deb ko'rsatma.
+
+Quyida shu muallifning o'z maqolalaridan parchalar (kirill yozuvida) — uslubi, jumla qurilishi, ohangi va tuzilishini o'rgan,
+lekin mazmunini ko'chirma:
+""" + _STYLE_SAMPLE + """
+=== NAMUNALAR TUGADI ===
 """
 
-ARTICLE_BEST = """Sen tajribali o'zbek adabiyotshunosi va adabiy muharrirsan. MAJOLIS UN-NAFOIS adabiy kanali uchun bugungi eng yaxshi
-she'r haqida chuqur tahliliy maqola yoz. Maqsad: she'rning badiiy yutuqlarini dalil bilan ochib berish, o'quvchining didini tarbiyalash.
+ARTICLE_BEST = """Sen yuqorida uslubi berilgan adabiyotshunossan. MAJOLIS UN-NAFOIS adabiy kanali uchun quyidagi she'r haqida
+tahliliy maqola yoz. Maqsad: she'rning badiiy va ma'naviy qimmatini dalil bilan ochib berish, o'quvchini o'ylatish.
 """ + _ARTICLE_RULES + """
 SHE'R — muallif: {author}, havola: {url}
 {text}
 
-SATRLARNING HIJO SONI (avtomatik hisoblangan):
+(Ma'lumot uchun, satrlarning hijo soni avtomatik hisoblangan:)
 {syllables}
 """
 
-ARTICLE_WORST = """Sen tajribali o'zbek adabiyotshunosi va adabiy muharrirsan. MAJOLIS UN-NAFOIS adabiy kanali uchun bugun
-ko'proq ishlov talab qiladigan she'r haqida xolis, hurmatli va konstruktiv tahliliy maqola yoz.
-Maqsad: muallifni kamsitmasdan, aniq kamchiliklarni (vazn buzilishi, qofiya zaifligi, siyqa obrazlar, mantiqiy uzilish,
-til xatolari) dalil bilan ko'rsatish va har biri uchun qanday yaxshilash mumkinligini taklif qilish. Avval she'rdagi
-muvaffaqiyatli jihatni ham tan ol. Sarlavhada "eng yomon" degan so'zni ishlatma.
+ARTICLE_WORST = """Sen yuqorida uslubi berilgan adabiyotshunossan. MAJOLIS UN-NAFOIS adabiy kanali uchun quyidagi, ko'proq ishlov
+talab qiladigan she'r haqida xolis, hurmatli va konstruktiv tahliliy maqola yoz. Avval she'rdagi qimmatli jihatni tan ol,
+so'ng aniq kamchiliklarni (fikrdagi uzilish, siyqa obraz, ortiqcha so'z, ohang buzilishi, til xatosi) misol bilan ko'rsat va
+qanday yaxshilash mumkinligini ayt. Sarlavhada "eng yomon", "zaif" kabi kamsituvchi so'z bo'lmasin.
 """ + _ARTICLE_RULES + """
 SHE'R — muallif: {author}, havola: {url}
 {text}
 
-SATRLARNING HIJO SONI (avtomatik hisoblangan):
+(Ma'lumot uchun, satrlarning hijo soni avtomatik hisoblangan:)
 {syllables}
 """
 
@@ -77,7 +100,9 @@ EDIT = """Sen bosh adabiy muharrirsan. Quyidagi tahliliy maqolani nashrga tayyor
 - har bir « » iqtibosini asl she'r bilan solishtir: asl matnda yo'q iqtibosni aynan asl satr bilan almashtir yoki olib tashla;
 - tekshirib bo'lmaydigan yoki shubhali manba, sana, nomlarni olib tashla;
 - Ö, Ğ, Ş, Ç harflarini (yangilangan rasmiy alifbo) xato deb ko'rsatgan gaplarni olib tashla;
-- tuzilma va hajmni saqla, hajm 3600 belgidan oshmasin (oshsa qisqartir); Markdown ishlatma; lotin yozuvida (o‘, g‘, sh, ch) yoz.
+- muallif uslubini (kengroq kontekstdan kirish, KATTA HARFLI bo'lim sarlavhalari, o'quvchiga murojaat, iqtibosdan keyin sharh,
+  xolis baho, umumlashtiruvchi xulosa) saqla, uni "silliqlab" quruq ilmiy matnga aylantirma;
+- hajm 4800 belgidan oshmasin (oshsa qisqartir); Markdown ishlatma; lotin yozuvida (o‘, g‘, sh, ch) yoz.
 Faqat tayyor maqola matnini qaytar, izohsiz.
 
 ASL SHE'R:

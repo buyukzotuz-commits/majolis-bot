@@ -70,7 +70,7 @@ def _int(v) -> int:
 
 def score_posts(st: dict, posts: list[SourcePost]):
     # "signature" maydoni yo'q eski baholar qayta baholanadi (muallif tekshiruvi uchun)
-    todo = [p for p in posts if "complete" not in st["scores"].get(p.post_id, {})]
+    todo = [p for p in posts if "worthy" not in st["scores"].get(p.post_id, {})]
     for i in range(0, len(todo), 30):
         batch = todo[i:i + 30]
         items = "\n\n".join(f"### id: {p.post_id}\n{p.text[:1500]}" for p in batch)
@@ -85,6 +85,7 @@ def score_posts(st: dict, posts: list[SourcePost]):
                                           "is_poem": bool(it.get("is_poem", True)),
                                           "signature": str(it.get("signature") or "")[:100],
                                           "complete": bool(it.get("complete", True)),
+                                          "worthy": bool(it.get("analysis_worthy", True)),
                                           "reason": str(it.get("reason", ""))[:200]}
 
 
@@ -92,6 +93,9 @@ def is_complete(st: dict, p: SourcePost) -> bool:
     sc = st["scores"].get(p.post_id, {})
     if not sc.get("complete", True):
         print(f"To'liq emas (parcha) — {p.url} tahlilga olinmaydi")
+        return False
+    if not sc.get("worthy", True):
+        print(f"Mazmuni tahlilga arzimaydi — {p.url}")
         return False
     lines = [l for l in p.text.splitlines() if l.strip()]
     # Bekzod (2026-12-22): juda kichik she'rlar tahlilga olinmaydi
@@ -270,8 +274,8 @@ def write_article(kind: str, p: SourcePost) -> tuple[str, list[str]]:
     draft = gemini.text(tmpl.format(author=p.channel_title, url=p.url, text=p.text,
                                     syllables=syllable_table(p.text)), temperature=0.6)
     edited = gemini.text(prompts.EDIT.format(poem=p.text, article=draft), temperature=0.2) or draft
-    if len(edited) > 3800:
-        edited = gemini.text("Quyidagi maqolani mazmunini saqlab, 3400 belgigacha qisqartir. Faqat matnni qaytar.\n\n"
+    if len(edited) > 5000:
+        edited = gemini.text("Quyidagi maqolani uslubi va mazmunini saqlab, 4300 belgigacha qisqartir. Faqat matnni qaytar.\n\n"
                              + edited, temperature=0.2) or edited
     return edited, missing_quotes(edited, p.text)
 
