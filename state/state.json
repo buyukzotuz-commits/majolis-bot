@@ -12,7 +12,8 @@
   "Shodmonqul_SALOM/3407",
   "bek_ali_ijodi/1209",
   "R_Xojamov/4574",
-  "Muhammad_Hodiy/920"
+  "Muhammad_Hodiy/920",
+  "islomjon_ijodi/466"
  ],
  "post_log": [
   {
@@ -79,6 +80,11 @@
    "post_id": "Muhammad_Hodiy/920",
    "channel": "Muhammad_Hodiy",
    "at": "2026-12-22T18:41+05:00"
+  },
+  {
+   "post_id": "islomjon_ijodi/466",
+   "channel": "islomjon_ijodi",
+   "at": "2026-12-23T08:23+05:00"
   }
  ],
  "scores": {
@@ -122,15 +128,17 @@
    "score": 0,
    "is_poem": false,
    "signature": "",
-   "complete": false,
-   "reason": "She'riy to'plam tavsiyasi va reklama e'loni."
+   "complete": true,
+   "worthy": false,
+   "reason": "Shoir kitobi taqdimoti va sotuvi haqidagi e'lon-matn."
   },
   "jontemir_t/4544": {
    "score": 8,
    "is_poem": true,
    "signature": "Jontemir",
    "complete": true,
-   "reason": "Jasur poetik obrazlar va kuchli dramatizmga ega, ritm va ohang ifodasi o'ziga xos, pishiq modern she'r."
+   "worthy": true,
+   "reason": "Jontemirga xos parallelizmlar, farishta va odam ziddiyligidagi o'zgacha poetik tasvir va badiiy samimiyat."
   },
   "FeruzaXayrullayeva/4541": {
    "score": 8,
@@ -144,7 +152,8 @@
    "is_poem": true,
    "signature": "Vohid Luqmonov",
    "complete": true,
-   "reason": "Inson ruhiyatidagi og'riqlar erkin she'r uslubida, fiziologik va ruhiy obrazlar uyg'unligida ta'sirli ochib berilgan."
+   "worthy": true,
+   "reason": "Vohid Luqmonov qalamiga mansub eksistensial og'riq va ruhiy yemirilish holati tasvirlangan teran verlibr."
   },
   "suhrob_ziyo1/3871": {
    "score": 0,
@@ -177,11 +186,12 @@
    "reason": "Noan'anaviy syurrealistik obrazlar qo'llangan, biroq ba'zi metaforalar g'aliz va ritmik oqim uzilgan."
   },
   "Feruz_Nematullayev/5227": {
-   "score": 6,
+   "score": 7,
    "is_poem": true,
    "signature": "FERUZŞOH",
    "complete": true,
-   "reason": "Falsafiy kinoyali fikr bor, ammo qofiya va vaznda noqisliklar seziladi."
+   "worthy": true,
+   "reason": "Achchiq kinoya va allegorik obrazlarga boy zamonaviy ijtimoiy she'r."
   },
   "mehrinoz_abbos/1167": {
    "score": 5,
@@ -228,18 +238,20 @@
    "reason": "Mifologik va tasavvufiy ramzlar (Xizr, 70 buloq, 40 ming farishta) bilan boyitilgan, ritmi va radifi juda ta'sirchan yuksak badiiy namuna."
   },
   "Feruz_Nematullayev/5233": {
-   "score": 7,
+   "score": 8,
    "is_poem": true,
    "signature": "FERUZŞOH",
    "complete": true,
-   "reason": "Lirik lavha, tasviriy detallar va kutilmagan tashbehlar (qahva quyilishi, paxta qovulishi) diqqatga sazovor."
+   "worthy": true,
+   "reason": "Vizual detallar va kontrastlarga boy, sokin fojia va baxtsizlik kayfiyati mahorat bilan berilgan miniatyura."
   },
   "Shohsanam_Nishonova/1322": {
    "score": 6,
    "is_poem": true,
    "signature": "Масиҳуллоҳ",
    "complete": true,
-   "reason": "An'anaviy uslubda yozilgan, biroq qofiyalar va obrazlar (yillar/yo'llar, judayam/soyam) biroz sodda va takroriy."
+   "worthy": true,
+   "reason": "Kuziy kayfiyat va o'tmish sog'inchi ifodalangan an'anaviy lirik she'r (tabriknoma ichida keltirilgan)."
   },
   "Nilufar_Ergasheva/1248": {
    "score": 10,
@@ -253,7 +265,8 @@
    "is_poem": true,
    "signature": "",
    "complete": true,
-   "reason": "Ijtimoiy hajviya yoki kesatiq, badiiy jihatdan o'ta sodda va ko'proq publitsistik xarakterga ega."
+   "worthy": false,
+   "reason": "Ikki satrdan iborat istehzo va hajviy mini-satira."
   },
   "mehrinoz_abbos/1173": {
    "score": 8,
@@ -274,7 +287,8 @@
    "is_poem": false,
    "signature": "",
    "complete": true,
-   "reason": "Bu matn she'r emas, balki kitob taqdimotiga taklifnoma va nasriy xabardir."
+   "worthy": false,
+   "reason": "Taqdimotga taklif va kitob haqidagi nasriy post."
   },
   "mehrinoz_abbos/1174": {
    "score": 0,
@@ -284,18 +298,20 @@
    "reason": "Kitob sovg'a qilish haqidagi nasriy post, badiiy she'riy matn hisoblanmaydi."
   },
   "mehrinoz_abbos/1190": {
-   "score": 6,
-   "is_poem": true,
-   "signature": "Noz",
+   "score": 0,
+   "is_poem": false,
+   "signature": "✍🏻Noz",
    "complete": true,
-   "reason": "Lirik kechinma, nasriy she'r (mansura) janriga yaqin, ammo juda qisqa va ko'proq ijtimoiy tarmoq statusi xarakterida."
+   "worthy": false,
+   "reason": "Qisqa nasriy qayd / hikmatli fikr."
   },
   "dadaxonmuhammadiy/1578": {
    "score": 0,
    "is_poem": false,
    "signature": "",
    "complete": true,
-   "reason": "Kitob nashr etilgani haqidagi e'lon va taklifnoma."
+   "worthy": false,
+   "reason": "Tadbiri uchun e'lon va taklifnoma matni."
   },
   "Muhammad_Hodiy/920": {
    "score": 7,
@@ -338,6 +354,70 @@
    "signature": "Бек АЛИ",
    "complete": true,
    "reason": "Ижтимоий руҳдаги кучли шеър. Метафоралар (сичқон, фил) ўринли қўлланган, вазн ва қофия барқарор. Тил соф ва ифодали."
+  },
+  "islomjon_ijodi/463": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Tashkent va ruhiy toliqish, umid va orzularning so'nishi haqidagi ta'sirchan va obrazli lirik mushohada."
+  },
+  "islomjon_ijodi/464": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "© Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ukraina urushi motivlariga bag'ishlangan, hurlik va zulm o'rtasidagi toqnashuv aks etgan fuqarolik lirikasi."
+  },
+  "islomjon_ijodi/465": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "© Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Radifli g'azalsimon shakldagi ruhiy iztirob va hayot yollaridagi sarsonlik haqidagi she'r."
+  },
+  "islomjon_ijodi/466": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "© Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Film taassuroti asosida yozilgan, begunohlik va fojia toqnashuvi yoritilgan metrik jihatdan mukammal va ta'sirchan poem."
+  },
+  "islomjon_ijodi/467": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "Islomjon QO‘CHQOROV",
+   "complete": true,
+   "worthy": true,
+   "reason": "Turon va vatanparvarlik ruhida bitilgan, milliy g'urur va ozodlikka da'vat etuvchi shiddatli she'r."
+  },
+  "islomjon_ijodi/468": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "© Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Yomg'ir metaforasi va ishqiy sog'inch ruhi yaxshi ochib berilgan an'anaviy lirik asar."
+  },
+  "islomjon_ijodi/469": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "© Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Do'stga bag'ishlangan lirik monolog, dunyo bevafoligi va umr mazmuni haqidagi falsafiy o'ylar."
+  },
+  "islomjon_ijodi/470": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "© Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Javlon Jovliyevga bag'ishlov, Vatan va millat taqdiri haqidagi shijoatli da'vat."
   }
  },
  "articles": {
