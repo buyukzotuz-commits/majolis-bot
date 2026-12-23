@@ -344,16 +344,18 @@
   "Shodmonqul_SALOM/3407": {
    "score": 9,
    "is_poem": true,
-   "signature": "Шодмонқул САЛОМ",
+   "signature": "Шодмонқул САЛОМ\n@Shodmonqul_SALOM",
    "complete": true,
-   "reason": "Шеърда кучли метафоралар ва фалсафий теранлик мавжуд. 'Кўзларим — ичилмай турган жуфт қадаҳ' каби образлар бадиий қимматни оширган. Вазн ва қофия тизими мустаҳкам."
+   "worthy": true,
+   "reason": "Badiiy san'atlarga va teran metaforalarga boy, vazni va qofiyadorligi mukammal bo'lgan yetuk fojiaviy-lirik she'r."
   },
   "bek_ali_ijodi/1209": {
    "score": 8,
    "is_poem": true,
    "signature": "Бек АЛИ",
    "complete": true,
-   "reason": "Ижтимоий руҳдаги кучли шеър. Метафоралар (сичқон, фил) ўринли қўлланган, вазн ва қофия барқарор. Тил соф ва ифодали."
+   "worthy": true,
+   "reason": "Xalq dardini ifodalovchi kuchli fuqarolik lirikalari va falsafiy-ijtimoiy metallarga ega ta'sirchan she'r."
   },
   "islomjon_ijodi/463": {
    "score": 7,
@@ -418,6 +420,14 @@
    "complete": true,
    "worthy": true,
    "reason": "Javlon Jovliyevga bag'ishlov, Vatan va millat taqdiri haqidagi shijoatli da'vat."
+  },
+  "Feruz_Nematullayev/5237": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Modernist erkin she'r (verlibr) uslubida yozilgan, ruhiy kechinma va ekzistensial yolg'izlik obrazlari yaxshi aks ettirilgan."
   }
  },
  "articles": {
@@ -468,6 +478,36 @@
    ],
    "publish_at": "2026-12-22T18:00",
    "nonce": "1802c7"
+  },
+  "2026-12-23-best": {
+   "status": "pending",
+   "text": "INSON TIZZASI QONAGANDA NIMANI ANGLAYDI YOXUD RUHNING SÖNGGI IQLIMI\nŞodmonqul Salom şeʼriyatida fojiaviy şuur va tavba motivlari haqida\n\nInson hayotida tösatdan qarşisida paydo bölgan oğir haqiqat va yöqotiş oldida esankirab qoladigan pallalar böladi. Keçagina atrofidagi voqealarga, yaqinlarining xavotiriga va taqdir işoralariga beparvo bölganini anglab, çuqur paşaymonlikka çökadi. Bugungi özbek şeʼriyatida şaxsiy ğam va ruhiy toliqişni umuminsoniy hamda falsafiy muammolar darajasiga olib çiqa oladigan ijodkorlardan biri Şodmonqul Salomdir. Şoirning uşbu şeʼri şunçaki ğamgin keçinmalar bayoni emas, balki fojia qarşisida esankiragan, keyin esa köz yoş va tavba orqali ruhini poklagan lirik qahramonning iztirobli monologidir. Asarning asosini insoniy ojizlik, keçikkan anglaş va Yaratganga siğiniş orqali tasalli topiş ğoyasi taşkil etadi.\n\nĞOFIL QALB VA TAQDIR IŞORALARI\n\nAdabiyotda fojiaviy anglaş köpinça söroqlar bilan boşlanadi. Lirik qahramon bölib ötgan körgilikning sababini özidan, meʼyoridan oşgan quvonçidan yoki taqdir körsatgan belgilarga beparvo bölganidan axtaradi:\n\nNega bunday böldi, köp quvondimmi,\nBu belgidan qanday ğofil ötdim men?\nQattiq işondimmi yoki tondimmi,\nMuhtojlik, barisin öylab topgan sen!\n\nOnam nigohiday qabargan yöllar,\nOtam istagiday tilsiz va miskin.\nSönggi yaproq kabi silkingan qöllar,\nNimalar tilagan eding men uçun?\n\nŞoir misralarda ota va ona obrazini öta taʼsirçan ramzlar bilan beradi. Yöllarning qabargani onaning sargardon va xavotirli nigohiga, tilsiz va miskinlik otaning içki iztirobli istagiga qiyoslanadi. Sönggi yaproq kabi silkingan qöllar esa sönggi xayrlaşuv daqiqalarini köz oldimizga keltirib, insonni yaqinlarining qadriga yangiça nazar taşlaşga majbur etadi.\n\nDOR OSTIDAGI KÖNGIL METAFORASI\n\nŞeʼrning eng falsafiy jihatdan teran qismi lirik qahramon içki dunyosining dramatik tasvirida namoyon böladi:\n\nKönglim dor ostida amrni kutib,\nUmiddan, qörquvdan mangu karaxtdir.\nKönglim — qurigunça ğaribga soya,\nSöng dor uçun ustun bölgan daraxtdir.\n\nBu band şeʼriyatimizdagi eng ötkir tasvirlardan biridir. Köngilning bir vaqtning özida ham ğaribga soya beruvçi mehribon daraxt, ham vaqti kelib öşa ğaribni osiş uçun dor ustuniga aylanişi inson taqdiridagi fojiaviy zidlikni körsatadi. Bu yerda inson yaxşiliklarining kutilmagan fojiaga olib kelişi kabi murakkab ruhiy holat oçib berilgan. Umid va qörquv örtasida karaxt qolgan qalb özining çorasizligini tan oladi.\n\nTAVBA VA KÖZ YOŞ BILAN TUGAGAN YÖL\n\nInson öz kuçi va irodasi taqdir oqimi qarşisida heç narsa emasligini teran anglaganida haqiqiy tavba holatiga yetib keladi. Şeʼrdagi sönggi band aynan şu ruhiy evriliş nuqtasidir:\n\nXazonning örnini barg misol yorib,\nTizzamni qonatib taqdirdan sördim.\nTongdan şomga qadar piyoda borib,\nSöng holim qolmadi... yiğlab yubordim.\n\n\"Xazonning örnini barg misol yorib\" iborasida buyuk ruhiy harakat bor. Sarğaygan umidlar orasidan unib çiqişga uriniş, tizzasini qonatib bölsa-da taqdirdan javob izlaş insoniy matonatni anglatadi. Ammo bu boriş oxir-oqibat jismoniy hamda ruhiy toliqiş bilan tugaydi. \"Holim qolmadi... yiğlab yubordim\" degan iqror insoniy ojizlikning eng toza körinişidir. Bu yiği mağlubiyat emas, poklaniş va Yaratganga taslim böliş yiğisidir.\n\nXOLIS ANGLAŞ VA METRIKA\n\nŞeʼrning uçinçi bandidagi boyöğli va simyoğoç timsoli birmunça anʼanaviy ramzlar sirasiga kiradi. Şoir kutilmaganroq tasviriy vositani qöllaganida, şeʼrning umumiy fojiaviy ruhi yanada özgaça rang kasb etgan bölardi. Biroq şeʼr 11 böğinli barmoq vaznining ravon va oğir maromi bilan yozilgani, misralardagi içki qofiyalar muvozanati tufayli bu kiçik anʼanaviylik deyarli sezilmaydi.\n\nXULOSA\n\nŞodmonqul Salomning uşbu şeʼri insonni öz hayoti, yaqinlarining qadri va taqdirning pinhona işoralari haqida çuqur öylaşga majbur etadi. Şoir lirik qahramonning iztiroblari orqali könglimizda yaşirinib yotgan qörquv va umidlarni yuzaga olib çiqadi.\n\nHayotning şafqatsiz haqiqatlari qarşisida baʼzan eng töğri yöl — öz iymonimiz va köz yoşimiz bilan Yaratganga yuzlanişdir. Bugungi şoşqaloq dunyoda bunday ogohlikka va ruhiy poklanişga ehtiyojimiz har qaçongidan ham ortib bormayaptimi?",
+   "source": "https://t.me/Shodmonqul_SALOM/3407",
+   "score": 9,
+   "author": "SHODMONQUL SALOM she'ri",
+   "title": "Нега бундай бўлди, кўп қувондимми",
+   "bad_quotes": [],
+   "publish_at": "2026-12-23T12:00",
+   "nonce": "79ea44"
+  },
+  "2026-12-23-worst": {
+   "status": "pending",
+   "text": "**MANZILSIZ YÖLOVÇI YOXUD RUHNING YAKSON ETILIŞI**\n*Islomjon Qöçqorov şeʼriyati haqida mulohazalar*\n\nAdabiyot — bu yöl. Insoniyat yaratilibdiki, söz sanʼatkori özini şu yölning musofiri, darbadar kezguvçisi sifatida tasvirlaydi. Alişer Navoiyning işq vodiylaridagi sargardonligidan tortib Çölponning isyonkor satrlarigaça — bari inson ruhining turli holatlarini ifodalaşga xizmat qilgan. Bugungi yoş ijodkorlar ham öz ruhini yöllardan qidiradi, taqdir va masofa orasidagi ziddiyatlarni şeʼrga soladi. Islomjon Qöçqorovning «Bu yöllar» şeʼri ham ana şunday lirik iztirob mahsuli bölib, unda insonning içki yemirilişi va taqdir oldidagi ojizligi ifoda etilgan. Biroq şeʼrning badiiy qimmati faqat his-tuyğu bilan emas, balki sözning işlangani hamda mantiqiy butunligi bilan ham ölçanadi.\n\n**RUHNING DARBADARLIGI**\n\nŞeʼrning ilk bandidanoq öquvçi lirik qahramonning ruhiy holatiga kirib boradi. Muallif yölni şunçaki masofa emas, balki ruhni yakson etuvçi kuç sifatida talqin qiladi:\n\n*Sendan olislarga badar ketganman,*\n*Taqdir yetaklagan yöllarda sarson*\n*Yuribman, bilmam qay qadar ketganman,*\n*Ruhimni bu yöllar etmoqda yakson.*\n\nBu yerda «badar ketiş» va «sarsonlik» lirik qahramonning ixtiyorsizligiga işora qilmoqda. Taqdir uni özligidan yoki suyukli manzilidan uzoqlaştirmoqda. Şeʼrning umumiy kayfiyati mahzun, ammo xolis böliş uçun aytiş kerakki, bu birikmalar özbek şeʼriyatida juda köp qöllangan, siyqasi çiqqan obrazlardir. Şoir yangiroq, kutilmaganroq taşbehlar qidirsa, şeʼrning taʼsir kuçi yanada ortgan bölardi.\n\n**OBRAZLAR MANTIĞI VA «TAKSON» MUAMMOSI**\n\nŞeʼriyatda har bir söz zargarlik aniqligida tanlanişi lozim. Islomjon Qöçqorovning uşbu maşqida mantiqiy uzilişlar közga taşlanadi. Törtinçi bandga diqqat qilaylik:\n\n*Yo ortga qaytaymi, yo olğa bosay,*\n*Jismimdan joy olgan ming bitta takson.*\n*Çopilgan örmonda ayt, qayga osay?*\n*Ruhimni bu yöllar etmoqda yakson.*\n\nBu yerda şoir «takson» (biologik tasnif birligi) sözini qöllagan. Lirik şeʼrga bunday quruq ilmiy atamaning kirib kelişi ohangni ham, obrazlar tizimini ham buzgan. Nazarimda, muallif «yakson» söziga qofiya qidiriş asnosida uşbu sözni tanlagan. Şuningdek, «Çopilgan örmonda... qayga osay?» söroğida mantiqiy tugallik yetişmaydi. Agar örmon çopilgan bölsa, osişga daraxt qolmagan böladi — bu fojiaviy holat, ammo bu tasvir şeʼrning boşqa bandlari bilan yetarli darajada boğlanmagan.\n\n**USLUBIY ĞALIZLIK VA SIYQA IFODALAR**\n\nŞeʼrda baʼzi örinlarda tildagi ortiqça yuklar seziladi. Masalan, «Axtarsam, yiğganim – juft sonmi toq son» satri şunçaki qofiya uçun yozilgandek. Inson öz ruhining bölaklarini terayotganda uning soni haqida öylaşi lirik mantiqqa mos kelmaydi.\n\nUçinçi banddagi «Asta va asta» birikmasi özbek tili qoidalariga köra ğalizdir. Odatda bu ifoda «asta-asta» yoki «asta-sekin» şaklida qöllanadi. «Va» boğlovçisi bu yerda sunʼiylik keltirib çiqargan. Oxirgi bandda esa «Ruhimni bu yöllar etdilar yakson» deyiladi. Oldingi bandlarda «etmoqda» (hozirgi zamon) bölib kelgan radifning oxirida tösatdan «etdilar» (ötgan zamon, köplik) bölib özgarişi kompozitsion butunlikka putur yetkazgan. Yöllar — jonsiz narsa, ularga nisbatan şaxsga xos köplik qöşimçasini qöllaş uslubiy jihatdan özini oqlamaydi.\n\n**XULOSA**\n\nIslomjon Qöçqorovning «Bu yöllar» şeʼri samimiy dard ustiga qurilgan, unda inson içki dunyosidagi parokandalikni körsatişga intiliş bor. Bu — ijodkorning yutuği. Biroq sanʼat şakl va mazmunning mukammal muvozanatini talab qiladi.\n\nMuallifga tavsiyamiz: qofiya ortidan quvib, şeʼr ruhiga yot bölgan «takson», «juft son-toq son» kabi sözlardan voz keçiş, siyqa iboralarni yangi obrazlarga almaştiriş lozim. Şeʼrni «pişiriş» — ortiqça sözlarni ayovsiz qisqartiriş va mantiqiy zanjirni tekşiriş demakdir. Islomjonning keyingi ijodida sözga yanada masʼuliyat bilan yondaşişiga işonamiz. Zero, haqiqiy şeʼr yöllardagi sarsonlikdan emas, balki öşa yöllardan topilgan haqiqatdan boşlanadi.",
+   "source": "https://t.me/islomjon_ijodi/465",
+   "score": 6,
+   "author": "Islomjon Qo‘chqorov ijodi",
+   "title": "​​БУ ЙЎЛЛАР",
+   "bad_quotes": [
+    "badar ketish",
+    "sarsonlik",
+    "Chopilgan o‘rmonda... qayga osay?",
+    "asta-asta",
+    "asta-sekin",
+    "juft son-toq son",
+    "pishirish"
+   ],
+   "publish_at": "2026-12-23T18:00",
+   "nonce": "e67c54"
   }
  },
  "update_offset": 598428313
