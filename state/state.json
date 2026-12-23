@@ -13,7 +13,8 @@
   "bek_ali_ijodi/1209",
   "R_Xojamov/4574",
   "Muhammad_Hodiy/920",
-  "islomjon_ijodi/466"
+  "islomjon_ijodi/466",
+  "Eshqobil_Shukur_ijodi/1459"
  ],
  "post_log": [
   {
@@ -85,6 +86,11 @@
    "post_id": "islomjon_ijodi/466",
    "channel": "islomjon_ijodi",
    "at": "2026-12-23T08:23+05:00"
+  },
+  {
+   "post_id": "Eshqobil_Shukur_ijodi/1459",
+   "channel": "Eshqobil_Shukur_ijodi",
+   "at": "2026-12-23T10:52+05:00"
   }
  ],
  "scores": {
@@ -428,6 +434,22 @@
    "complete": true,
    "worthy": true,
    "reason": "Modernist erkin she'r (verlibr) uslubida yozilgan, ruhiy kechinma va ekzistensial yolg'izlik obrazlari yaxshi aks ettirilgan."
+  },
+  "Eshqobil_Shukur_ijodi/1459": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "✍️Эшқобил ШУКУР",
+   "complete": true,
+   "worthy": true,
+   "reason": "Falsafiy teranlikka ega, 'Hech kim' va 'Hech qayer' tushunchalari orqali inson umrining mohiyati va yolg'izlik fojiasi mahorat bilan ochib berilgan."
+  },
+  "Eshqobil_Shukur_ijodi/1460": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "✍️ Шодмонқул СAЛОМ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Shukronalik va tavba ohanglari ustuvor, an'anaviy barmoq vaznida yozilgan, samimiy va badiiy pishiq asar."
   }
  },
  "articles": {
