@@ -14,7 +14,8 @@
   "R_Xojamov/4574",
   "Muhammad_Hodiy/920",
   "islomjon_ijodi/466",
-  "Eshqobil_Shukur_ijodi/1459"
+  "Eshqobil_Shukur_ijodi/1459",
+  "Feruz_Nematullayev/5233"
  ],
  "post_log": [
   {
@@ -91,6 +92,11 @@
    "post_id": "Eshqobil_Shukur_ijodi/1459",
    "channel": "Eshqobil_Shukur_ijodi",
    "at": "2026-12-23T10:52+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5233",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-23T13:10+05:00"
   }
  ],
  "scores": {
@@ -450,6 +456,22 @@
    "complete": true,
    "worthy": true,
    "reason": "Shukronalik va tavba ohanglari ustuvor, an'anaviy barmoq vaznida yozilgan, samimiy va badiiy pishiq asar."
+  },
+  "islomjon_ijodi/471": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "",
+   "complete": false,
+   "worthy": true,
+   "reason": "Shoir qismati, dunyo va inson munosabatlari haqida teran falsafiy mushohadalar, kuchli metaforalar qo'llangan. Biroq matn oxiri 'Dunyong o'chib' deb chala qolgan."
+  },
+  "IslomAli_shoir/1263": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Шодмонқул САЛОМ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Sog'inch va o'zlikni anglash motivlari an'anaviy obrazlar orqali mahorat bilan ochib berilgan. Radifli she'r qurilishi mustahkam."
   }
  },
  "articles": {
