@@ -21,7 +21,8 @@
   "Feruz_Nematullayev/5237",
   "NajmiddinTURON/1749",
   "Rahmat_Bobojon/3046",
-  "Muhammad_Hodiy/914"
+  "Muhammad_Hodiy/914",
+  "R_Xojamov/4570"
  ],
  "post_log": [
   {
@@ -133,6 +134,11 @@
    "post_id": "Muhammad_Hodiy/914",
    "channel": "Muhammad_Hodiy",
    "at": "2026-12-24T13:07+05:00"
+  },
+  {
+   "post_id": "R_Xojamov/4570",
+   "channel": "R_Xojamov",
+   "at": "2026-12-24T14:52+05:00"
   }
  ],
  "scores": {
@@ -672,6 +678,14 @@
    "complete": true,
    "worthy": false,
    "reason": "Matn she'r emas, balki Yaldo kechasiga bag'ishlangan ijro haqidagi nasriy axborot va izohdan iborat."
+  },
+  "mehrinoz_abbos/1206": {
+   "score": 4,
+   "is_poem": true,
+   "signature": "✍🏻MehrNoz",
+   "complete": true,
+   "worthy": false,
+   "reason": "Ikki satrli istehzoli miniatyura bo'lib, chuqur badiiy obrazlar va falsafiy ma'no qatlamlariga ega emas."
   }
  },
  "articles": {
