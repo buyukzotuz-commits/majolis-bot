@@ -19,7 +19,8 @@
   "jontemir_t/4544",
   "jontemir_t/4551",
   "Feruz_Nematullayev/5237",
-  "NajmiddinTURON/1749"
+  "NajmiddinTURON/1749",
+  "Rahmat_Bobojon/3046"
  ],
  "post_log": [
   {
@@ -121,18 +122,29 @@
    "post_id": "NajmiddinTURON/1749",
    "channel": "NajmiddinTURON",
    "at": "2026-12-24T08:55+05:00"
+  },
+  {
+   "post_id": "Rahmat_Bobojon/3046",
+   "channel": "Rahmat_Bobojon",
+   "at": "2026-12-24T11:15+05:00"
   }
  ],
  "scores": {
   "NajmiddinTURON/1743": {
-   "score": 8,
+   "score": 7,
    "is_poem": true,
-   "reason": "Tasavvufiy motivlar, Mashrab obrazi va dinamik aruz/barmak vazniga yaqin ritm. Maromli takror va ta'sirchan ruhiyat mavjud."
+   "signature": "",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ишқий-тасаввуфий руҳдаги, «сен томон кетаяпман» радлифли равон ва мазмунли шеър."
   },
   "NajmiddinTURON/1744": {
    "score": 8,
    "is_poem": true,
-   "reason": "Etnografik detallar va maishiy tushunchalar (o'rmak, jurvoldiz, patak paxta) orqali momo obrazini juda jonli va samimiy yaratgan."
+   "signature": "",
+   "complete": true,
+   "worthy": true,
+   "reason": "Миллий колорит ва этнографик деталларга бой, бадиий жиҳатдан мукаммал шеър."
   },
   "NajmiddinTURON/1747": {
    "score": 9,
@@ -146,14 +158,16 @@
    "is_poem": true,
    "signature": "© Исломжон ҚЎЧҚОРОВ",
    "complete": true,
-   "reason": "An'anaviy barmoq vaznidagi ravon lirik she'r, his-tuyg'ular samimiy ifodalangan, biroq so'nggi misradagi metafora biroz bahsli."
+   "worthy": true,
+   "reason": "Ишқий лирика намунаси, ифодали ва туйғуларга бой."
   },
   "IslomAli_shoir/1249": {
    "score": 5,
    "is_poem": true,
    "signature": "Islom Ali",
-   "complete": false,
-   "reason": "Chiroyli poetik fikr aks etgan, biroq to'liq she'r emas, ikki satrli parcha."
+   "complete": true,
+   "worthy": false,
+   "reason": "Икки сатрли фалсафий ҳикмат, аммо мураккаб бадиий таҳлил учун қисқа ва содда."
   },
   "jontemir_t/4536": {
    "score": 9,
@@ -207,12 +221,18 @@
   "Feruz_Nematullayev/5220": {
    "score": 7,
    "is_poem": true,
-   "reason": "Falsafiy va biroz absurd poetik qarash. Obrazlar kutilmagan va o'zgacha."
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Эгзистенциал қарашлар ва ўзига хос мажозий образлар мавжуд."
   },
   "Feruz_Nematullayev/5221": {
-   "score": 6,
+   "score": 5,
    "is_poem": true,
-   "reason": "Hazil-mutoyiba tarzida yozilgan to'rtlik, badiiy salmog'i yengil."
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": false,
+   "reason": "Сатирик ва ҳазиломуз тўртлик, чуқур бадиий мазмунга эга эмас."
   },
   "Feruz_Nematullayev/5224": {
    "score": 6,
@@ -254,19 +274,25 @@
    "score": 8,
    "is_poem": true,
    "signature": "Muhammad",
-   "reason": "Tabiat manzaralarini jonlantirishda o'ziga xos tashbehlardan foydalanilgan, she'riy mantiq izchil."
+   "complete": true,
+   "worthy": true,
+   "reason": "Кўтилмаган ва ёрқин образларга бой, фалсафий ҳамда мажозий лирика."
   },
   "kumush_abdusalomova/1557": {
-   "score": 4,
-   "is_poem": true,
+   "score": 1,
+   "is_poem": false,
    "signature": "✍Farida Afröz",
    "complete": false,
-   "reason": "Katta she'rdan olingan ikki satrlik parcha."
+   "worthy": false,
+   "reason": "Аудиопост тавсифи ва шеърдан икки сатрли парча."
   },
   "Shodmonqul_SALOM/3402": {
-   "score": 0,
+   "score": 1,
    "is_poem": false,
-   "reason": "Shoirning kundalik daftari va adabiy-falsafiy qarashlaridan olingan nasriy matn."
+   "signature": "Шодмонқул САЛОМ",
+   "complete": true,
+   "worthy": false,
+   "reason": "Шеърият ва ҳиссиёт ҳақидаги насрий кундалик қайди."
   },
   "Eshqobil_Shukur_ijodi/1456": {
    "score": 9,
@@ -544,6 +570,94 @@
    "complete": true,
    "worthy": true,
    "reason": "Yunus Emro falsafasi va tasavvufiy g'oyalar mahorat bilan o'zbek tiliga o'girilgan, 'Anal-Haq' va nafs tarbiyasi kabi teran tushunchalar yoritilgan."
+  },
+  "bek_ali_ijodi/1206": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "Бек АЛИ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Шахмат ўйини метафораси орқали жамият ва инсон муносабатлари талқин қилинган."
+  },
+  "Mansur_Jumayev/2157": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "",
+   "complete": false,
+   "worthy": true,
+   "reason": "Дўст хотирасига бағишланган таъсирли марсия, лекин матн охири кесилиб қолган."
+  },
+  "Feruz_Nematullayev/5215": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ироник ва модерн руҳдаги шеър, муаллифнинг ўзига хос услуби кўринади."
+  },
+  "Feruz_Nematullayev/5217": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Мураккаб метафоралар ва теран мажозий тасвирларга бой модерн шеър."
+  },
+  "Rahmat_Bobojon/3046": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "Rus tilidan Rahmat Bobojon tarjimasi",
+   "complete": true,
+   "worthy": true,
+   "reason": "Хулио Кортасар шеърининг юқори бадиият билан қилинган муваффақиятли таржимаси."
+  },
+  "Rahmat_Bobojon/3047": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "",
+   "complete": false,
+   "worthy": false,
+   "reason": "Юқоридаги пўэмадан олинган қисқа парча (кўчирма)."
+  },
+  "Nozima_Habibullayeva/925": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "",
+   "complete": false,
+   "worthy": true,
+   "reason": "Фарзанд қувончи ва оналик туйғулари ифодаланган гўзал шеър, лекин охири тугалланмаган."
+  },
+  "R_Xojamov/4570": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ишқий ва психологик кечинмалар чуқур ифодаланган муваффақиятли элегия."
+  },
+  "Shodmonqul_SALOM/3390": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "✍ Шодмонқул САЛОМ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Шодмонқул Саломга хос юқори эмоционал руҳ ва мукаммал ритмга эга лирик шеър."
+  },
+  "Shodmonqul_SALOM/3400": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "",
+   "complete": false,
+   "worthy": true,
+   "reason": "Мансур Жумаев хотирасига бағишланган таъсирли марсия, лекин охири чала қолган."
+  },
+  "Eshqobil_Shukur_ijodi/1443": {
+   "score": 1,
+   "is_poem": false,
+   "signature": "Эшқобил ШУКУР",
+   "complete": false,
+   "worthy": false,
+   "reason": "Шеърий аудиоасар эълони ва аудиоси, шеър матни келтирилмаган."
   }
  },
  "articles": {
