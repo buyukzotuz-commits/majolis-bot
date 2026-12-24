@@ -18,7 +18,8 @@
   "Feruz_Nematullayev/5233",
   "jontemir_t/4544",
   "jontemir_t/4551",
-  "Feruz_Nematullayev/5237"
+  "Feruz_Nematullayev/5237",
+  "NajmiddinTURON/1749"
  ],
  "post_log": [
   {
@@ -115,6 +116,11 @@
    "post_id": "Feruz_Nematullayev/5237",
    "channel": "Feruz_Nematullayev",
    "at": "2026-12-23T19:00+05:00"
+  },
+  {
+   "post_id": "NajmiddinTURON/1749",
+   "channel": "NajmiddinTURON",
+   "at": "2026-12-24T08:55+05:00"
   }
  ],
  "scores": {
@@ -506,6 +512,30 @@
    "complete": true,
    "worthy": false,
    "reason": "She'riy asar emas, kundalik mavzudagi hazilomuz dialogik nasriy parcha."
+  },
+  "NajmiddinTURON/1749": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "worthy": true,
+   "reason": "O'ziga xos ta'sirchan obrazlar va emotsional ruhiyatga ega bo'lgan tugal lirika."
+  },
+  "bek_ali_ijodi/1210": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Шодмонқул САЛОМ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Badiiy baquvvat, teran ramzlar va milliy ruhiyat bilan sug'orilgan jiddiy adabiy matn."
+  },
+  "suhrob_ziyo1/3899": {
+   "score": 1,
+   "is_poem": false,
+   "signature": "",
+   "complete": false,
+   "worthy": false,
+   "reason": "She'r emas, spektakl videosiga yozilgan e'lon va uzuq-yuluq lavha."
   }
  },
  "articles": {
