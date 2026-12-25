@@ -28,7 +28,8 @@
   "FeruzaXayrullayeva/4553",
   "Mansur_Jumayev/2166",
   "NajmiddinTURON/1744",
-  "islomjon_ijodi/472"
+  "islomjon_ijodi/472",
+  "Feruz_Nematullayev/5227"
  ],
  "post_log": [
   {
@@ -175,6 +176,11 @@
    "post_id": "islomjon_ijodi/472",
    "channel": "islomjon_ijodi",
    "at": "2026-12-25T14:48+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5227",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-25T16:42+05:00"
   }
  ],
  "scores": {
@@ -770,6 +776,14 @@
    "complete": true,
    "worthy": true,
    "reason": "Ishq, kamolot va falsafiy mushohadalar barmoq vaznida tugallangan va samimiy obrazlar vositasida ravon ifodalangan."
+  },
+  "Mansur_Jumayev/2168": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Мансур Жумаев",
+   "complete": true,
+   "worthy": true,
+   "reason": "Vazn va qofiyasi puxta, falsafiy-lirik mushohadaga hamda samimiy obrazlarga boy to'liq she'r."
   }
  },
  "articles": {
