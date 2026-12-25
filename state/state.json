@@ -29,7 +29,8 @@
   "Mansur_Jumayev/2166",
   "NajmiddinTURON/1744",
   "islomjon_ijodi/472",
-  "Feruz_Nematullayev/5227"
+  "Feruz_Nematullayev/5227",
+  "shahriyor_shavkat/1700"
  ],
  "post_log": [
   {
@@ -181,6 +182,11 @@
    "post_id": "Feruz_Nematullayev/5227",
    "channel": "Feruz_Nematullayev",
    "at": "2026-12-25T16:42+05:00"
+  },
+  {
+   "post_id": "shahriyor_shavkat/1700",
+   "channel": "shahriyor_shavkat",
+   "at": "2026-12-25T18:54+05:00"
   }
  ],
  "scores": {
@@ -784,6 +790,14 @@
    "complete": true,
    "worthy": true,
    "reason": "Vazn va qofiyasi puxta, falsafiy-lirik mushohadaga hamda samimiy obrazlarga boy to'liq she'r."
+  },
+  "shahriyor_shavkat/1700": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Шаҳриёр ШАВКАТ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Samimiy lirik kayfiyat, ravon va ohangdor barmoq vazni hamda go'zal poetik timsollarga ega to'liq she'r."
   }
  },
  "articles": {
