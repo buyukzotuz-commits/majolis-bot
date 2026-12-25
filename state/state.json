@@ -24,7 +24,8 @@
   "Muhammad_Hodiy/914",
   "R_Xojamov/4570",
   "Feruz_Nematullayev/5217",
-  "jontemir_t/4555"
+  "jontemir_t/4555",
+  "FeruzaXayrullayeva/4553"
  ],
  "post_log": [
   {
@@ -151,6 +152,11 @@
    "post_id": "jontemir_t/4555",
    "channel": "jontemir_t",
    "at": "2026-12-24T19:02+05:00"
+  },
+  {
+   "post_id": "FeruzaXayrullayeva/4553",
+   "channel": "FeruzaXayrullayeva",
+   "at": "2026-12-25T08:52+05:00"
   }
  ],
  "scores": {
@@ -706,6 +712,38 @@
    "complete": false,
    "worthy": true,
    "reason": "Zamonaviy o'zbek she'riyatiga xos kuchli va kutilmagan obrazlar tizimi, falsafiy teranlik va tilning o'ziga xosligi bilan ajralib turadi. Biroq matn oxiriga yetmagan, chala qolgan."
+  },
+  "NajmiddinTURON/1750": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ижтимоий-фикрини очиқ айтолмаслик, виждон азоби ва жамиятдаги ҳақсизликка сукут сақлаш мавзуси ёритилган мазмундор шеър."
+  },
+  "NajmiddinTURON/1751": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "",
+   "complete": false,
+   "worthy": true,
+   "reason": "Жамиятдаги турли қатламларнинг лоқайдлигини танқид қилувчи ўткир публицистик шеър, лекин охирги сатри тугалланмай узилиб қолган."
+  },
+  "islomjon_ijodi/472": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "© Исломжон ҚЎЧҚОРОВ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Анъанавий радифли шаклдаги, руҳий покланиш ва тақдир йўлидаги сарсонликни ифодалаган тугал шеър."
+  },
+  "FeruzaXayrullayeva/4553": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "worthy": true,
+   "reason": "Замонавий сарбаст (эркин) вазинда ёзилган, чуқур психологик ва лирик кечинмаларга бой, гўзал образли шеър."
   }
  },
  "articles": {
