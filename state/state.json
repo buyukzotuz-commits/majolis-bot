@@ -30,7 +30,8 @@
   "NajmiddinTURON/1744",
   "islomjon_ijodi/472",
   "Feruz_Nematullayev/5227",
-  "shahriyor_shavkat/1700"
+  "shahriyor_shavkat/1700",
+  "Feruz_Nematullayev/5243"
  ],
  "post_log": [
   {
@@ -187,6 +188,11 @@
    "post_id": "shahriyor_shavkat/1700",
    "channel": "shahriyor_shavkat",
    "at": "2026-12-25T18:54+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5243",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-26T08:53+05:00"
   }
  ],
  "scores": {
@@ -798,6 +804,54 @@
    "complete": true,
    "worthy": true,
    "reason": "Samimiy lirik kayfiyat, ravon va ohangdor barmoq vazni hamda go'zal poetik timsollarga ega to'liq she'r."
+  },
+  "jontemir_t/4558": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Jontemir",
+   "complete": true,
+   "worthy": true,
+   "reason": "Sog'inch tuyg'usining o'zgacha metafizik va emotsional ifodasi, teran falsafiy va badiiy qatlamga ega."
+  },
+  "Feruz_Nematullayev/5242": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Erkin vaznda yozilgan, maishiy va apokaliptik holatni uyg'unlashtirgan zamonaviy konseptual she'r."
+  },
+  "Feruz_Nematullayev/5243": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ijtimoiy-siyosiy ramzlar va achchiq kinoyaga boy, dolzarb fikriy yukka ega bo'lgan o'tkir she'r."
+  },
+  "dadaxonmuhammadiy/1579": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": true,
+   "worthy": false,
+   "reason": "She'r emas, kitob taqdimoti haqidagi nasriy axborotiy xabar."
+  },
+  "Nozima_Habibullayeva/928": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "worthy": true,
+   "reason": "Nafis obrazlar va yuqori musiqiylikka ega, samimiy lirik-romantik kechinmalar tasvirlangan she'r."
+  },
+  "Nilufar_Ergasheva/1249": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": true,
+   "worthy": false,
+   "reason": "She'r emas, maishiy-satirik xarakterdagi qisqa nasriy voqea/iqtibos."
   }
  },
  "articles": {
