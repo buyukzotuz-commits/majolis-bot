@@ -31,7 +31,8 @@
   "islomjon_ijodi/472",
   "Feruz_Nematullayev/5227",
   "shahriyor_shavkat/1700",
-  "Feruz_Nematullayev/5243"
+  "Feruz_Nematullayev/5243",
+  "Eshqobil_Shukur_ijodi/1464"
  ],
  "post_log": [
   {
@@ -193,6 +194,11 @@
    "post_id": "Feruz_Nematullayev/5243",
    "channel": "Feruz_Nematullayev",
    "at": "2026-12-26T08:53+05:00"
+  },
+  {
+   "post_id": "Eshqobil_Shukur_ijodi/1464",
+   "channel": "Eshqobil_Shukur_ijodi",
+   "at": "2026-12-26T10:46+05:00"
   }
  ],
  "scores": {
@@ -852,6 +858,14 @@
    "complete": true,
    "worthy": false,
    "reason": "She'r emas, maishiy-satirik xarakterdagi qisqa nasriy voqea/iqtibos."
+  },
+  "Eshqobil_Shukur_ijodi/1464": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "✍️Эшқобил ШУКУР",
+   "complete": true,
+   "worthy": true,
+   "reason": "Vazn va qofiya mukammal, obrazlar tizimi (yashil alifbo, osmonni ko'targan tog'lar) go'zal va teran ifodalangan."
   }
  },
  "articles": {
