@@ -130,7 +130,7 @@ class FailTG(main.Telegram):
         if str(chat_id) == "111":
             raise RuntimeError("Telegram sendMessage xatosi: Bad Request: chat not found")
         return {"message_id": 1}
-s = main.load_state(); s["articles"] = {}
+s = main.load_state(); s["articles"] = {}; s["analyzed"] = []
 main.cmd_article(s, FailTG())
 assert all(a["status"] == "undelivered" for a in s["articles"].values()) and len(s["articles"]) == 2
 n_calls = len(calls)
