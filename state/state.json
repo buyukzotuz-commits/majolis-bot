@@ -39,7 +39,8 @@
   "NajmiddinTURON/1750",
   "Feruz_Nematullayev/5242",
   "islomjon_ijodi/460",
-  "NajmiddinTURON/1751"
+  "NajmiddinTURON/1751",
+  "jontemir_t/4560"
  ],
  "post_log": [
   {
@@ -241,6 +242,11 @@
    "post_id": "NajmiddinTURON/1751",
    "channel": "NajmiddinTURON",
    "at": "2026-12-27T12:55+05:00"
+  },
+  {
+   "post_id": "jontemir_t/4560",
+   "channel": "jontemir_t",
+   "at": "2026-12-27T14:40+05:00"
   }
  ],
  "scores": {
@@ -940,6 +946,14 @@
    "complete": false,
    "worthy": true,
    "reason": "Zamonaviy shahar hayoti, ruhiy yolg'izlik va samimiy tuyg'ular fojiasi teran obrazlarda aks ettirilgan kuchli she'r, biroq matn oxirigacha berilmagan (chala)."
+  },
+  "mehrinoz_abbos/1221": {
+   "score": 5,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "worthy": false,
+   "reason": "Sodda to'rtlik, yengil kayfiyatda va norasmiy imlo tutumida yozilgan, chuqur adabiy-falsafiy tahlil yuki yo'q."
   }
  },
  "articles": {
