@@ -405,8 +405,12 @@ def publish_due(st: dict, tg: Telegram):
             continue
         sign = f"\n\n{config.TARGET_CHANNEL}" if config.TARGET_CHANNEL.startswith("@") else ""
         head, foot = article_frame(art)
-        for c in split_text(head + html.escape(art["text"], quote=False) + foot + sign):
+        # Yuborilgan bo'laklar sanaladi: uzilishdan keyin qayta ishga tushsa, takror yuborilmaydi
+        for i, c in enumerate(split_text(head + html.escape(art["text"], quote=False) + foot + sign)):
+            if i < art.get("sent_chunks", 0):
+                continue
             tg.send_message(config.TARGET_CHANNEL, c)
+            art["sent_chunks"] = i + 1
         art["status"] = "published"
         print(f"{aid} maqolasi kanalga chiqdi.")
         if config.ADMIN_CHAT_ID:

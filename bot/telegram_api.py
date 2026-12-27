@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 
 import requests
 
@@ -25,7 +26,15 @@ class Telegram:
         if self.dry_run:
             return []
         url = f"https://api.telegram.org/bot{self.token}/{method}"
-        r = requests.post(url, data=data, files=files, timeout=60)
+        for attempt in range(3):  # tarmoq uzilsa qayta urinish
+            try:
+                r = requests.post(url, data=data, files=files, timeout=60)
+                break
+            except requests.ConnectionError as e:
+                if attempt == 2:
+                    raise
+                print(f"[ogohlantirish] Telegram {method}: ulanish uzildi, qayta urinish ({type(e).__name__})")
+                time.sleep(5 * (attempt + 1))
         body = r.json()
         if not body.get("ok"):
             # Token hech qachon logga chiqmaydi: faqat metod nomi va xato matni
