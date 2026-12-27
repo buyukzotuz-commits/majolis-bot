@@ -321,18 +321,23 @@ def cmd_article(st: dict, tg: Telegram):
     todo = [k for k in ARTICLE_SLOTS if f"{day}-{k}" not in st["articles"]]
     if not todo:
         return
-    poems = collect(1.0)
-    score_posts(st, poems)
-    r = ranked(st, poems)
-    if len(r) < 2:
-        print("Tahlil uchun yetarli she'r yo'q.")
+    # Oldin tahlil qilingan she'rlar qayta olinmaydi
+    analyzed = {a.get("source") for a in st["articles"].values()} | set(st.get("analyzed", []))
+    r = []
+    # Avval so'nggi 1 kun; yetmasa oyna kengaytiriladi (27-dekabrda 1 kunlik oynada mos she'r qolmagan edi)
+    for days in (1.0, 3.0, config.ANALYSIS_MAX_DAYS):
+        poems = [p for p in collect(days) if p.url not in analyzed]
+        score_posts(st, poems)
+        # Bekzod qoidasi (2026-12-21): tahlilga faqat to'liq va mazmuni arzirli she'r olinadi
+        r = [(sc, p) for sc, p in ranked(st, poems) if is_complete(st, p)]
+        if len(r) >= len(todo):
+            break
+        print(f"So'nggi {days:g} kunda tahlilga mos she'r yetarli emas ({len(r)} ta), oyna kengaytiriladi")
+    if not r:
+        print("Tahlil uchun mos she'r topilmadi.")
         return
-    # Bekzod qoidasi (2026-12-21): tahlilga faqat to'liq she'r olinadi (parcha emas)
-    r = [(sc, p) for sc, p in r if is_complete(st, p)]
-    if len(r) < 2:
-        print("Tahlil uchun yetarli to'liq she'r yo'q.")
-        return
-    picks = {"best": r[0], "worst": r[-1]}
+    picks = {"best": r[0], "worst": r[-1] if len(r) > 1 else None}
+    todo = [k for k in todo if picks[k] is not None]
     for kind in todo:
         score, p = picks[kind]
         try:
@@ -348,6 +353,8 @@ def cmd_article(st: dict, tg: Telegram):
                                "author": p.channel_title, "title": poem_title(p.text),
                                "bad_quotes": bad, "publish_at": f"{day}T{ARTICLE_SLOTS[kind]}"}
         _send_draft(st, tg, aid)
+        st.setdefault("analyzed", []).append(p.url)
+        st["analyzed"] = st["analyzed"][-500:]
 
 
 def poem_title(text: str) -> str:

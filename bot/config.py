@@ -34,6 +34,7 @@ OWNER_ONLY = os.environ.get("OWNER_ONLY", "1") == "1"
 # Tahlil uchun she'rning eng kam hajmi (Bekzod, 2026-12-22: 8 satrli she'r ham bo'ladi, asosiysi mazmuni arzirli bo'lsin)
 MIN_ANALYSIS_LINES = int(os.environ.get("MIN_ANALYSIS_LINES", "8"))
 MIN_ANALYSIS_CHARS = int(os.environ.get("MIN_ANALYSIS_CHARS", "150"))
+ANALYSIS_MAX_DAYS = float(os.environ.get("ANALYSIS_MAX_DAYS", "7"))  # maqola uchun she'r qidirish oynasi (eng ko'pi)
 MAX_POST_AGE_DAYS = int(os.environ.get("MAX_POST_AGE_DAYS", "10"))
 MIN_QUALITY = int(os.environ.get("MIN_QUALITY", "6"))  # 1..10, bundan past she'r chiqmaydi
 
