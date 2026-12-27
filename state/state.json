@@ -41,7 +41,8 @@
   "islomjon_ijodi/460",
   "NajmiddinTURON/1751",
   "jontemir_t/4560",
-  "bek_ali_ijodi/1218"
+  "bek_ali_ijodi/1218",
+  "Feruz_Nematullayev/5246"
  ],
  "post_log": [
   {
@@ -253,6 +254,11 @@
    "post_id": "bek_ali_ijodi/1218",
    "channel": "bek_ali_ijodi",
    "at": "2026-12-27T16:08+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5246",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-27T19:40+05:00"
   }
  ],
  "scores": {
@@ -976,6 +982,14 @@
    "complete": true,
    "worthy": true,
    "reason": "Samimiy lirik kechinmalar, ravon ritmik ohang va go'zal ma'naviy-ishqiy obrazlar tajassum etgan."
+  },
+  "Feruz_Nematullayev/5246": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ijtimoiy-falsafiy mazmun, kuchli obrazlar (nondek burda jon) va jamiyat tanqidi mavjud. Vazn va qofiya talabga javob beradi."
   }
  },
  "articles": {
