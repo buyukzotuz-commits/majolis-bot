@@ -36,7 +36,8 @@
   "jontemir_t/4558",
   "Nozima_Habibullayeva/928",
   "Mansur_Jumayev/2168",
-  "NajmiddinTURON/1750"
+  "NajmiddinTURON/1750",
+  "Feruz_Nematullayev/5242"
  ],
  "post_log": [
   {
@@ -223,6 +224,11 @@
    "post_id": "NajmiddinTURON/1750",
    "channel": "NajmiddinTURON",
    "at": "2026-12-26T18:44+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5242",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-27T08:57+05:00"
   }
  ],
  "scores": {
@@ -898,6 +904,22 @@
    "complete": false,
    "worthy": true,
    "reason": "Boy obrazlar va samimiy lirik tuyg'ularga ega turkum she'r, lekin matn oxirida chala qolgan."
+  },
+  "mehrinoz_abbos/1212": {
+   "score": 3,
+   "is_poem": false,
+   "signature": "✍🏻Noz",
+   "complete": true,
+   "worthy": false,
+   "reason": "She'r emas, aforizm shaklidagi nasriy fikr."
+  },
+  "mehrinoz_abbos/1214": {
+   "score": 3,
+   "is_poem": false,
+   "signature": "✍🏻Noz",
+   "complete": true,
+   "worthy": false,
+   "reason": "She'r emas, qisqa nasriy kechinma yoki miniatyura."
   }
  },
  "articles": {
