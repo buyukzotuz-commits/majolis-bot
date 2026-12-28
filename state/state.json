@@ -42,7 +42,8 @@
   "NajmiddinTURON/1751",
   "jontemir_t/4560",
   "bek_ali_ijodi/1218",
-  "Feruz_Nematullayev/5246"
+  "Feruz_Nematullayev/5246",
+  "Feruz_Nematullayev/5248"
  ],
  "post_log": [
   {
@@ -259,6 +260,11 @@
    "post_id": "Feruz_Nematullayev/5246",
    "channel": "Feruz_Nematullayev",
    "at": "2026-12-27T19:40+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5248",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-28T08:57+05:00"
   }
  ],
  "scores": {
@@ -990,6 +996,30 @@
    "complete": true,
    "worthy": true,
    "reason": "Ijtimoiy-falsafiy mazmun, kuchli obrazlar (nondek burda jon) va jamiyat tanqidi mavjud. Vazn va qofiya talabga javob beradi."
+  },
+  "Mansur_Jumayev/2170": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Ифтихор Хонхӯжаев",
+   "complete": true,
+   "worthy": true,
+   "reason": "Tasavvufiy-falsafiy mazmun va ruhiyatga ega, qofiya hamda vazn jihatdan puxta ishlangan teran she'r."
+  },
+  "Feruz_Nematullayev/5248": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "O'ziga xos zamonaviy obrazlar, antiqa metaforalar va iztirobli kayfiyat aks etgan she'r."
+  },
+  "mehrinoz_abbos/1228": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "@mehrinoz_abbos",
+   "complete": true,
+   "worthy": false,
+   "reason": "Matn she'r emas, balki muallifning tasodifiy videodan olgan emotsional taassuroti va e'tirofidir."
   }
  },
  "articles": {
