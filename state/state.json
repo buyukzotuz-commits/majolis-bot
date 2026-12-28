@@ -43,7 +43,8 @@
   "jontemir_t/4560",
   "bek_ali_ijodi/1218",
   "Feruz_Nematullayev/5246",
-  "Feruz_Nematullayev/5248"
+  "Feruz_Nematullayev/5248",
+  "Shodmonqul_SALOM/3411"
  ],
  "post_log": [
   {
@@ -265,6 +266,11 @@
    "post_id": "Feruz_Nematullayev/5248",
    "channel": "Feruz_Nematullayev",
    "at": "2026-12-28T08:57+05:00"
+  },
+  {
+   "post_id": "Shodmonqul_SALOM/3411",
+   "channel": "Shodmonqul_SALOM",
+   "at": "2026-12-28T11:03+05:00"
   }
  ],
  "scores": {
@@ -1028,6 +1034,22 @@
    "complete": false,
    "worthy": false,
    "reason": "Ushbu matn she'r emas, balki Erkin Vohidov tavalludining 90 yilligiga bag'ishlangan e'lon, tabrik va tashakkurnomadir."
+  },
+  "Nilufar_Ergasheva/1250": {
+   "score": 4,
+   "is_poem": true,
+   "signature": "✍️ Nilufar  Ergaşeva",
+   "complete": true,
+   "worthy": false,
+   "reason": "Erkin Vohidov ijodiga bag'ishlangan havaskorona bag'ishlov; mazmuni sodda va badiiy teranligi yetarli emas."
+  },
+  "Shodmonqul_SALOM/3411": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Шодмонқул САЛОМ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Inson ruhiy evrilishi va irfoniy anglam jarayoni o'ziga xos obrazlar hamda kuchli falsafiy mazmun orqali yuksak badiiy darajada ochib berilgan."
   }
  },
  "articles": {
