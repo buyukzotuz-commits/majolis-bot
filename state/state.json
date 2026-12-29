@@ -44,7 +44,8 @@
   "bek_ali_ijodi/1218",
   "Feruz_Nematullayev/5246",
   "Feruz_Nematullayev/5248",
-  "Shodmonqul_SALOM/3411"
+  "Shodmonqul_SALOM/3411",
+  "Eshqobil_Shukur_ijodi/1467"
  ],
  "post_log": [
   {
@@ -271,6 +272,11 @@
    "post_id": "Shodmonqul_SALOM/3411",
    "channel": "Shodmonqul_SALOM",
    "at": "2026-12-28T11:03+05:00"
+  },
+  {
+   "post_id": "Eshqobil_Shukur_ijodi/1467",
+   "channel": "Eshqobil_Shukur_ijodi",
+   "at": "2026-12-29T10:10+05:00"
   }
  ],
  "scores": {
@@ -1066,6 +1072,30 @@
    "complete": false,
    "worthy": false,
    "reason": "Matn she'r emas, balki ijodiy uchrashuv haqidagi qisqa e'lon/axborot."
+  },
+  "dadaxonmuhammadiy/1596": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": false,
+   "worthy": false,
+   "reason": "Matn she'r emas, kitob va monografiya haqidagi xabar/e'lon."
+  },
+  "Nilufar_Ergasheva/1251": {
+   "score": 5,
+   "is_poem": true,
+   "signature": "✍️ Sadoiy",
+   "complete": true,
+   "worthy": false,
+   "reason": "An'anaviy to'rtlik shaklidagi she'r (radifli). Vazin va qofiyada ma'lum ohang bor, lekin fikriy teranlik va yangicha obrazlar kam."
+  },
+  "Eshqobil_Shukur_ijodi/1467": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "✍️Эшқобил ШУКУР",
+   "complete": true,
+   "worthy": true,
+   "reason": "Виждон ва эътиқод мавзусида ёзилган, маромига етказилган, фалсафий-ахлоқий мушоҳадага бой пухта шеър."
   }
  },
  "articles": {
@@ -1263,6 +1293,28 @@
    "bad_quotes": [],
    "publish_at": "2026-12-28T18:00",
    "nonce": "0391c4"
+  },
+  "2026-12-29-best": {
+   "status": "pending",
+   "text": "INSON BÖLIŞ SAFARI YOXUD RUHNING ISYONDAN SAJDAGAÇA KEÇGAN TARIXI\nŞodmonqul Salomning \"Anglaş\" şeʼri haqida adabiy tahlil\n\nBugungi tezkor va şovqinli dunyoda insonning öz içki olamiga nazar taşlaşi, ruhidagi jarayonlarni kuzatişi qiyinlaşib bormoqda. Odamzod taşqi taşvişlar bilan ovora bölib, maʼnaviy ğaflatga batamom botayotganini sezmay qoladi. Şarq mumtoz adabiyotida, xususan, Yassaviy va Navoiy asarlarida insonning özini anglaşi eng oliy ruhiy yöl sifatida baholangan. Zamonaviy özbek şeʼriyatida ham uşbu boqiy anʼana izçil davom etmoqda. Şoir Şodmonqul Salomning \"Anglaş\" şeʼri ana şunday teran maʼnaviy-falsafiy muşohadalar mahsulidir. Bu asar şunçaki şaxsiy keçinma emas, balki inson ruhining ğaflatdan uyğonişga, isyondan sajdagaça keçgan dramatik evriliş tarixidir.\n\nĞÖR POLAPONDAN TIRIK ISYONGAÇA\n\nŞeʼr lirik qahramonning öz holatini va dunyoni notöğri idrok etişi — maʼnaviy nodonlik tasviri bilan boşlanadi. Muallif yetti böğinli ravon barmoq vaznida öquvçini ruhiy ziddiyatlar içiga olib kiradi:\n\nKörib hayron böldim men,\nGöyo şodmon böldim men.\nTo neligin bilgunça\nNoşud nodon böldim men.\n\nOvunmadi yuragim\nJiğibiyron böldim men.\nSöng tuşundim yurakni\nUnga zindon böldim men.\n\nLirik qahramon dastlab özining maʼnaviy ahvolidan bexabar. U köngliga quloq tutiş örniga, öz yuragiga zindondor bölganini anglaydi. Keyingi bandda esa hayratomuz ramz namoyon böladi:\n\nBoşim uzra aylansa\nOnam deya öylabman.\nOnammas ğajir ekan,\nĞör polapon böldim men.\n\nŞoir dunyoning aldamçi jilvalarini, nafsi ammorani ğajir (murdor yeydigan quş) obrazida gavdalantiradi. Ğör polapon kabi duşmanini ona deb öylaş — ruhiy ğaflatning eng yuqori nuqtasidir. Inson nafsi va dunyo öyinlarining qurboniga aylanib yuraveradi. Buni anglaş osongina keçmaydi; u qalbda iztirob tuğdiradi. Qahramon endi böysunmaydi, u \"ikki oyoqda yurgan tirik isyon\"ga, \"özi özini çaqqan telba ilon\"ga aylanadi. Bu — qalbning poklaniş oldidan keçadigan eng oğriqli holatidir.\n\nALIF, DOL VA MIM SIRRI\n\nInson ruhiyatidagi tub buriliş Tangri bilan tuzgan ahdu paymoniga borib taqaladi. Tasavvufda \"Qolu bala\" (Misoq ahdi) insoniyatning Ilohiyot oldidagi burçini eslatuvçi boş omildir:\n\n“Qolu bala” degan söz\nNogoh keldi tilimga,\nSöng tuşundim va köndim,\nKeyin inson böldim men.\n\nSajdagaça yöl olis,\nBukri bir jon böldim men.\nAlif edim dol böldim,\nMimda imon böldim men.\n\nŞoir şarq mumtoz irfoniy anʼanasidan unumli foydalangan. \"Alif\" — tik turgan, mağrur, hali kamolot yöliga kirmagan inson ramzi. \"Dol\" — tavba va sajda natijasida egilgan qomat. \"Mim\" esa sajda holatini, Muhammad (s.a.v.) ismining boş harfini va imonning komillik darajasini anglatadi. Birgina satrda insonning mağrurlikdan tavbagaça bölgan maʼnaviy evolyutsiyasi teran ifodalangan.\n\nXOLIS NAZAR VA BADIIY YUTUQ\n\nŞeʼrning ritmik qurilişi hamda \"böldim men\" radifining takrorlanişi asarga alohida joziba va ruhiy şiddat bağişlagan. Şodmonqul Salom barmoq vazni imkoniyatlaridan töliq foydalana olgan.\n\nBiroq şeʼrning ayrim örinlarida isyondan sadoqatga ötiş jarayoni biroz keskin keçgandek tuyuladi. Lirik qahramonning \"telba ilon\" holatidan sajda qiluvçi insonga aylanişi örtasidagi ruhiy tayyorgarlik bosqiçlari kengroq yoritilganda, asarning emotsional taʼsiri yanada mukammal bölar edi. Şunga qaramay, sönggi banddagi \"Loyim qotib qolmasin, / Suv purkab tur Xudoyim!\" degan nido barça kamçiliklarni yuvib ketadi. Qalb loyining qotişi — maʼnaviy ölimdir. Şoir Xudodan rahm-şafqat sörab, yana nodon bölib qolişdan qörqadi.\n\nXULOSA\n\nŞodmonqul Salomning \"Anglaş\" şeʼri zamonaviy özbek şeʼriyatida inson ruhiyati va irfoniy tafakkurning gözal namunasi sifatida böy körsatgan. Muallif öquvçiga quruq saboq bermay, uni öz içki dunyosiga boqişga va sançiq savollar berişga majbur qiladi.\n\nBugungi kitobxon oldida durust vazifa turibdi: şovqin-suron içida bir zum töxtab, qalb loyimiz qotib qolmayaptimi, deb özimizni söroqqa tutiş. Zotan, haqiqiy inson böliş safari aynan şu anglaşdan boşlanadi.",
+   "source": "https://t.me/Shodmonqul_SALOM/3411",
+   "score": 8,
+   "author": "SHODMONQUL SALOM she'ri",
+   "title": "АНГЛАШ",
+   "bad_quotes": [],
+   "publish_at": "2026-12-29T12:00",
+   "nonce": "a2071e"
+  },
+  "2026-12-29-worst": {
+   "status": "pending",
+   "text": "YOLĞIZLIK ŞAKLLARI YOXUD RUHIY TOLIQIŞ POETIKASI\nFeruzşoh şeʼriyatidagi lirik qahramon va uning içki iztiroblari haqida\n\nBugungi zamonaviy özbek şeʼriyati şahar odamining içki yolğizligi va ruhiy toliqişini tasvirlaşga tobora köproq eʼtibor qaratmoqda. Yigirmançi asr boşida jadidlarimiz jamiyat dardini birinçi öringa olib çiqqan bölsa, bugungi yoş ijodkorlar köproq insonning öz içiga şönğişi va dunyo bilan toqnaşuvdagi çorasizligini qalamga olmoqda. Feruzşohning \"Juda toliqdim sendan...\" deb boşlanuvçi şeʼri ham aynan ana şunday ruhiy inqiroz va toliqiş kayfiyati bilan suğorilgan.\n\nNazarimda, uşbu matn zamonaviy lirik qahramonning ruhiy holatini aks ettiruvçi samimiy va taʼsirçan manzaraga ega, şu bilan birga, mukammal şaklga kelişi uçun muayyan tahrir va işlovni talab etadi.\n\nÇIN DARD VA ÖZIGA XOS TASVIR\n\nŞeʼrda soxtalikdan xoli bölgan çinakam ruhiy oğriq va taʼsirçan poetik topilmalar bor. Muallif öquvçini sunʼiy balandparvozlik bilan emas, balki qahramonning içki tuşkunligi va yolğizlik hissi bilan rom etadi. Qarang:\n\nyakkaman tobora\ntobora yolğizman odamlar içra\numrim öz izidan borar\numrim öz izini içirar\nmenga\n\n\"Umrim öz izini içirar menga\" degan tasvir juda original va teran şakllangan. Umrning öz izini öziga içirişi — bu ötmiş bilan, bosib ötilgan yöl bilan majburiy yuzlaştiriş, insonning öz ötmişi asiriga aylanişini ifodalovçi kuçli metaforadir. Muallif yolğizlikni şunçaki taʼriflamaydi, uni harakat va holat orqali körsatib beradi. Şeʼrning ilk qismlarida lirik qahramonning atrofidagilardan, dunyodan va hatto özidan toliqişi aniq ifodalangan.\n\nMANTIQIY UZILIŞ VA METAFORALAR SILSILASI\n\nAfsuski, şeʼr davomida dastlabki izçil ruhiy kayfiyat va mantiqiy zanjirda uzilişlar kuzatiladi. Muallif ketma-ket turli obraz va holatlarga ötib ketişi natijasida fikr tarqoqlaşib qolgan:\n\nendi meni tumonat odamlar bilan\nqoldir\ntokay bu tumonat jimlik nişoni\nquloqlarim gitaraga tordir\nçalayotgan barmoqlaring\njonim\n\n\"Tumonat odamlar\" (olamon) iborasi ketidan kelgan \"tumonat jimlik\" birikmasi mantiqan bir-biriga zid. Olamon içidagi jimlik absurd holat sifatida tuşunarli bölişi mumkin, lekin undan söng birdaniga \"quloqlarning gitaraga tor bölişi\" va \"barmoqlarning çalişi\" tasviriga ötilişi öquvçidagi ruhiy ipni uzib qöyadi. Gitara, tor va barmoqlar obrazi şeʼrning umumiy tuşkun va sokin ruhiga sunʼiy ravişda kirib qolgandek tuyuladi. Muallif bir vaqtning özida ham ilohiy yolvoriş, ham dunyoviy muhabbat, ham musiqa ritorikasini jipslaştirişga urinib, fikriy ravonlikni boy bergan.\n\nLISONIY ANIQLIK VA RITM MUAMMOSI\n\nŞeʼrning yana bir eʼtibor talab qiladigan jihati — söz qöllaş va qatorlarni sunʼiy ravişda böliş bilan boğliq:\n\nduoibad etilgan kabi\nayrilasan barmoqlaringdan\nquloqlarim qonar yonoqlaringga\nsavil\nfaqat ikkimiz yöqmiz\nxolos\n\nUşbu iqtibosdagi \"savil\" sözi qaysi sözga boğlanayotgani, qanday maʼno yuklanayotgani noaniq. \"Savil qolmoq\", \"savil bölmoq\" birikmalarida işlatiladigan bu söz yakka holda poetik yukni kötarolmay qolgan. Şuningdek, \"xolos\", \"jonim\", \"savil\", \"menga\" kabi bir yoki ikki böğinli sözlarni alohida satrga çiqariş ritmni keraksiz ravişda uzadi va öqişni qiyinlaştiradi.\n\nBulardan taşqari, \"jurʼatimga taşlama qöyib\" birikmasidagi \"taşlama\" sözining qöllanişi ham ğaliz. Muallif bu örinda \"taşlab qöyib\" demoqçi bölgan bölsa, lisoniy meʼyor buzilgan.\n\nYAXŞILAŞ YÖLLARI\n\nUşbu şeʼrni yanada taʼsirçan va pişiq holatga keltiriş uçun quyidagilarni amalga oşiriş lozim:\n\n1. Fikriy uziliş bor joylarni qayta körib çiqiş, lirik qahramonning Xudoga duo qilişi, toliqişi va sevgilisiga murojaati örtasidagi mantiqiy köpriklarni mustahkamlaş.\n2. Sunʼiy ravişda bir sözdan iborat qilib bölingan satrlarni oldingi yoki keyingi misralar tarkibiga qöşib, ritmik ravonlikni tiklaş.\n3. Ğaliz iboralarni aniq va sof adabiy tildagi muqobillariga almaştiriş.\n\nXULOSA\n\nFeruzşohning uşbu şeʼri zamonaviy odamning ruhiy manzaralarini, yolğizlik va toliqiş tuyg meʼyorida aks ettirgani bilan qimmatlidir. Unda gözal va teran poetik çaqnaşlar bor. Biroq haqiqiy şeʼr faqat samimiy keçinmaning özigina emas, balki zargarlik kabi puxta söz işlovi hamdir. Muallif matn ustida işlab, mantiqiy uzilişlar va lisoniy nuqsonlarni bartaraf etsa, bu asar kitobxon qalbida yanada çuqurroq aks-sado beradi. Ijodkorga uşbu masʼuliyatli yölda doimiy izlaniş va muvaffaqiyatlar tilaymiz.",
+   "source": "https://t.me/Feruz_Nematullayev/5237",
+   "score": 7,
+   "author": "FERUZŞOH",
+   "title": "Juda toliqdim",
+   "bad_quotes": [],
+   "publish_at": "2026-12-29T18:00",
+   "nonce": "9be914"
   }
  },
  "update_offset": 598428324,
@@ -1270,6 +1322,8 @@
   "https://t.me/bek_ali_ijodi/1218",
   "https://t.me/islomjon_ijodi/472",
   "https://t.me/Eshqobil_Shukur_ijodi/1464",
-  "https://t.me/Feruz_Nematullayev/5248"
+  "https://t.me/Feruz_Nematullayev/5248",
+  "https://t.me/Shodmonqul_SALOM/3411",
+  "https://t.me/Feruz_Nematullayev/5237"
  ]
 }
