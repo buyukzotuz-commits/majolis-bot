@@ -45,7 +45,8 @@
   "Feruz_Nematullayev/5246",
   "Feruz_Nematullayev/5248",
   "Shodmonqul_SALOM/3411",
-  "Eshqobil_Shukur_ijodi/1467"
+  "Eshqobil_Shukur_ijodi/1467",
+  "Shodmonqul_SALOM/3413"
  ],
  "post_log": [
   {
@@ -277,6 +278,11 @@
    "post_id": "Eshqobil_Shukur_ijodi/1467",
    "channel": "Eshqobil_Shukur_ijodi",
    "at": "2026-12-29T10:10+05:00"
+  },
+  {
+   "post_id": "Shodmonqul_SALOM/3413",
+   "channel": "Shodmonqul_SALOM",
+   "at": "2026-12-29T12:57+05:00"
   }
  ],
  "scores": {
@@ -1096,6 +1102,14 @@
    "complete": true,
    "worthy": true,
    "reason": "Виждон ва эътиқод мавзусида ёзилган, маромига етказилган, фалсафий-ахлоқий мушоҳадага бой пухта шеър."
+  },
+  "Shodmonqul_SALOM/3413": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Шодмонқул САЛОМ",
+   "complete": true,
+   "worthy": true,
+   "reason": "40 yosh ostonasidagi insoniy kechinmalar, yil yakuni va hayotiy zahmatlar samimiy, poetik va teran tahlilga munosib tarizda ifodalangan."
   }
  },
  "articles": {
