@@ -46,7 +46,8 @@
   "Feruz_Nematullayev/5248",
   "Shodmonqul_SALOM/3411",
   "Eshqobil_Shukur_ijodi/1467",
-  "Shodmonqul_SALOM/3413"
+  "Shodmonqul_SALOM/3413",
+  "shahriyor_shavkat/1703"
  ],
  "post_log": [
   {
@@ -283,6 +284,11 @@
    "post_id": "Shodmonqul_SALOM/3413",
    "channel": "Shodmonqul_SALOM",
    "at": "2026-12-29T12:57+05:00"
+  },
+  {
+   "post_id": "shahriyor_shavkat/1703",
+   "channel": "shahriyor_shavkat",
+   "at": "2026-12-29T19:07+05:00"
   }
  ],
  "scores": {
@@ -1118,6 +1124,14 @@
    "complete": false,
    "worthy": false,
    "reason": "Matn she'r emas, balki Erkin Vohidov tavalludining 90 yilligi munosabati bilan bildirilgan tabrik va tashakkurnomadan iborat."
+  },
+  "shahriyor_shavkat/1703": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Шаҳриёр Шавкат",
+   "complete": false,
+   "worthy": true,
+   "reason": "Xalqona ruh, kuchli ritm va boy milliy koloritga ega o'ta jo'shqin lirik she'r. Matn oxiri uzilib qolgani sababli to'liq emas deb belgilandi."
   }
  },
  "articles": {
