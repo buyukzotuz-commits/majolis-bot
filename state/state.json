@@ -47,7 +47,8 @@
   "Shodmonqul_SALOM/3411",
   "Eshqobil_Shukur_ijodi/1467",
   "Shodmonqul_SALOM/3413",
-  "shahriyor_shavkat/1703"
+  "shahriyor_shavkat/1703",
+  "suhrob_ziyo1/3936"
  ],
  "post_log": [
   {
@@ -289,6 +290,11 @@
    "post_id": "shahriyor_shavkat/1703",
    "channel": "shahriyor_shavkat",
    "at": "2026-12-29T19:07+05:00"
+  },
+  {
+   "post_id": "suhrob_ziyo1/3936",
+   "channel": "suhrob_ziyo1",
+   "at": "2026-12-30T08:53+05:00"
   }
  ],
  "scores": {
@@ -1132,6 +1138,30 @@
    "complete": false,
    "worthy": true,
    "reason": "Xalqona ruh, kuchli ritm va boy milliy koloritga ega o'ta jo'shqin lirik she'r. Matn oxiri uzilib qolgani sababli to'liq emas deb belgilandi."
+  },
+  "suhrob_ziyo1/3936": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "S.Z.",
+   "complete": true,
+   "worthy": true,
+   "reason": "Rejissyorlik va ilohiy yaratuvchilik o'rtasidagi munosabat erkin va o'ziga xos zamonaviy obrazlar orqali aks ettirilgan."
+  },
+  "mehrinoz_abbos/1238": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": true,
+   "worthy": false,
+   "reason": "Bu matn kitob sotuvi va targ'ibotiga oid e'lon bo'lib, adabiy she'r emas."
+  },
+  "Muhammad_Hodiy/924": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "Mirzo Kenjabek",
+   "complete": true,
+   "worthy": true,
+   "reason": "Atirgulning quyoshga sadoqati va oshiqning yo'l mashaqqati o'rtasidagi ramziy muvozanat mukammal vazn hamda samimiy tuyg'ular bilan yoritilgan."
   }
  },
  "articles": {
