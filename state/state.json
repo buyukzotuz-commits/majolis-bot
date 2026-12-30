@@ -48,7 +48,8 @@
   "Eshqobil_Shukur_ijodi/1467",
   "Shodmonqul_SALOM/3413",
   "shahriyor_shavkat/1703",
-  "suhrob_ziyo1/3936"
+  "suhrob_ziyo1/3936",
+  "jontemir_t/4567"
  ],
  "post_log": [
   {
@@ -295,6 +296,11 @@
    "post_id": "suhrob_ziyo1/3936",
    "channel": "suhrob_ziyo1",
    "at": "2026-12-30T08:53+05:00"
+  },
+  {
+   "post_id": "jontemir_t/4567",
+   "channel": "jontemir_t",
+   "at": "2026-12-30T17:56+05:00"
   }
  ],
  "scores": {
@@ -1170,6 +1176,22 @@
    "complete": true,
    "worthy": true,
    "reason": "Юқори бадиият, кучли психологик изтироб ва теран ижтимоий-фалсафий мазмунга эга, мукаммал ва пўртанали образларга бой шеър."
+  },
+  "jontemir_t/4567": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "Jontemir",
+   "complete": true,
+   "worthy": true,
+   "reason": "Metaforalarga boy, tasavvufiy va falsafiy mushohada kuchli, o'ziga xos poetik til va daxshatli obrazlar tizimi yaratilgan."
+  },
+  "Muhammad_Hodiy/925": {
+   "score": 6,
+   "is_poem": true,
+   "signature": "",
+   "complete": true,
+   "worthy": false,
+   "reason": "Sodda lirik kechinma, badiiy tasvir vositalari biroz sayoz va an'anaviy (siyqasi chiqqan) uslubda, muallifning o'zi ham buni e'tirof etgan."
   }
  },
  "articles": {
