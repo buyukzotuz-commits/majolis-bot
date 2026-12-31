@@ -53,7 +53,8 @@
   "Muhammad_Hodiy/925",
   "Feruz_Nematullayev/5257",
   "bek_ali_ijodi/1221",
-  "jaloliddinsayid/694"
+  "jaloliddinsayid/694",
+  "mehrinoz_abbos/1243"
  ],
  "post_log": [
   {
@@ -325,6 +326,11 @@
    "post_id": "jaloliddinsayid/694",
    "channel": "jaloliddinsayid",
    "at": "2026-12-31T12:05+05:00"
+  },
+  {
+   "post_id": "mehrinoz_abbos/1243",
+   "channel": "mehrinoz_abbos",
+   "at": "2026-12-31T14:23+05:00"
   }
  ],
  "scores": {
@@ -1280,6 +1286,14 @@
    "complete": true,
    "worthy": false,
    "reason": "Badiiy she'r emas, Yangi yil munosabati bilan bildirilgan nasriy tabrik va tilak."
+  },
+  "FeruzaXayrullayeva/4569": {
+   "score": 9,
+   "is_poem": true,
+   "signature": "Halima XUDOYBERDIYEVA",
+   "complete": true,
+   "worthy": true,
+   "reason": "Teran badiiy obrazlar va matonat ruhi bilan sug'orilgan, vazn hamda qofiyasi mukammal, adabiy tahlilga to'liq loyiq asar."
   }
  },
  "articles": {
