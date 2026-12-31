@@ -52,7 +52,8 @@
   "jontemir_t/4567",
   "Muhammad_Hodiy/925",
   "Feruz_Nematullayev/5257",
-  "bek_ali_ijodi/1221"
+  "bek_ali_ijodi/1221",
+  "jaloliddinsayid/694"
  ],
  "post_log": [
   {
@@ -319,6 +320,11 @@
    "post_id": "bek_ali_ijodi/1221",
    "channel": "bek_ali_ijodi",
    "at": "2026-12-31T10:53+05:00"
+  },
+  {
+   "post_id": "jaloliddinsayid/694",
+   "channel": "jaloliddinsayid",
+   "at": "2026-12-31T12:05+05:00"
   }
  ],
  "scores": {
@@ -1258,6 +1264,22 @@
    "complete": true,
    "worthy": true,
    "reason": "Erkin vaznda yozilgan, bayramona kayfiyat va ma'naviy mas'uliyat/vijdon to'qnashuvini yaxshi ochib bergan samimiy matn."
+  },
+  "jaloliddinsayid/694": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "@jaloliddinsayid",
+   "complete": true,
+   "worthy": true,
+   "reason": "Yil sarhisobi haqidagi falsafiy-lirik mushohada; kapalakdan yashashni, chinordan o'lishni o'rganish kabi ta'sirchan obraz va tashbehlar mavjud."
+  },
+  "Eshqobil_Shukur_ijodi/1468": {
+   "score": 1,
+   "is_poem": false,
+   "signature": "@Eshqobil_Shukur_ijodi",
+   "complete": true,
+   "worthy": false,
+   "reason": "Badiiy she'r emas, Yangi yil munosabati bilan bildirilgan nasriy tabrik va tilak."
   }
  },
  "articles": {
