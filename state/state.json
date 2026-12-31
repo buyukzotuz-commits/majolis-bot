@@ -51,7 +51,8 @@
   "suhrob_ziyo1/3936",
   "jontemir_t/4567",
   "Muhammad_Hodiy/925",
-  "Feruz_Nematullayev/5257"
+  "Feruz_Nematullayev/5257",
+  "bek_ali_ijodi/1221"
  ],
  "post_log": [
   {
@@ -313,6 +314,11 @@
    "post_id": "Feruz_Nematullayev/5257",
    "channel": "Feruz_Nematullayev",
    "at": "2026-12-31T08:58+05:00"
+  },
+  {
+   "post_id": "bek_ali_ijodi/1221",
+   "channel": "bek_ali_ijodi",
+   "at": "2026-12-31T10:53+05:00"
   }
  ],
  "scores": {
