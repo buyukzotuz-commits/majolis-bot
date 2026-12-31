@@ -54,7 +54,8 @@
   "Feruz_Nematullayev/5257",
   "bek_ali_ijodi/1221",
   "jaloliddinsayid/694",
-  "mehrinoz_abbos/1243"
+  "mehrinoz_abbos/1243",
+  "jontemir_t/4570"
  ],
  "post_log": [
   {
@@ -331,6 +332,11 @@
    "post_id": "mehrinoz_abbos/1243",
    "channel": "mehrinoz_abbos",
    "at": "2026-12-31T14:23+05:00"
+  },
+  {
+   "post_id": "jontemir_t/4570",
+   "channel": "jontemir_t",
+   "at": "2026-12-31T16:21+05:00"
   }
  ],
  "scores": {
@@ -1294,6 +1300,22 @@
    "complete": true,
    "worthy": true,
    "reason": "Teran badiiy obrazlar va matonat ruhi bilan sug'orilgan, vazn hamda qofiyasi mukammal, adabiy tahlilga to'liq loyiq asar."
+  },
+  "jontemir_t/4570": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "Jontemir",
+   "complete": true,
+   "worthy": true,
+   "reason": "Tasavvufiy shavq va ruhiy kechinmalar samimiy va emotsional ifodalangan, o'ziga xos ritmga ega to'liq she'r."
+  },
+  "Shodmonqul_SALOM/3414": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "Шодмонқул Салом",
+   "complete": true,
+   "worthy": false,
+   "reason": "She'r emas, Abdulla Qodiriy uy-muzeyiga tashrif haqidagi nasriy xabar/xotira matni."
   }
  },
  "articles": {
