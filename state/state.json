@@ -55,7 +55,8 @@
   "bek_ali_ijodi/1221",
   "jaloliddinsayid/694",
   "mehrinoz_abbos/1243",
-  "jontemir_t/4570"
+  "jontemir_t/4570",
+  "Feruz_Nematullayev/5255"
  ],
  "post_log": [
   {
@@ -337,6 +338,11 @@
    "post_id": "jontemir_t/4570",
    "channel": "jontemir_t",
    "at": "2026-12-31T16:21+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5255",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-31T18:36+05:00"
   }
  ],
  "scores": {
@@ -1316,6 +1322,30 @@
    "complete": true,
    "worthy": false,
    "reason": "She'r emas, Abdulla Qodiriy uy-muzeyiga tashrif haqidagi nasriy xabar/xotira matni."
+  },
+  "mehrinoz_abbos/1244": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "✍🏻MehrNoz",
+   "complete": true,
+   "worthy": true,
+   "reason": "Samimiy lirik kechinma, ruhiy holat va Xudo obraziga tayangan teran ma'no qatlamiga ega."
+  },
+  "Eshqobil_Shukur_ijodi/1469": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "Bayram ALI",
+   "complete": true,
+   "worthy": false,
+   "reason": "She'riy shakl va vaznga ega emas, oddiy bayram tabrigi hamda nasriy tilaklardan iborat."
+  },
+  "erkinbozorovv/857": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": false,
+   "worthy": false,
+   "reason": "She'r matni berilmagan, faqat e'lon va sarlavha yozilgan."
   }
  },
  "articles": {
