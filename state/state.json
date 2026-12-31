@@ -50,7 +50,8 @@
   "shahriyor_shavkat/1703",
   "suhrob_ziyo1/3936",
   "jontemir_t/4567",
-  "Muhammad_Hodiy/925"
+  "Muhammad_Hodiy/925",
+  "Feruz_Nematullayev/5257"
  ],
  "post_log": [
   {
@@ -307,6 +308,11 @@
    "post_id": "Muhammad_Hodiy/925",
    "channel": "Muhammad_Hodiy",
    "at": "2026-12-30T18:59+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5257",
+   "channel": "Feruz_Nematullayev",
+   "at": "2026-12-31T08:58+05:00"
   }
  ],
  "scores": {
@@ -1198,6 +1204,54 @@
    "complete": true,
    "worthy": false,
    "reason": "Sodda lirik kechinma, badiiy tasvir vositalari biroz sayoz va an'anaviy (siyqasi chiqqan) uslubda, muallifning o'zi ham buni e'tirof etgan."
+  },
+  "jontemir_t/4569": {
+   "score": 2,
+   "is_poem": false,
+   "signature": "",
+   "complete": true,
+   "worthy": false,
+   "reason": "Matn she'riy shaklda emas, falsafiy-nasriy fikr/kundalik qaydlaridan iborat."
+  },
+  "bek_ali_ijodi/1221": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Бек АЛИ",
+   "complete": true,
+   "worthy": true,
+   "reason": "Bolalik va ulg'ayish, samimiy xotiralar hamda oilaviy qadriyatlar milliy va maishiy obrazlarda juda chiroyli va vaznli aks ettirilgan."
+  },
+  "Feruz_Nematullayev/5255": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Modernistik ruhdagi teran poetik obrazlar, ruhiy iztirob va lirik qahramonning ichki ziddiyatlari mahorat bilan chizilgan."
+  },
+  "Feruz_Nematullayev/5256": {
+   "score": 5,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": false,
+   "reason": "Juda qisqa, sodda qofiyalangan poetik kuzatuv, badiiy va falsafiy qatlami yetarlicha teran emas."
+  },
+  "Feruz_Nematullayev/5257": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Ixcham hajmga qaramay, kutilmagan va o'tkir tashbeh («ey mening qabrim») orqali kuchli emotsional hamda falsafiy yuk yaratilgan."
+  },
+  "mehrinoz_abbos/1243": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "✍🏻 MehrNoz",
+   "complete": true,
+   "worthy": true,
+   "reason": "Erkin vaznda yozilgan, bayramona kayfiyat va ma'naviy mas'uliyat/vijdon to'qnashuvini yaxshi ochib bergan samimiy matn."
   }
  },
  "articles": {
