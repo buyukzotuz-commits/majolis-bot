@@ -59,7 +59,8 @@
   "Feruz_Nematullayev/5255",
   "kumush_abdusalomova/1564",
   "Shohsanam_Nishonova/1342",
-  "mehrinoz_abbos/1244"
+  "mehrinoz_abbos/1244",
+  "Feruz_Nematullayev/5259"
  ],
  "post_log": [
   {
@@ -361,6 +362,11 @@
    "post_id": "mehrinoz_abbos/1244",
    "channel": "mehrinoz_abbos",
    "at": "2027-01-01T12:13+05:00"
+  },
+  {
+   "post_id": "Feruz_Nematullayev/5259",
+   "channel": "Feruz_Nematullayev",
+   "at": "2027-01-01T14:28+05:00"
   }
  ],
  "scores": {
@@ -1412,6 +1418,14 @@
    "complete": false,
    "worthy": false,
    "reason": "Bayram tabrigi, nasriy matn."
+  },
+  "Feruz_Nematullayev/5259": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "FERUZŞOH",
+   "complete": true,
+   "worthy": true,
+   "reason": "Kuchli ekzistensial kayfiyat, o'ziga xos va kutilmagan metaforalar, shaxsiyatning bo'linishi va ichki ziddiyatlar teran ifodalangan modern she'r."
   }
  },
  "articles": {
