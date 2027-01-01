@@ -56,7 +56,8 @@
   "jaloliddinsayid/694",
   "mehrinoz_abbos/1243",
   "jontemir_t/4570",
-  "Feruz_Nematullayev/5255"
+  "Feruz_Nematullayev/5255",
+  "kumush_abdusalomova/1564"
  ],
  "post_log": [
   {
@@ -343,6 +344,11 @@
    "post_id": "Feruz_Nematullayev/5255",
    "channel": "Feruz_Nematullayev",
    "at": "2026-12-31T18:36+05:00"
+  },
+  {
+   "post_id": "kumush_abdusalomova/1564",
+   "channel": "kumush_abdusalomova",
+   "at": "2027-01-01T09:04+05:00"
   }
  ],
  "scores": {
@@ -1346,6 +1352,54 @@
    "complete": false,
    "worthy": false,
    "reason": "She'r matni berilmagan, faqat e'lon va sarlavha yozilgan."
+  },
+  "kumush_abdusalomova/1563": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": false,
+   "worthy": false,
+   "reason": "Yapon shoiri Yosi Isamudan iqtibos keltirilgan post, muallifning o'z she'ri emas."
+  },
+  "kumush_abdusalomova/1564": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "Kumuş Abdusalomova",
+   "complete": true,
+   "worthy": true,
+   "reason": "Tarixiy unvonlar (mingboshi, yuzboshi, o'nboshi) vositasida shaxsiy va ijtimoiy mas'uliyat, onalik dardi va vatan mavzusi o'ziga xos poetik tarzda ochilgan."
+  },
+  "kumush_abdusalomova/1566": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": false,
+   "worthy": false,
+   "reason": "Yangi yil tabrigi, nasriy matn."
+  },
+  "Shohsanam_Nishonova/1342": {
+   "score": 7,
+   "is_poem": true,
+   "signature": "Шоҳсанам Нишонова\n 01.01.2027",
+   "complete": true,
+   "worthy": true,
+   "reason": "Farzand kamoli va onalik burchi, fidoyiligi haqida samimiy, barmoq vaznidagi ravon lirik she'r (matnda kirill va lotin alifbosida takror berilgan)."
+  },
+  "Nozima_Habibullayeva/929": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "",
+   "complete": false,
+   "worthy": false,
+   "reason": "Yangi yil tabrigi, nasriy tilaklar."
+  },
+  "Shodmonqul_SALOM/3421": {
+   "score": 0,
+   "is_poem": false,
+   "signature": "Шодмонқул Салом",
+   "complete": false,
+   "worthy": false,
+   "reason": "Bayram tabrigi, nasriy matn."
   }
  },
  "articles": {
