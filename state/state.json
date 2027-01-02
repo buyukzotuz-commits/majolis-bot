@@ -60,7 +60,8 @@
   "kumush_abdusalomova/1564",
   "Shohsanam_Nishonova/1342",
   "mehrinoz_abbos/1244",
-  "Feruz_Nematullayev/5259"
+  "Feruz_Nematullayev/5259",
+  "Eshqobil_Shukur_ijodi/1470"
  ],
  "post_log": [
   {
@@ -367,6 +368,11 @@
    "post_id": "Feruz_Nematullayev/5259",
    "channel": "Feruz_Nematullayev",
    "at": "2027-01-01T14:28+05:00"
+  },
+  {
+   "post_id": "Eshqobil_Shukur_ijodi/1470",
+   "channel": "Eshqobil_Shukur_ijodi",
+   "at": "2027-01-02T11:53+05:00"
   }
  ],
  "scores": {
@@ -1434,6 +1440,14 @@
    "complete": true,
    "worthy": true,
    "reason": "Turg'unlik davri ma'naviy inqirozini o'tkir pafos va teran mefozalar orqali aks ettirgan, ijtimoiy-falsafiy yuki yuqori bo'lgan yetuk she'r."
+  },
+  "Eshqobil_Shukur_ijodi/1470": {
+   "score": 8,
+   "is_poem": true,
+   "signature": "✍️Эшқобил ШУКУР",
+   "complete": true,
+   "worthy": true,
+   "reason": "Takrorlanuvchi lirik murojaat, ruhiy uyg'onish motivlari va ta'sirchan ramziy obrazlarga boy teran she'r."
   }
  },
  "articles": {
